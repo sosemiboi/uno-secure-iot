@@ -1,0 +1,13 @@
+# build output
+firmware/firmware.elf
+firmware/firmware.hex
+tests/build/
+docs/paper/paper_built.html
+__pycache__/
+*.pyc
+.venv/
+
+# device keys: generated per installation by host/provision.py, never published
+firmware/src/keys.c
+firmware/include/keys.h
+host/credentials/

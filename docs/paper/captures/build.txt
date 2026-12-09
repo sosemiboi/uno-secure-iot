@@ -1,0 +1,13 @@
+AVR Memory Usage
+----------------
+Device: atmega328p
+
+Program:   23470 bytes (71.6% Full)
+(.text + .data + .bootloader)
+
+Data:        746 bytes (36.4% Full)
+(.data + .bss + .noinit)
+
+
+avr-gcc.EXE -mmcu=atmega328p -DF_CPU=16000000UL -Os -flto -std=gnu99 -Wall -Wextra -Wno-unused-parameter -ffunction-sections -fdata-sections -Wl,--gc-sections -
+avr-objcopy.EXE -O ihex -R .eeprom firmware.elf firmware.hex

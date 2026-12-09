@@ -1,0 +1,11 @@
+# PC-side tools for uno_secure_iot (Python 3.10+).
+#   python -m venv %USERPROFILE%\venvs\uno-iot
+#   %USERPROFILE%\venvs\uno-iot\Scripts\python -m pip install -r requirements.txt
+# Keep the venv OUTSIDE OneDrive: OneDrive locks files while pip installs.
+aiocoap==0.4.17          # CoAP + OSCORE + EDHOC client (host/client.py)
+lakers-python==0.6.2     # EDHOC implementation used by aiocoap
+cbor2==6.3.0
+cbor-diag==1.2.0
+cryptography==51.0.1     # P-256 key generation (provision.py), AES-CCM (test_system.py)
+pyserial==3.5            # talking to a real Uno over USB
+reportlab>=4.0           # only for rebuilding docs/Learning_Guide.pdf

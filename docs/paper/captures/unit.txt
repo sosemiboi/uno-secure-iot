@@ -1,0 +1,125 @@
+
+[AES-128  FIPS 197 Appendix C.1]
+  PASS  encrypt 00112233.. under 00010203..
+
+[AES-CCM  RFC 3610 Packet Vectors #1-#6 (M=8, L=2)]
+  PASS  vector #1 encrypt + tag
+  PASS  vector #1 decrypt + verify
+  PASS  vector #2 encrypt + tag
+  PASS  vector #2 decrypt + verify
+  PASS  vector #3 encrypt + tag
+  PASS  vector #3 decrypt + verify
+  PASS  vector #4 encrypt + tag
+  PASS  vector #4 decrypt + verify
+  PASS  vector #5 encrypt + tag
+  PASS  vector #5 decrypt + verify
+  PASS  vector #6 encrypt + tag
+  PASS  vector #6 decrypt + verify
+  PASS  flipped ciphertext bit is rejected
+  PASS  rejected plaintext is wiped
+
+[SHA-256 / HMAC / HKDF]
+  PASS  SHA-256("abc")
+  PASS  SHA-256 two-block message
+  PASS  byte-wise == one-shot (200 bytes)
+  PASS  HMAC  RFC 4231 test case 2
+  PASS  HKDF-Extract  RFC 5869 test 1 PRK
+  PASS  HKDF-Expand   RFC 5869 test 1 OKM[0..31]
+
+[P-256  RFC 9529 Section 3]
+  PASS  Y is a valid scalar
+  PASS  0 is not a valid scalar
+  PASS  G_Y = Y * G
+  PASS  decompress G_X
+  PASS  G_XY = Y * G_X (ECDH shared secret)
+  PASS  x = 2^256-1 is rejected by decompress
+
+[OSCORE  RFC 8613 Appendix C]
+  PASS  C.1.2 server Sender Key
+  PASS  C.1.2 server Recipient Key
+  PASS  C.1.2 Common IV
+  PASS  C.4 OSCORE option 0x0914 parses
+  PASS  C.4 request decrypts
+  PASS  C.4 plaintext = GET Uri-Path "tv1"
+  PASS  C.7 response ciphertext (request's nonce)
+  PASS  C.8 response with own Partial IV: option 0x0100
+  PASS  C.8 response ciphertext
+  PASS  replayed C.4 request is rejected (4.01)
+  PASS  wrong Partial IV fails authentication (4.00)
+  PASS  ...and does not move the replay window
+  PASS  kid context flag is refused
+  PASS  request without kid is refused
+  PASS  after reboot: authentic request -> needs Echo
+  PASS  Echo accepted: window valid again
+
+[EDHOC Responder  RFC 9529 Section 3 (method 3, suite 2)]
+  PASS  message_1 accepted
+  PASS  message_2 == trace, byte for byte
+  PASS  session waits for message_3 with C_R = 0x27
+  PASS  message_3 verified (MAC_3 / Initiator authenticated)
+  PASS  OSCORE keys == keys from trace Master Secret/Salt
+  PASS  message_3 replay after success is refused
+  PASS  tampered message_3 is refused
+  PASS  unsupported suite -> error message ERR_CODE 2, SUITES_R 2
+  PASS  G_X not on the curve -> error message
+  PASS  truncated message_1 -> error message
+
+53 passed, 0 failed
+
+[SLIP framing]
+  PASS  escapes decoded (C0, DB inside data)
+  PASS  bad escape drops that frame only
+  PASS  oversized frame is dropped
+
+[IPv4 / ICMP / UDP / CoAP basics]
+  PASS  ping: echo reply returned
+  PASS  ping: reply checksums valid
+  PASS  ping: addresses swapped
+  PASS  GET /info -> ACK 2.05
+  PASS  GET /info payload
+  PASS  UDP reply checksum valid
+  PASS  GET /temp without OSCORE -> 4.01
+  PASS  GET /led without OSCORE -> 4.01
+  PASS  GET /nothing -> 4.04
+  PASS  /.well-known/core lists resources
+  PASS  CoAP ping (empty CON) -> RST
+  PASS  unknown critical option (If-Match) -> 4.02
+  PASS  payload marker with empty payload -> 4.00
+  PASS  option number above 65535 -> 4.00
+  PASS  '/' inside one Uri-Path segment -> 4.04
+  PASS  Echo option of 41 bytes -> 4.00
+  PASS  /stats with all counters at maximum: complete, within bounds
+  PASS  bad IPv4 header checksum -> dropped
+  PASS  bad UDP checksum -> dropped
+  PASS  packet for another IP -> dropped
+  PASS  IPv4 fragment -> dropped
+  PASS  duplicate CON MID -> empty ACK, request not re-run
+
+[OSCORE through the whole stack (pre-shared context, Echo after boot)]
+  PASS  first request after boot -> protected 4.01 (outer 2.04)
+  PASS    ...answered with the server's own Partial IV
+  PASS    ...carrying an 8-byte Echo option
+  PASS    ...own sequence number reserved in EEPROM first
+  PASS  request with Echo -> 2.05 /temp
+  PASS    ...response uses the request's nonce (no PIV)
+  PASS  replayed request -> 4.01 unprotected
+  PASS  PUT /led "1" -> 2.04
+  PASS  tampered ciphertext -> 4.00 unprotected
+  PASS  next request still works (window not damaged)
+  PASS  unknown kid -> 4.01 (context not found)
+
+[EDHOC over CoAP + combined EDHOC/OSCORE request (RFC 9529 trace keys)]
+  PASS  empty ACK sent before the slow P-256 work
+  PASS  message_2 arrives as a separate CON 2.04
+  PASS  message_2 == RFC 9529 trace
+  PASS  message_3 + OSCORE request in one round trip -> 2.05 /vcc
+  PASS  EDHOC-derived context keeps working
+  PASS  replayed message_3 -> 4.00
+
+42 passed, 0 failed
+== building test_crypto 
+== running test_crypto
+== building test_stack 
+== running test_stack
+
+ALL TEST PROGRAMS PASSED

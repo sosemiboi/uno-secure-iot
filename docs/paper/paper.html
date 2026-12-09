@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Secure IoT on a 2 KB Microcontroller: OSCORE and EDHOC on an RFC 7228 Class 0 Device</title>
+<style>
+@page { size: A4; margin: 17mm 18mm 18mm 18mm;
+  @bottom-center { content: counter(page); font: 9pt "Times New Roman", serif; color: #444; } }
+@page :first { @bottom-center { content: none; } }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Times New Roman", Times, serif; font-size: 10.6pt; line-height: 1.42; color: #111; margin: 0; }
+h1, h2, h3, h4 { font-family: "Times New Roman", serif; break-after: avoid; }
+h2 { font-size: 13pt; margin: 18px 0 6px; font-variant: small-caps; letter-spacing: .3px; border-bottom: .6px solid #999; padding-bottom: 2px; }
+h3 { font-size: 11.2pt; margin: 12px 0 4px; font-style: italic; }
+p { margin: 0 0 7px; text-align: justify; hyphens: auto; }
+code, .mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9pt; }
+p code, li code, td code { white-space: nowrap; background: #f1f1f1; padding: 0 2px; border-radius: 2px; }
+ul, ol { margin: 2px 0 8px 20px; padding: 0; }
+li { margin-bottom: 2px; text-align: justify; }
+.page { break-after: page; }
+.journal { display: flex; justify-content: space-between; font-size: 8.5pt; color: #555; border-bottom: 1.5px solid #222; padding-bottom: 3px; margin-bottom: 20px; letter-spacing: .3px; }
+.title { font-size: 21pt; line-height: 1.18; text-align: center; margin: 4px 0 10px; font-weight: bold; }
+.author { text-align: center; font-size: 12pt; margin: 0; }
+.affil { text-align: center; font-size: 9.6pt; color: #444; font-style: italic; margin: 2px 0 14px; }
+.abstract { font-size: 10.55pt; line-height: 1.45; }
+.abstract p { text-indent: 1.4em; margin-bottom: 6px; }
+.abstract p.first { text-indent: 0; }
+.abstract .lead { font-weight: bold; font-style: italic; }
+.terms { font-size: 10pt; margin-top: 8px; text-align: justify; }
+.factrow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 12px; border: 1px solid #222; }
+.factrow div { text-align: center; padding: 5px 2px; border-right: 1px solid #bbb; font-size: 8.6pt; color: #333; }
+.factrow div:last-child { border-right: none; }
+.factrow b { display: block; font-size: 14pt; color: #111; }
+.kc-intro { font-size: 10pt; margin-bottom: 6px; }
+.kc { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; }
+.kc div { font-size: 8.75pt; line-height: 1.28; text-align: justify; border-left: 2.5px solid #2c4f7c; padding: 1px 0 1px 7px; }
+.kc b { color: #1d3557; }
+.kw { margin-top: 8px; font-size: 9.2pt; border-top: 1px solid #999; padding-top: 4px; }
+.kw span { display: inline-block; border: 1px solid #9aa9bd; background: #eef2f7; border-radius: 3px; padding: 0 5px; margin: 2px 2px; font-size: 8.6pt; }
+figure { margin: 10px 0 12px; text-align: center; break-inside: avoid; }
+figcaption { font-size: 9.2pt; text-align: justify; margin: 4px 6px 0; line-height: 1.3; }
+figcaption b { font-variant: small-caps; }
+pre { font-family: Consolas, "Cascadia Mono", monospace; font-size: 8.2pt; line-height: 1.3; background: #f6f7f9; border: 1px solid #ccd; border-left: 3px solid #2c4f7c; padding: 6px 8px; margin: 6px 0 2px; white-space: pre; overflow: hidden; break-inside: avoid; text-align: left; }
+.lst { break-inside: avoid; margin-bottom: 10px; }
+.lst .cap { font-size: 9.2pt; margin: 2px 4px 0; }
+.lst .cap b { font-variant: small-caps; }
+.c { color: #6a737d; font-style: italic; }
+.k { color: #8a1c55; font-weight: bold; }
+.n { color: #1f5ea8; }
+table { border-collapse: collapse; width: 100%; font-size: 9pt; margin: 4px 0 2px; break-inside: avoid; }
+th, td { border-top: .5px solid #bbb; padding: 2.5px 5px; text-align: left; vertical-align: top; }
+thead th { border-top: 1.5px solid #222; border-bottom: 1px solid #222; background: #eef1f5; }
+tbody tr:last-child td { border-bottom: 1.5px solid #222; }
+td.r, th.r { text-align: right; white-space: nowrap; }
+.tbl { break-inside: avoid; margin: 8px 0 12px; }
+.tbl .cap { font-size: 9.2pt; text-align: center; margin-bottom: 3px; font-variant: small-caps; }
+.note { font-size: 9.5pt; background: #fbf8ef; border: 1px solid #e2d6b0; padding: 5px 8px; margin: 6px 0 10px; break-inside: avoid; }
+.refs li { font-size: 9.2pt; margin-bottom: 3px; }
+svg text { font-family: "Segoe UI", Arial, sans-serif; }
+/* terminal figures: literal captured output */
+.term { border: 1px solid #333; border-radius: 4px; overflow: hidden; text-align: left; margin: 0 auto; max-width: 100%; }
+.term .bar { background: #2b2b2b; color: #ccc; font: 8pt "Segoe UI", Arial, sans-serif; padding: 3px 8px; }
+.term .bar i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #666; margin-right: 4px; }
+.term .bar span { margin-left: 6px; }
+.term pre { background: #0c0c0c; color: #d4d4d4; border: none; margin: 0; font-size: 7.6pt; line-height: 1.28; padding: 6px 9px; }
+.term .ok { color: #3fb950; font-weight: bold; }
+.term .no { color: #f85149; font-weight: bold; }
+.term .hd { color: #79c0ff; }
+</style>
+</head>
+<body>
+
+<!-- ======================================================= PAGE 1 -->
+<section class="page">
+  <div class="journal"><span>EMBEDDED SYSTEMS &middot; NETWORK SECURITY &middot; TECHNICAL PAPER</span><span>uno-secure-iot v1.0 &middot; December 2026</span></div>
+
+  <div class="title">Secure IoT on a 2&nbsp;KB Microcontroller:<br>OSCORE and EDHOC on an RFC&nbsp;7228 Class&nbsp;0 Device</div>
+  <p class="author">sosemiboi</p>
+  <p class="affil">Independent project &middot; Arduino Uno (ATmega328P) &middot; firmware, tests and tools in <span class="mono">uno_secure_iot/</span></p>
+
+  <div class="abstract">
+    <p class="first"><span class="lead">Abstract</span>&mdash;RFC&nbsp;7228 sorts constrained devices into classes. A <i>Class&nbsp;0</i> device has far less than 10&nbsp;KB of RAM and far less than 100&nbsp;KB of code space, and the RFC describes such devices as too constrained to communicate directly with the Internet in a secure manner: they are expected to sit behind a gateway that does the security for them. The IETF has since standardised a security stack designed for small devices: CoAP for request/response, OSCORE (RFC&nbsp;8613) for end-to-end protection of each message, and EDHOC (RFC&nbsp;9528) for authenticated key exchange. This paper asks whether that stack, including the key exchange, fits on a Class&nbsp;0 device after all.</p>
+    <p>We implement it from scratch on an Arduino Uno: an 8-bit ATmega328P at 16&nbsp;MHz with 2,048 bytes of RAM and 32&nbsp;KB of flash. The firmware contains SLIP, IPv4, ICMP, UDP, a CoAP server with the Echo option, OSCORE with a persistent sequence number and replay protection, and an EDHOC responder (method&nbsp;3, cipher suite&nbsp;2) that accepts the combined EDHOC + OSCORE request of RFC&nbsp;9668. Every cryptographic primitive is hand-written for the 8-bit core: AES-128, AES-CCM, SHA-256, HMAC, HKDF and P-256 elliptic-curve Diffie-Hellman with a constant-time Montgomery ladder. No libraries are used.</p>
+    <p>The whole system uses 23,470 bytes of flash and, at its measured peak, 1,975 of the 2,048 bytes of RAM. Correctness is established three ways: 53 unit tests against the official test vectors (including every intermediate value of the RFC&nbsp;9529 EDHOC trace), 42 whole-stack packet tests, a sanitizer-instrumented fuzz campaign of 400,000 packets, and 18 end-to-end checks in which the unmodified firmware, running in QEMU's ATmega328P emulator, interoperates with aiocoap and the lakers EDHOC library and withstands replayed, tampered and 1,000 malformed packets. Cycle counts obtained with QEMU's instrumentation plugins put the EDHOC handshake at about 78&nbsp;s on the real chip, and each subsequent OSCORE request at about 45&nbsp;ms of cryptography.</p>
+    <p>The answer to the research question is therefore <b>yes</b>: OSCORE and an EDHOC responder fit together on a 2&nbsp;KB Class&nbsp;0 device, with 73 bytes of RAM to spare. The cost is the time of the one-off handshake, which is dominated by 256-bit field multiplication in C on an 8-bit core.</p>
+  </div>
+
+  <p class="terms"><b><i>Index Terms</i></b>&mdash;Constrained devices, RFC 7228 Class 0, CoAP, OSCORE, EDHOC, P-256, AES-CCM, 8-bit microcontroller, ATmega328P, Arduino Uno, end-to-end security, QEMU.</p>
+
+  <div class="factrow">
+    <div><b>1,975 B</b>of 2,048 B RAM at peak</div>
+    <div><b>23.4 KB</b>flash (71.6&nbsp;%)</div>
+    <div><b>~78 s</b>EDHOC handshake</div>
+    <div><b>~45 ms</b>per OSCORE request</div>
+    <div><b>113 / 113</b>automated checks</div>
+  </div>
+</section>
+
+<!-- ======================================================= PAGE 2 -->
+<section class="page">
+  <h2 style="margin-top:0">Key Concepts and Terminology</h2>
+  <p class="kc-intro">The rest of the paper uses the following ideas. Each one is explained here in a few sentences, so the detailed sections can be read without outside references.</p>
+  <div class="kc">
+    <div><b>Class 0 device (RFC 7228).</b> A node with far less than 10&nbsp;KB of RAM and 100&nbsp;KB of flash. The RFC expects such nodes to rely on a gateway for secure Internet communication. The Uno, with 2&nbsp;KB of RAM, is deep inside this class.</div>
+    <div><b>SLIP.</b> Serial Line IP (RFC&nbsp;1055): sends IP packets over a serial line by ending each with the byte <code>0xC0</code> and escaping that byte (and the escape byte <code>0xDB</code>) inside the packet.</div>
+    <div><b>CoAP.</b> The Constrained Application Protocol (RFC&nbsp;7252): HTTP-like GET/PUT/POST on resources such as <code>/temp</code>, over UDP, with a 4-byte header, numeric option codes and response codes like 2.05 (Content) or 4.01 (Unauthorized).</div>
+    <div><b>CON, ACK and separate responses.</b> A confirmable (CON) request is retransmitted until acknowledged. A server that needs time may send an <i>empty ACK</i> at once and the real response later as its own CON message.</div>
+    <div><b>AEAD and AES-CCM.</b> Authenticated encryption with associated data: one operation encrypts a message and computes a tag over it and over extra unencrypted data (the AAD). Any change to either makes decryption fail. OSCORE uses AES-CCM with a 13-byte nonce and an 8-byte tag.</div>
+    <div><b>Nonce.</b> A number that must never repeat under the same key. CCM leaks the XOR of two plaintexts if a nonce is reused, so the sequence number that feeds the nonce must survive reboots.</div>
+    <div><b>OSCORE.</b> Object Security for Constrained RESTful Environments (RFC&nbsp;8613). It encrypts the CoAP method, path, options and payload into a COSE object and moves them into the payload, leaving only what proxies need in the clear. It protects the message itself, end to end, whatever the transport.</div>
+    <div><b>Security context.</b> The state OSCORE derives from a Master Secret and Salt with HKDF: a Sender Key, a Recipient Key, a Common IV, the sender sequence number and a replay window.</div>
+    <div><b>Partial IV, kid and replay window.</b> Each request carries its sender's sequence number (the Partial IV) and key id (kid). The server remembers the highest number seen and a bitmap of the 32 before it, and rejects anything already seen.</div>
+    <div><b>Echo option.</b> RFC&nbsp;9175. After a reboot the server's replay window is lost. It answers the first request with 4.01 and a random Echo value; a request that echoes it back is provably fresh (RFC&nbsp;8613 Appendix&nbsp;B.1.2).</div>
+    <div><b>HKDF.</b> The HMAC-based key derivation function (RFC&nbsp;5869): <i>Extract</i> condenses input key material into a pseudorandom key, <i>Expand</i> stretches that into labelled output keys.</div>
+    <div><b>CBOR and COSE.</b> CBOR (RFC&nbsp;8949) is a compact binary JSON. COSE (RFC&nbsp;9052) defines how to encrypt and sign CBOR objects; OSCORE and EDHOC both build on it.</div>
+    <div><b>EDHOC.</b> Ephemeral Diffie-Hellman Over COSE (RFC&nbsp;9528): a three-message authenticated key exchange whose output is an OSCORE security context. In <i>method&nbsp;3</i> both sides authenticate with static Diffie-Hellman keys, so no signature algorithm is needed.</div>
+    <div><b>Cipher suite 2.</b> The EDHOC suite using AES-CCM-16-64-128, SHA-256, an 8-byte MAC and the NIST curve P-256. It is the suite of the RFC&nbsp;9529 method-3 trace and of the lakers library.</div>
+    <div><b>Transcript hash.</b> TH_2, TH_3, TH_4: SHA-256 over everything exchanged so far. Every key and MAC depends on them, which binds the session to the exact messages sent.</div>
+    <div><b>Forward secrecy.</b> Fresh ephemeral keys per handshake, discarded afterwards: stealing a static key later does not decrypt recorded sessions.</div>
+    <div><b>Elliptic-curve scalar multiplication.</b> Computing k&middot;P, the core operation of elliptic-curve Diffie-Hellman. On P-256 it is about 256 point doublings and additions, each a dozen multiplications of 256-bit numbers modulo a prime.</div>
+    <div><b>Montgomery ladder and constant time.</b> A scalar multiplication that does the same work for every key bit, swapping two points with a branch-free mask. Its running time does not depend on the secret.</div>
+    <div><b>Montgomery multiplication.</b> A way to compute a&middot;b mod p with shifts and adds instead of division, by working in a scaled representation (a&middot;R mod p).</div>
+    <div><b>Stack painting.</b> Filling free RAM with a known byte at boot; later, the deepest overwritten byte gives the peak stack use.</div>
+    <div><b>QEMU and TCG plugins.</b> QEMU emulates an ATmega328P board (<code>-machine arduino-uno</code>) and runs the same firmware image. Its plugins can count every executed basic block, from which exact instruction and cycle counts follow.</div>
+    <div><b>aiocoap and lakers.</b> An independent Python CoAP/OSCORE/EDHOC implementation, and the Rust EDHOC library it uses. Interoperating with them shows the firmware speaks the standards, not a private dialect.</div>
+  </div>
+  <div class="kw"><b>Keywords:</b>
+    <span>ATmega328P</span><span>AVR</span><span>2 KB SRAM</span><span>RFC 7228</span><span>RFC 7252</span><span>RFC 8613</span><span>RFC 9528</span><span>RFC 9529</span><span>RFC 9668</span><span>RFC 9175</span><span>SLIP</span><span>IPv4</span><span>UDP</span><span>CoAP</span><span>OSCORE</span><span>EDHOC</span><span>COSE</span><span>CBOR</span><span>AES-CCM</span><span>SHA-256</span><span>HKDF</span><span>P-256</span><span>Montgomery ladder</span><span>replay window</span><span>Echo</span><span>stack painting</span><span>QEMU</span><span>aiocoap</span>
+  </div>
+</section>
+
+<!-- ======================================================= BODY -->
+<h2>1. Introduction</h2>
+<p>Most connected sensors are built around very small microcontrollers. They are cheap, run for years on a battery, and have a few kilobytes of RAM. Securing their traffic is usually delegated: the device talks an unprotected or link-layer-protected protocol to a gateway, and the gateway speaks TLS to the Internet. That design puts trust in every hop. If the gateway is compromised, so is every message that passes through it.</p>
+<p>RFC&nbsp;7228 formalises this. It defines three classes of constrained device and states that Class&nbsp;0 devices, with far less than 10&nbsp;KB of RAM, are too constrained to communicate directly with the Internet in a secure manner. Meanwhile the IETF has standardised a security stack meant for small devices. OSCORE protects each CoAP message end to end, so a gateway can forward it without being able to read or alter it. EDHOC lets two devices that have never shared a secret establish an OSCORE context with a three-message handshake of a few hundred bytes. Measurements of this stack so far have targeted 32-bit microcontrollers with tens to hundreds of kilobytes of RAM [16].</p>
+<p>This paper tests the boundary directly. The platform is the Arduino Uno: an ATmega328P with 2,048 bytes of SRAM, 32&nbsp;KB of flash and an 8-bit core at 16&nbsp;MHz, with no external hardware. The question (RQ) is: <i>can an RFC&nbsp;7228 Class&nbsp;0 device run CoAP, OSCORE and an EDHOC responder itself, end to end, with standard peers, and what does it cost?</i></p>
+<p>The contributions are:</p>
+<ul>
+  <li>A complete, from-scratch implementation of SLIP, IPv4/ICMP/UDP, CoAP (with Echo and separate responses), OSCORE and an EDHOC responder (method&nbsp;3, suite&nbsp;2, combined request of RFC&nbsp;9668) for the ATmega328P, in about 3,000 lines of C, with every cryptographic primitive written for the 8-bit core.</li>
+  <li>A memory design in which the whole system shares one 168-byte packet buffer and the EDHOC responder works in four 32-byte scratch buffers plus a 101-byte session, so that peak RAM use is 1,975 of 2,048 bytes.</li>
+  <li>A verification chain: official test vectors for every primitive and for every intermediate value of an EDHOC session; packet-level tests of the whole stack; and end-to-end interoperability tests against aiocoap and lakers with the unmodified firmware running in QEMU, including replay, tampering and fuzzing.</li>
+  <li>Exact cost figures (flash per module, static and peak RAM, cycle counts per operation) and an account of the engineering problems that a 2&nbsp;KB budget, a 20-second cryptographic operation and an emulator caused, with their fixes.</li>
+</ul>
+
+<h2>2. Background and Related Work</h2>
+<h3>2.1 The protocol stack</h3>
+<p>CoAP [3] carries requests and responses in UDP datagrams with a 4-byte header, a token that matches responses to requests, and options encoded as deltas. Its reliability layer is simple: a confirmable message is retransmitted with exponential back-off until it is acknowledged. The Echo option [8] lets a server verify that a request is fresh.</p>
+<p>OSCORE [4] derives, from a Master Secret and Salt shared by two endpoints, a Sender Key, a Recipient Key and a Common IV. A protected request carries its sender's kid and a Partial IV (the sender sequence number) in the OSCORE option; the nonce is the Common IV XORed with the padded kid and Partial IV. The method, the URI path and most options move into the encrypted payload, and the outer message is a POST with code 2.04 responses. Replay protection is a sliding window on the recipient side. Because the window is volatile, a server that reboots must either persist it or verify freshness with Echo (Appendix&nbsp;B.1.2), and a sender must never reuse a sequence number, so it persists a reservation in non-volatile memory in steps of K (Appendix&nbsp;B.1.1).</p>
+<p>EDHOC [5] is a SIGMA-I style key exchange built from COSE. The Initiator sends message_1 with its ephemeral public key G_X. The Responder answers with message_2: its ephemeral key G_Y and an encrypted part containing its identity and a MAC that, in method&nbsp;3, is keyed by a Diffie-Hellman value involving its static key. The Initiator authenticates in message_3 the same way. The output is a pseudorandom key from which an OSCORE Master Secret and Salt are exported. RFC&nbsp;9668 [7] lets the Initiator send message_3 together with its first OSCORE request, saving a round trip.</p>
+<h3>2.2 Related work</h3>
+<p>Hristozov et al. [16] measured OSCORE and EDHOC implementations on 32-bit Cortex-M platforms and found them practical for Class&nbsp;1 and Class&nbsp;2 devices. Libraries such as uOSCORE/uEDHOC and the Rust library lakers [18] target the same class of hardware. Dunkels' uIP [17] showed that a useful TCP/IP stack fits on 8-bit microcontrollers by sharing a single packet buffer between all layers; this design reuses that idea. We found no published implementation of OSCORE together with an EDHOC responder on an 8-bit device with 2&nbsp;KB of RAM. The contribution here is to show that one fits and to measure it, not to propose new protocols.</p>
+
+<h2>3. Platform and Toolchain</h2>
+<p>The target is the ATmega328P on an unmodified Arduino Uno: an 8-bit AVR core with 32 general-purpose registers, a hardware 8&times;8-bit multiplier (two cycles), no cache, and a Harvard architecture in which constants in flash must be read with the <code>LPM</code> instruction. The PC side uses Python 3.11 with aiocoap and lakers. The firmware is compiled with the avr-gcc that ships with the Arduino IDE. QEMU 11.1 runs the same ELF image for testing.</p>
+<div class="tbl"><div class="cap">Table I. Build configuration and memory footprint (v1.0)</div>
+<table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody>
+<tr><td>MCU / clock</td><td>ATmega328P, 16&nbsp;MHz crystal, 5&nbsp;V (Arduino Uno R3)</td></tr>
+<tr><td>Memories</td><td>32,768&nbsp;B flash (0.5&nbsp;KB used by the bootloader), 2,048&nbsp;B SRAM, 1,024&nbsp;B EEPROM</td></tr>
+<tr><td>Compiler / flags</td><td>avr-gcc 7.3.0, <code>-Os -flto -ffunction-sections -fdata-sections -Wl,--gc-sections</code></td></tr>
+<tr><td>Link</td><td>USB serial at 115,200 baud (U2X, UBRR=16), SLIP framing, IPv4 10.0.0.2</td></tr>
+<tr><td>Flash used</td><td><b>23,470&nbsp;B</b> (71.6&nbsp;%), including 313&nbsp;B of keys and credentials</td></tr>
+<tr><td>Static RAM (.data + .bss)</td><td><b>746&nbsp;B</b> (36.4&nbsp;%)</td></tr>
+<tr><td>Peak stack (stack painting, after the full test workload)</td><td><b>1,229&nbsp;B</b></td></tr>
+<tr><td>Total RAM at peak</td><td><b>1,975&nbsp;B of 2,048&nbsp;B</b> (73&nbsp;B spare)</td></tr>
+</tbody></table></div>
+<figure>
+<!--FIG_BUILD-->
+<figcaption><b>Fig. 1.</b> Building the firmware. The memory report is avr-size's, for the image that is flashed. "Data" is static RAM only; the stack comes on top (Table&nbsp;I).</figcaption>
+</figure>
+
+<h2>4. System Architecture</h2>
+<p>Figure&nbsp;2 shows the layers. The PC runs an ordinary CoAP client (aiocoap). A small gateway program wraps each UDP datagram in an IPv4 header and SLIP-encodes it onto the serial line. It does nothing else: it holds no keys and cannot read protected traffic. On the Uno, bytes arrive by interrupt in a ring buffer; the main loop runs the SLIP decoder, and each complete frame goes through IPv4, UDP and CoAP. Requests carrying an OSCORE option are unprotected, dispatched to a resource and protected again. EDHOC messages go to the responder. Every reply is built <i>in place</i>, in the buffer that held the request.</p>
+<figure>
+<svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs><style>.bx{stroke:#2c4f7c;stroke-width:1.2}.lt{font-size:11px;fill:#fff;font-weight:bold}.sm{font-size:9.6px;fill:#222}.ar{stroke:#444;stroke-width:1.2;fill:none;marker-end:url(#a)}</style>
+  <marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#444"/></marker></defs>
+  <rect x="4" y="8" width="170" height="284" rx="5" fill="#eef2f7" stroke="#9aa9bd"/>
+  <text x="89" y="26" text-anchor="middle" style="font-size:12px;font-weight:bold">PC</text>
+  <rect x="18" y="40" width="142" height="54" rx="4" fill="#fff" class="bx"/><text x="89" y="62" text-anchor="middle" class="sm">CoAP client (aiocoap)</text><text x="89" y="78" text-anchor="middle" class="sm">OSCORE + EDHOC (lakers)</text>
+  <rect x="18" y="112" width="142" height="54" rx="4" fill="#fff" class="bx"/><text x="89" y="134" text-anchor="middle" class="sm">gateway.py</text><text x="89" y="150" text-anchor="middle" class="sm">UDP &#8596; IPv4 + SLIP</text>
+  <rect x="18" y="184" width="142" height="44" rx="4" fill="#fff" class="bx"/><text x="89" y="203" text-anchor="middle" class="sm">test_system.py, fuzz.py,</text><text x="89" y="217" text-anchor="middle" class="sm">ping.py (raw IPv4 port)</text>
+  <path d="M89,94 L89,110" class="ar"/><path d="M89,184 L89,168" class="ar"/>
+  <text x="89" y="252" text-anchor="middle" class="sm">holds no keys: sees only</text><text x="89" y="266" text-anchor="middle" class="sm">OSCORE ciphertext</text>
+  <path d="M162,140 L232,140" class="ar"/><path d="M232,150 L162,150" class="ar"/>
+  <text x="197" y="132" text-anchor="middle" class="sm">USB serial</text><text x="197" y="166" text-anchor="middle" class="sm">115200 Bd</text>
+  <rect x="236" y="8" width="460" height="284" rx="5" fill="#f7f7f7" stroke="#999"/>
+  <text x="466" y="26" text-anchor="middle" style="font-size:12px;font-weight:bold">Arduino Uno: ATmega328P, 2,048 B RAM</text>
+  <rect x="246" y="36" width="96" height="40" fill="#1d3557"/><text x="294" y="60" class="lt" text-anchor="middle">Resources</text>
+  <rect x="348" y="36" width="338" height="40" rx="3" fill="#fff" class="bx"/><text x="517" y="53" text-anchor="middle" class="sm">/temp /vcc /led (OSCORE only) &#183; /info /stats /.well-known/core</text><text x="517" y="68" text-anchor="middle" class="sm">internal temperature sensor, bandgap &#8594; Vcc, LED on PB5</text>
+  <rect x="246" y="82" width="96" height="40" fill="#8a1c55"/><text x="294" y="106" class="lt" text-anchor="middle">Security</text>
+  <rect x="348" y="82" width="165" height="40" rx="3" fill="#fff" class="bx"/><text x="430" y="99" text-anchor="middle" class="sm">OSCORE (RFC 8613)</text><text x="430" y="113" text-anchor="middle" class="sm">2 contexts, replay window, Echo</text>
+  <rect x="519" y="82" width="167" height="40" rx="3" fill="#fff" class="bx"/><text x="602" y="99" text-anchor="middle" class="sm">EDHOC responder (RFC 9528)</text><text x="602" y="113" text-anchor="middle" class="sm">method 3, suite 2, RFC 9668</text>
+  <rect x="246" y="128" width="96" height="40" fill="#2c4f7c"/><text x="294" y="152" class="lt" text-anchor="middle">Application</text>
+  <rect x="348" y="128" width="338" height="40" rx="3" fill="#fff" class="bx"/><text x="517" y="145" text-anchor="middle" class="sm">CoAP server (RFC 7252): options, Echo, empty ACK + separate response,</text><text x="517" y="159" text-anchor="middle" class="sm">duplicate detection, CBOR (RFC 8949) subset</text>
+  <rect x="246" y="174" width="96" height="40" fill="#3d6aa3"/><text x="294" y="198" class="lt" text-anchor="middle">Network</text>
+  <rect x="348" y="174" width="338" height="40" rx="3" fill="#fff" class="bx"/><text x="517" y="191" text-anchor="middle" class="sm">IPv4 + ICMP echo + UDP, checksums, one 168-byte packet buffer</text><text x="517" y="205" text-anchor="middle" class="sm">shared by every layer; replies built in place</text>
+  <rect x="246" y="220" width="96" height="30" fill="#5d86bd"/><text x="294" y="239" class="lt" text-anchor="middle">Link</text>
+  <rect x="348" y="220" width="338" height="30" rx="3" fill="#fff" class="bx"/><text x="517" y="239" text-anchor="middle" class="sm">SLIP (RFC 1055) over UART, 128-byte interrupt receive ring</text>
+  <rect x="246" y="256" width="440" height="28" fill="#555"/><text x="466" y="274" class="lt" text-anchor="middle">Crypto: AES-128 &#183; AES-CCM &#183; SHA-256 &#183; HMAC &#183; HKDF &#183; P-256  |  Platform: Timer1, WDT, ADC, EEPROM, RNG</text>
+</svg>
+<figcaption><b>Fig. 2.</b> System architecture. The gateway only reframes packets; all security terminates on the Uno. The same firmware image runs on the board or in QEMU's <code>arduino-uno</code> machine, where the gateway connects over TCP instead of USB.</figcaption>
+</figure>
+<div class="tbl"><div class="cap">Table II. Source modules (flash and static RAM of each object file before link-time garbage collection)</div>
+<table><thead><tr><th>Module</th><th>Responsibility</th><th class="r">Flash (B)</th><th class="r">RAM (B)</th></tr></thead><tbody>
+<tr><td><code>coap.c</code></td><td>CoAP parse/build, resources, OSCORE and EDHOC dispatch, two OSCORE contexts, statistics</td><td class="r">4,388</td><td class="r">227</td></tr>
+<tr><td><code>p256.c</code></td><td>Field arithmetic (Montgomery, 16-bit limbs), complete point addition, ladder, decompression</td><td class="r">3,898</td><td class="r">0</td></tr>
+<tr><td><code>sha256.c</code></td><td>SHA-256, HMAC, HKDF (streaming), constant-time compare, wipe</td><td class="r">3,730</td><td class="r">0</td></tr>
+<tr><td><code>edhoc.c</code></td><td>EDHOC responder: message_1 &#8594; message_2, message_3, error messages, exporter</td><td class="r">3,377</td><td class="r">101</td></tr>
+<tr><td><code>oscore.c</code></td><td>Context derivation, nonce/AAD, protect/unprotect, replay window, Echo, sequence reservation</td><td class="r">2,199</td><td class="r">0</td></tr>
+<tr><td><code>aes.c</code></td><td>AES-128 (on-the-fly key schedule, S-box in flash), CCM with 8-byte tag</td><td class="r">1,784</td><td class="r">0</td></tr>
+<tr><td><code>plat_avr.c</code></td><td>UART + ring, Timer1, watchdog, ADC sensors, EEPROM, RNG, stack painting</td><td class="r">1,682</td><td class="r">176</td></tr>
+<tr><td><code>net.c</code> / <code>cbor.c</code> / <code>slip.c</code></td><td>IPv4, ICMP, UDP / CBOR subset / SLIP receive</td><td class="r">1,062 / 930 / 164</td><td class="r">4 / 0 / 4</td></tr>
+<tr><td><code>keys.c</code> / <code>main.c</code></td><td>Generated keys and credentials (flash) / main loop and the packet buffer</td><td class="r">313 / 62</td><td class="r">0 / 168</td></tr>
+</tbody></table></div>
+
+<h2>5. Networking in One Buffer</h2>
+<p>The firmware has a single 168-byte packet buffer. The largest packet it must accept is message_1 from aiocoap, about 95 bytes with headers, because aiocoap adds an EAD item to it. SLIP decodes straight into the buffer; IPv4 checks version, header checksum, length, fragmentation and destination address, then hands ICMP echo requests and UDP datagrams on. ICMP replies are formed by swapping addresses and rewriting the type and checksum. UDP datagrams to port 5683 go to CoAP. Every layer writes its reply over the request and returns the new length; IPv4 and UDP headers are rebuilt with fresh checksums on the way out.</p>
+<p>CoAP needs no buffers of its own. Options are parsed in one pass. Uri-Path segments are joined into a 24-byte path string; unknown critical options produce 4.02, as the RFC requires, and a payload marker without a payload produces 4.00. The last message ID is remembered, so a retransmitted CON request gets an empty ACK and is not executed twice. Requests that need slow cryptography (EDHOC) are answered with an empty ACK <i>before</i> the work starts, through a small helper that builds a 32-byte IPv4/UDP packet on the stack and sends it at once. The response follows later as a separate CON message, so a client does not retransmit while the Uno computes.</p>
+
+<h2>6. Cryptography on an 8-bit Core</h2>
+<h3>6.1 Symmetric primitives</h3>
+<p>AES-128 expands the key on the fly, one round key at a time, instead of storing 176 bytes of expanded key. The S-box lives in flash, and <code>xtime</code> is computed without branches. The AVR has no data cache and <code>LPM</code> takes the same time for every address, so table lookups do not leak timing as they do on cached processors. CCM is implemented for the OSCORE/EDHOC parameters only: 13-byte nonce, length field L=2, 8-byte tag. It works in place, and decryption checks the tag in constant time and wipes the plaintext if it is wrong. SHA-256 and HMAC stream their input, with a variant that reads directly from flash for credentials. HKDF-Expand is split into <i>begin</i>, a caller-driven stream of info bytes, and <i>end</i>. Every key we derive is at most 32 bytes (one HMAC block), so no CBOR info structure is ever built in memory.</p>
+<h3>6.2 P-256</h3>
+<p>Field elements are sixteen 16-bit limbs in Montgomery form, multiplied with the CIOS method [12], [13]; because p&nbsp;&equiv;&nbsp;&minus;1 mod 2<sup>16</sup>, the per-limb Montgomery factor is 1. Addition and subtraction are branch-free with a masked final correction. Points use projective coordinates and the <i>complete</i> addition formula for a&nbsp;=&nbsp;&minus;3 of Renes, Costello and Batina [14]. It is valid for every input, including doubling and the point at infinity, so the ladder needs no special cases that could leak. Scalar multiplication is a Montgomery ladder over all 256 bits with a masked conditional swap (Listing&nbsp;1). Inversion is exponentiation by p&minus;2. Point decompression, needed because EDHOC sends only x-coordinates, is a square root by exponentiation with (p+1)/4.</p>
+<div class="lst"><pre><span class="k">for</span> (i = 255; i &gt;= 0; i--) {
+    uint8_t bit = (k[31 - (i &gt;&gt; 3)] &gt;&gt; (i &amp; 7)) &amp; 1;
+    pt_cswap(&amp;r0, &amp;r1, bit);      <span class="c">/* mask = -bit; x ^= mask &amp; (x ^ y), no branch */</span>
+    pt_add(&amp;r1, &amp;r0, &amp;r1);        <span class="c">/* R1 = R0 + R1   (complete formula)          */</span>
+    pt_add(&amp;r0, &amp;r0, &amp;r0);        <span class="c">/* R0 = 2 R0      (same formula, no special case) */</span>
+    pt_cswap(&amp;r0, &amp;r1, bit);
+    <span class="n">plat_alive</span>();                 <span class="c">/* the watchdog is also fed inside fe_mul */</span>
+}</pre><div class="cap"><b>Listing 1.</b> The constant-time Montgomery ladder (<code>p256.c</code>). Both points are 96 bytes; the whole multiplication needs about 400 bytes of stack.</div></div>
+
+<h2>7. OSCORE</h2>
+<p>The Uno holds two security contexts of 79 bytes each: one pre-shared and one filled in by EDHOC. Derivation follows RFC&nbsp;8613 Section&nbsp;3.2, streaming the <code>info</code> array into HKDF-Expand. For a request, the OSCORE option is parsed and the context is looked up by kid. Kid contexts and reserved flag bits are rejected. The nonce is formed, and the AAD (<code>Enc_structure</code> around the external AAD array) is built in a 40-byte stack buffer. The ciphertext is then decrypted in place. The replay window (highest sequence number plus a 32-bit bitmap) is checked before decryption and updated only after decryption succeeds, so forged packets cannot move it.</p>
+<p>Two reboot problems are handled as the RFC recommends. <b>Own sequence numbers</b> are reserved in EEPROM in steps of K&nbsp;=&nbsp;32. At boot the context starts from the stored reservation, so a nonce can never repeat, at a cost of at most one EEPROM write per 32 messages. A per-boot write limit means a bug cannot wear the EEPROM out. <b>The replay window</b> is not stored. After a reboot the first authentic request is answered with a protected 4.01 containing an 8-byte random Echo value, encrypted under the Uno's <i>own</i> fresh Partial IV, so that a replayed request can never make the Uno reuse a nonce. A request that returns the Echo value re-initialises the window. aiocoap handles this exchange automatically; in the tests the first request after boot succeeds in 0.4&nbsp;s.</p>
+
+<h2>8. The EDHOC Responder</h2>
+<figure>
+<svg viewBox="0 0 700 250" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs><style>.t{font-size:10px;fill:#111}.s{font-size:9px;fill:#444}.ln{stroke:#555;stroke-width:1.2}.ar{stroke:#2c4f7c;stroke-width:1.5;fill:none;marker-end:url(#b)}</style>
+  <marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2c4f7c"/></marker></defs>
+  <text x="70" y="16" text-anchor="middle" style="font-size:11px;font-weight:bold">Initiator (PC, lakers)</text>
+  <text x="620" y="16" text-anchor="middle" style="font-size:11px;font-weight:bold">Responder (Uno)</text>
+  <line x1="70" y1="24" x2="70" y2="244" class="ln"/><line x1="620" y1="24" x2="620" y2="244" class="ln"/>
+  <path d="M72,42 L616,42" class="ar"/><text x="345" y="36" text-anchor="middle" class="t">POST /.well-known/edhoc: true, message_1 = (3, [6,2], G_X, C_I, EAD)</text>
+  <path d="M616,58 L74,58" class="ar"/><text x="345" y="70" text-anchor="middle" class="s">empty ACK, immediately</text>
+  <rect x="440" y="76" width="176" height="62" fill="#fbf8ef" stroke="#e2d6b0"/>
+  <text x="528" y="90" text-anchor="middle" class="s">y &#8592; RNG; G_Y = y&#183;G</text><text x="528" y="103" text-anchor="middle" class="s">G_XY = y&#183;G_X; G_RX = r&#183;G_X</text>
+  <text x="528" y="116" text-anchor="middle" class="s">TH_2, PRK_2e, PRK_3e2m, MAC_2</text><text x="528" y="129" text-anchor="middle" class="s">3 scalar mults: 58 s on the Uno</text>
+  <path d="M616,148 L74,148" class="ar"/><text x="345" y="142" text-anchor="middle" class="t">2.04 (separate CON): message_2 = G_Y &#8214; CIPHERTEXT_2(C_R, kid_R, MAC_2)</text>
+  <text x="130" y="170" class="s">verifies MAC_2: it is the Uno</text>
+  <path d="M72,186 L616,186" class="ar"/><text x="345" y="180" text-anchor="middle" class="t">POST + OSCORE + EDHOC option: message_3 &#8214; OSCORE(GET /temp)</text>
+  <path d="M616,200 L74,200" class="ar"/><text x="345" y="212" text-anchor="middle" class="s">empty ACK; then G_IY = y&#183;G_I, MAC_3 check, PRK_out, OSCORE context (20 s)</text>
+  <path d="M616,234 L74,234" class="ar"/><text x="345" y="228" text-anchor="middle" class="t">2.04 OSCORE-protected 2.05 Content</text>
+</svg>
+<figcaption><b>Fig. 3.</b> The handshake as implemented, with the combined request of RFC&nbsp;9668: one round trip for message_1/2 and one for message_3 together with the first protected request. Times are cycle-count estimates for the real chip (Section&nbsp;11).</figcaption>
+</figure>
+<p>The responder keeps 101 bytes of state between message_1 and message_3: the connection identifiers, the ephemeral private key y, PRK_3e2m and TH_3. Everything else lives in four 32-byte stack buffers, whose roles change from step to step. In message_1 processing, for example, buffer A holds H(message_1), then y(G_X), then PRK_2e. The EDHOC KDF info <code>(label, context, length)</code> is never assembled. Its CBOR header is written into the HMAC, and the context is streamed from RAM or straight from flash (CRED_R and CRED_I are 95&ndash;107-byte CBOR credentials stored only in flash). message_2 is written directly into the response scratch buffer: G_Y, then PLAINTEXT_2, which is hashed into TH_3 and finally XORed with the keystream in place. The static private key is copied into RAM only for the one multiplication that needs it and is wiped afterwards. Connection identifiers follow the one-byte-integer encoding of RFC&nbsp;9528 Section&nbsp;3.3.2; C_R is 0x27 unless the Initiator already chose that value, which also reproduces the RFC&nbsp;9529 trace exactly. On success the exporter derives the OSCORE Master Secret and Salt, and the second context is set up with Sender ID C_I and Recipient ID C_R.</p>
+<p>Two choices made this fit. <b>Cipher suite&nbsp;2 (P-256)</b> was chosen instead of the planned suite&nbsp;0 (X25519) because the method-3 trace in RFC&nbsp;9529 and the lakers library both use suite&nbsp;2. That turned every intermediate value of a real session into a unit test, and made interoperability with an independent implementation possible. <b>Method&nbsp;3</b> (static Diffie-Hellman for both parties) needs no signature algorithm, which avoids a second large public-key primitive in flash.</p>
+
+<h2>9. Platform Services</h2>
+<p><b>Randomness.</b> The ATmega328P has no random-number generator. Two physical sources feed a 16-byte pool. The first is the low byte of the 16&nbsp;MHz Timer1, sampled at every UART receive interrupt (host timing jitter). The second is the same timer sampled in the watchdog interrupt, which runs from an independent 128&nbsp;kHz RC oscillator whose drift against the crystal is genuine noise. Output is SHA-256 over the pool, a 16-byte state, a counter and the timer. Half of each hash is output and half becomes the new state. A seed in EEPROM, mixed with ADC noise and rewritten at every boot, makes the state differ across reboots. <code>plat_random</code> reports whether at least 32 watchdog samples have been mixed in.</p>
+<p><b>Watchdog.</b> The watchdog runs in interrupt-then-reset mode with a 64&nbsp;ms period. Its interrupt re-arms itself only if the main code called <code>plat_alive()</code> since the last one; otherwise the next period resets the chip. One P-256 scalar multiplication takes about 20&nbsp;s and a single ladder step about 77&nbsp;ms, longer than a watchdog period. So <code>plat_alive()</code> is called inside the field multiplication, about every 3&nbsp;ms.</p>
+<p><b>Stack measurement.</b> A naked function in the <code>.init3</code> section disables the watchdog left over from a reset and fills all free RAM with <code>0xAA</code> before C starts. <code>GET /stats</code> reports the deepest overwritten byte, so the device measures its own peak memory use under real traffic.</p>
+
+<h2>10. Verification</h2>
+<h3>10.1 Unit tests against the standards</h3>
+<p>The protocol code is compiled unchanged for the PC with gcc; only the platform layer is replaced by a 40-line stub that can inject a chosen "random" value. A script extracts the test vectors from the RFC text files themselves. The EDHOC test injects the trace's ephemeral key, feeds message_1 from RFC&nbsp;9529 Section&nbsp;3, and requires message_2 to equal the RFC's bytes exactly. It then feeds the trace's message_3 and requires the derived OSCORE keys to equal those from the trace's Master Secret and Salt. Negative tests cover tampering, unsupported suites, points not on the curve, truncation and replay.</p>
+<div class="tbl"><div class="cap">Table III. Unit-test coverage (all pass)</div>
+<table><thead><tr><th>Component</th><th>Reference</th><th class="r">Checks</th></tr></thead><tbody>
+<tr><td>AES-128</td><td>FIPS 197 Appendix C.1</td><td class="r">1</td></tr>
+<tr><td>AES-CCM, encrypt and decrypt, tamper rejection</td><td>RFC 3610 Packet Vectors #1&ndash;#6</td><td class="r">14</td></tr>
+<tr><td>SHA-256, HMAC, HKDF</td><td>FIPS 180-4, RFC 4231 test 2, RFC 5869 test 1</td><td class="r">6</td></tr>
+<tr><td>P-256: G_Y = y&#183;G, decompression, G_XY</td><td>RFC 9529 Section 3</td><td class="r">6</td></tr>
+<tr><td>OSCORE: key derivation, C.4 request, C.7 / C.8 responses, replay, Echo</td><td>RFC 8613 Appendix C</td><td class="r">16</td></tr>
+<tr><td>EDHOC responder: message_2 byte-exact, message_3, exported keys, errors</td><td>RFC 9529 Section 3</td><td class="r">10</td></tr>
+<tr><td>Whole stack: SLIP, IPv4, ICMP, UDP, CoAP, OSCORE+Echo, EDHOC over CoAP, combined request</td><td>packets into <code>net_input()</code></td><td class="r">38</td></tr>
+</tbody></table></div>
+<figure>
+<!--FIG_UNIT-->
+<figcaption><b>Fig. 4.</b> Unit tests (excerpt; three checks per section shown). The EDHOC section reproduces the RFC&nbsp;9529 session byte for byte.</figcaption>
+</figure>
+<h3>10.2 Memory safety under random input</h3>
+<p>The same protocol code is also built with clang's AddressSanitizer and UndefinedBehaviorSanitizer, which stop the program at the first out-of-bounds access or undefined operation. A randomised test (<code>tests/fuzz_stack.c</code>) then feeds it six kinds of input: raw bytes through the SLIP decoder, mutated IPv4/UDP/ICMP headers, mutated CoAP messages, OSCORE requests that decrypt correctly but carry random inner messages (what an authenticated but hostile peer could send), mutated EDHOC message_1 and mutated message_3 after a real message_1. Three seeds of 100,000 iterations each (about 134,000 packets per seed, of which about 22,700 passed OSCORE decryption and about 75 completed EDHOC) produced no sanitizer report, and the device answered a normal request afterwards. This review found one real defect, now fixed: with every counter at its maximum, the <code>/stats</code> text (88 characters) would have overrun the 64-byte response buffer. The sanitizer build reproduces that overrun on the old code; the buffer is now 96 bytes and every text writer is bounded by it. Option numbers that would wrap past 65,535, Echo options outside 1..40 bytes, and Uri-Path segments containing <code>/</code> are now rejected as well.</p>
+<h3>10.3 End to end, with independent implementations</h3>
+<p>QEMU's <code>arduino-uno</code> machine executes the same <code>firmware.elf</code> that is flashed to the board; its serial port is exposed as a TCP socket, to which the gateway connects instead of a COM port. The harness <code>test_system.py</code> drives aiocoap (and, through it, lakers) for normal traffic. For attacks it uses a separate, deliberately minimal OSCORE client written directly from RFC&nbsp;8613 with Python's <code>cryptography</code> AES-CCM, so it can send what no correct library would: an exact replay under a new message ID, a ciphertext with one flipped bit, and a modified Partial IV. Finally it sends 1,000 malformed packets (random bytes, broken headers, truncations, mutated CoAP/OSCORE/EDHOC messages) and checks that the device still answers.</p>
+<figure>
+<!--FIG_SYSTEM-->
+<figcaption><b>Fig. 5.</b> The end-to-end run against the emulated Uno: 18 of 18 checks pass. The first EDHOC request includes the whole handshake (3.5&nbsp;s in QEMU, which runs faster than the real chip); the next two reuse the derived context. The final <code>/stats</code> line is the device's own report: 1,008 packets received, 422 rejected as malformed, peak stack 1,229 bytes.</figcaption>
+</figure>
+<figure>
+<!--FIG_GATEWAY-->
+<figcaption><b>Fig. 6.</b> The gateway's trace of the handshake. message_1 (64-byte CoAP message) is acknowledged at once; message_2 follows as a separate CON response; the combined message_3 + OSCORE request is handled the same way, and later requests are piggy-backed 2.04 OSCORE responses.</figcaption>
+</figure>
+
+<h2>11. Results</h2>
+<h3>11.1 Memory</h3>
+<p>Static RAM is 746 bytes. The largest items are the 168-byte packet buffer, the 128-byte UART ring, two 79-byte OSCORE contexts, the 101-byte EDHOC session and a 96-byte response scratch buffer. The measured peak stack is 1,229 bytes; it occurs in EDHOC message_1 processing, where the CoAP and EDHOC frames, four 32-byte work buffers, an HMAC context and the P-256 ladder (two 96-byte points plus field temporaries) are live at once. The total, 1,975 bytes, leaves 73 bytes free. Flash use is 23.4&nbsp;KB, of which P-256, SHA-256/HMAC/HKDF and EDHOC are about half.</p>
+<h3>11.2 Time</h3>
+<p>QEMU does not model AVR timing, so time on the real chip was obtained by counting. The <code>hotblocks</code> plugin reports how often each translated basic block executed, and the <code>stoptrigger</code> plugin stops at a marker function placed after the operation. Each instruction in each block is assigned its datasheet cycle count (two for multiply, load, store, push and pop; branches and skips averaged at 1.5). The difference between two markers is the operation's cost. The result is accurate to a few percent and is reproducible with <code>host/measure_cycles.py</code>.</p>
+<div class="tbl"><div class="cap">Table IV. Cost on a 16 MHz ATmega328P (cycle counts from QEMU instrumentation)</div>
+<table><thead><tr><th>Operation</th><th class="r">Instructions</th><th class="r">Cycles</th><th class="r">Time</th></tr></thead><tbody>
+<tr><td>AES-128, one block</td><td class="r">32,800</td><td class="r">41,791</td><td class="r">2.6 ms</td></tr>
+<tr><td>AES-CCM encrypt + decrypt, 32 B message, 20 B AAD</td><td class="r">570,633</td><td class="r">705,420</td><td class="r">44 ms</td></tr>
+<tr><td>P-256 scalar multiplication</td><td class="r">222.3 M</td><td class="r">314.4 M</td><td class="r">19.7 s</td></tr>
+<tr><td>EDHOC message_1 &#8594; message_2 (3 multiplications + decompression)</td><td class="r">660.2 M</td><td class="r">930.4 M</td><td class="r">58.1 s</td></tr>
+<tr><td>EDHOC message_3 &#8594; OSCORE context (1 multiplication)</td><td class="r">226.0 M</td><td class="r">316.7 M</td><td class="r">19.8 s</td></tr>
+<tr><td><b>Complete EDHOC handshake (responder side)</b></td><td class="r"></td><td class="r"><b>1.25 G</b></td><td class="r"><b>&#8776; 78 s</b></td></tr>
+</tbody></table></div>
+<p>The handshake is dominated entirely by the four scalar multiplications, and within them by the 16-bit-limb field multiplication written in C. The compiler maps each 16&times;16-bit product onto four 8&times;8-bit <code>MUL</code> instructions and spills the accumulators, about 1.4 cycles per instruction overall. A handshake runs once per session; after it, each OSCORE request costs about 45&nbsp;ms of cryptography, plus 4&ndash;8&nbsp;ms on the wire at 115,200 baud.</p>
+
+<h2>12. Engineering Notes</h2>
+<p>Several problems only appeared because the device is this small or because it was tested in an emulator. They are recorded here because each one is easy to repeat.</p>
+<ul>
+  <li><b>A KDF encoding error, caught by the trace.</b> The first EDHOC_KDF wrapped the transcript hash in a CBOR byte string twice. Every primitive passed its own vectors, yet message_2 differed from the trace from its first ciphertext byte. Printing the intermediate values next to the RFC's located the error within one step. A byte-exact trace finds bugs that interoperability alone might never show.</li>
+  <li><b>The emulator and the AVR register file.</b> On real AVRs the 32 registers also appear at data addresses 0x00&ndash;0x1F. avr-libc's <code>eeprom_read_dword</code> uses this: it stores its result through a pointer to address 0x16 (r22). QEMU's model does not alias the register file, and after that store every read of the stack pointer returned 0, so the next function built its stack frame at 0xFF6B and the program crashed silently. Stepping through QEMU's GDB stub found it. The firmware now uses only block EEPROM functions, which behave the same on hardware.</li>
+  <li><b>Serial bursts.</b> QEMU delivers serial bytes as fast as the receive interrupt can take them, starving the main loop, so a 95-byte message_1 overflowed the original 64-byte receive ring. The client's retransmission three seconds later succeeded, which made the bug look like slowness. The ring is now 128 bytes, so a whole frame fits even when it arrives in one burst.</li>
+  <li><b>A 20-second operation under a 64&nbsp;ms watchdog.</b> QEMU does not emulate the watchdog, so no emulator test can show that it would fire. Arithmetic on the cycle counts showed that feeding it once per ladder bit (every 77&nbsp;ms) was too slow, so it was moved into <code>fe_mul</code>. To check the rest of the code, a probe build (<code>-DWDT_PROBE</code>) records the longest time between two calls of <code>plat_alive()</code> while the full system test runs under <code>-icount</code>. It found a second gap of about 635&nbsp;ms on the real chip: the dozens of SHA-256 blocks that EDHOC computes between its P-256 steps. The watchdog is now also fed once per SHA-256 and AES block, and the probe confirms the longest remaining gap is about 15&nbsp;ms, a fourfold margin (<code>host/watchdog_check.py</code>).</li>
+  <li><b>A client library bug.</b> aiocoap 0.4.17 checks <code>_established_context</code> on the credentials object but stores it on the transport, so every request started a new EDHOC handshake. The device's own counter (<code>edhoc=3</code> after three requests) exposed this. The client caches the established context, and the test asserts that exactly one handshake happens.</li>
+</ul>
+
+<h2>13. Limitations and Future Work</h2>
+<ul>
+  <li><b>Physical hardware.</b> All end-to-end results come from QEMU running the exact firmware image; the board itself has not been tested yet. QEMU does not emulate the ADC, EEPROM persistence or the watchdog, so temperature and Vcc read as "n/a" there, and sequence numbers persist only on real hardware. Times on the board are cycle-count estimates.</li>
+  <li><b>Handshake time.</b> 78&nbsp;s is acceptable for a one-off pairing but not for frequent re-keying. Hand-written assembly for the 256-bit multiplication (8-bit limbs with operand scanning, and P-256's special-form reduction instead of Montgomery) is the obvious next step; AES would also benefit from a precomputed key schedule if RAM allowed.</li>
+  <li><b>Protocol coverage.</b> One EDHOC session at a time; credentials by key ID only (no certificates); no CoAP block-wise transfer and no retransmission of the Uno's own separate CON responses (the serial link is reliable); no OSCORE kid context. Responses are never larger than one packet.</li>
+  <li><b>Physical attacks.</b> Timing side channels are addressed by design (constant-time ladder, masked swaps, constant-time tag comparison, no data cache), but power analysis and fault injection were not evaluated, and keys stored in flash can be read by anyone with ISP access to the board.</li>
+  <li><b>Denial of service.</b> EDHOC message_1 is unauthenticated, and answering it costs about 58&nbsp;s of P-256 work on the real chip, during which no other request is served. Anyone on the network side of the gateway can therefore keep the device busy. Rate limiting belongs in the gateway or the network; on the device, a stateless cookie (EDHOC's own error-and-retry mechanism) could reject a flood before the scalar multiplication.</li>
+  <li><b>Randomness.</b> The entropy sources are plausible and conditioned, but their raw bit rate has not been measured statistically (for example with NIST SP&nbsp;800-90B tools) on a real board.</li>
+</ul>
+
+<h2>14. Conclusion</h2>
+<p>RFC&nbsp;7228 expects a Class&nbsp;0 device to delegate its security to a gateway. On an 8-bit ATmega328P with 2,048 bytes of RAM, this work runs the IETF's constrained security stack end to end: CoAP with OSCORE, and an EDHOC responder that establishes OSCORE keys with an unmodified standard peer. The implementation fits in 23.4&nbsp;KB of flash and 1,975 bytes of RAM at peak. It reproduces the official EDHOC trace byte for byte, interoperates with aiocoap and lakers, and rejects replayed, tampered and malformed traffic. The price is time, not memory: about 78&nbsp;s for the one-off handshake, then about 45&nbsp;ms per protected request. For devices that are paired once and then report for years, that is a workable trade, and it removes the gateway from the trust boundary.</p>
+
+<h2>References</h2>
+<ol class="refs">
+  <li>C. Bormann, M. Ersue, A. Ker&auml;nen, &ldquo;Terminology for Constrained-Node Networks,&rdquo; RFC 7228, IETF, 2014.</li>
+  <li>J. Romkey, &ldquo;A Nonstandard for Transmission of IP Datagrams over Serial Lines: SLIP,&rdquo; RFC 1055, 1988; J. Postel, RFC 791 (IP), RFC 792 (ICMP), RFC 768 (UDP).</li>
+  <li>Z. Shelby, K. Hartke, C. Bormann, &ldquo;The Constrained Application Protocol (CoAP),&rdquo; RFC 7252, IETF, 2014.</li>
+  <li>G. Selander, J. Mattsson, F. Palombini, L. Seitz, &ldquo;Object Security for Constrained RESTful Environments (OSCORE),&rdquo; RFC 8613, IETF, 2019.</li>
+  <li>G. Selander, J. Preu&szlig; Mattsson, F. Palombini, &ldquo;Ephemeral Diffie-Hellman Over COSE (EDHOC),&rdquo; RFC 9528, IETF, 2024.</li>
+  <li>G. Selander, J. Preu&szlig; Mattsson, M. Serafin, M. Tiloca, M. Vu&#269;ini&#263;, &ldquo;Traces of Ephemeral Diffie-Hellman Over COSE (EDHOC),&rdquo; RFC 9529, IETF, 2024.</li>
+  <li>F. Palombini, M. Tiloca, R. H&ouml;glund, S. Hristozov, G. Selander, &ldquo;Using Ephemeral Diffie-Hellman Over COSE (EDHOC) with the Constrained Application Protocol (CoAP) and Object Security for Constrained RESTful Environments (OSCORE),&rdquo; RFC 9668, IETF, 2024.</li>
+  <li>C. Ams&uuml;ss, J. Preu&szlig; Mattsson, G. Selander, &ldquo;CoAP: Echo, Request-Tag, and Token Processing,&rdquo; RFC 9175, IETF, 2022.</li>
+  <li>D. Whiting, R. Housley, N. Ferguson, &ldquo;Counter with CBC-MAC (CCM),&rdquo; RFC 3610, 2003; NIST FIPS 197, &ldquo;Advanced Encryption Standard,&rdquo; 2001.</li>
+  <li>NIST FIPS 180-4, &ldquo;Secure Hash Standard,&rdquo; 2015; H. Krawczyk, M. Bellare, R. Canetti, &ldquo;HMAC,&rdquo; RFC 2104, 1997.</li>
+  <li>H. Krawczyk, P. Eronen, &ldquo;HMAC-based Extract-and-Expand Key Derivation Function (HKDF),&rdquo; RFC 5869, 2010.</li>
+  <li>P. L. Montgomery, &ldquo;Modular Multiplication Without Trial Division,&rdquo; <i>Mathematics of Computation</i>, 44(170), 1985.</li>
+  <li>&Ccedil;. K. Ko&ccedil;, T. Acar, B. S. Kaliski, &ldquo;Analyzing and Comparing Montgomery Multiplication Algorithms,&rdquo; <i>IEEE Micro</i>, 16(3), 1996.</li>
+  <li>J. Renes, C. Costello, L. Batina, &ldquo;Complete Addition Formulas for Prime Order Elliptic Curves,&rdquo; EUROCRYPT 2016.</li>
+  <li>C. Bormann, P. Hoffman, &ldquo;Concise Binary Object Representation (CBOR),&rdquo; RFC 8949, 2020; J. Schaad, &ldquo;CBOR Object Signing and Encryption (COSE): Structures and Process,&rdquo; RFC 9052, 2022.</li>
+  <li>S. Hristozov, M. Huber, L. Xu, J. Fietz, M. Liess, G. Sigl, &ldquo;The Cost of OSCORE and EDHOC for Constrained Devices,&rdquo; ACM CODASPY 2021 (arXiv:2103.13832).</li>
+  <li>A. Dunkels, &ldquo;Full TCP/IP for 8-Bit Architectures,&rdquo; ACM MobiSys 2003.</li>
+  <li>aiocoap: The Python CoAP library, https://github.com/chrysn/aiocoap (v0.4.17); lakers: EDHOC in Rust, https://github.com/openwsn-berkeley/lakers (v0.6.2).</li>
+  <li>QEMU, AVR target and TCG plugins, https://www.qemu.org (v11.1).</li>
+  <li>Microchip, &ldquo;ATmega328P Datasheet,&rdquo; DS40002061.</li>
+</ol>
+
+</body>
+</html>
