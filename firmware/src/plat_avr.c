@@ -115,20 +115,35 @@ void plat_alive(void) { alive = 1; }
 /* Test build only (host/watchdog_check.py): record the longest time, in
  * Timer1 ticks, between two calls, i.e. how close the code comes to
  * letting the watchdog bite. */
-static uint32_t probe_last, probe_max;
-static uint32_t now_ticks(void)
-{
-    uint32_t o; uint16_t t;
-    do { o = t1_ovf; t = TCNT1; } while (o != t1_ovf);   /* retry if it overflowed */
-    return (o << 16) | t;
-}
+static uint32_t probe_max, last_o;
+static uint16_t last_t;
+static uint8_t probe_on, probe_started;   /* probe_on: set once the watchdog is armed */
 void plat_alive(void)
 {
-    uint32_t n = now_ticks();
-    int32_t d = (int32_t)(n - probe_last);
-    if (probe_last && d > 0 && (uint32_t)d > probe_max) probe_max = (uint32_t)d;
-    probe_last = n;
     alive = 1;
+    /* Before plat_init arms the watchdog (and enables interrupts) there
+     * is nothing to measure. */
+    if (probe_on) {
+        uint32_t o, gap, dov;
+        uint16_t t;
+        do { o = t1_ovf; t = TCNT1; } while (o != t1_ovf);
+        /* The gap is the 16-bit counter difference. QEMU's TCNT1 is not
+         * exact: it can show the counter wrapped before the overflow
+         * interrupt has run, and consecutive readings can step back by a
+         * few hundred ticks. Combining it with the overflow count would
+         * then add a false 65536, so: a difference of 0xC000 or more is
+         * such a small backward step and counts as 0; anything up to
+         * 49151 ticks (about 290 ms of real-chip time, 4.5 watchdog
+         * periods) is measured exactly; three or more counted overflows
+         * mean a gap longer than the counter can show, recorded as a
+         * lower bound that still fails the check. */
+        dov = o - last_o;
+        gap = (uint16_t)(t - last_t);
+        if (gap >= 0xC000) gap = 0;
+        if (dov >= 3) gap = (dov - 1) << 16;
+        if (probe_started && gap > probe_max) probe_max = gap;
+        last_o = o; last_t = t; probe_started = 1;
+    }
 }
 uint32_t plat_max_gap(void) { return probe_max; }
 #endif
@@ -200,9 +215,19 @@ uint8_t plat_random(uint8_t *out, uint8_t n)
 static uint16_t adc_read(uint8_t admux)
 {
     uint16_t to;
-    ADMUX = admux;
-    ADCSRA = (1 << ADEN) | 7;          /* 16 MHz / 128 = 125 kHz ADC clock */
-    for (to = 0; to < 4000; to++) __asm__ volatile("nop");   /* reference settle */
+    uint8_t ms;
+    /* Changing the reference (AVcc <-> internal 1.1 V) recharges the 100 nF
+     * capacitor on the Uno's AREF pin, which takes milliseconds; the bandgap
+     * channel also needs time to settle after it is selected. Wait 10 ms
+     * whenever the input or the reference changes, feeding the watchdog. */
+    if (ADMUX != admux || !(ADCSRA & (1 << ADEN))) {
+        ADMUX = admux;
+        ADCSRA = (1 << ADEN) | 7;      /* 16 MHz / 128 = 125 kHz ADC clock */
+        for (ms = 0; ms < 10; ms++) {
+            for (to = 0; to < 4000; to++) __asm__ volatile("nop");   /* ~1 ms */
+            plat_alive();
+        }
+    }
     ADCSRA |= (1 << ADSC);
     for (to = 0; to < 60000 && (ADCSRA & (1 << ADSC)); to++) ;
     ADCSRA |= (1 << ADSC);             /* first result after a mux change is discarded */
@@ -267,6 +292,9 @@ void plat_init(void)
     WDTCSR = (1 << WDCE) | (1 << WDE);
     WDTCSR = (1 << WDIE) | (1 << WDE) | (1 << WDP1);   /* 64 ms, interrupt then reset */
     sei();
+#ifdef WDT_PROBE
+    probe_on = 1;
+#endif
 
     tx(0xC0);
 }

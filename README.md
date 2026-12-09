@@ -20,11 +20,11 @@ directly with the Internet in a secure manner". This project shows it can.
 
 | | |
 |---|---|
-| Flash | 23 470 B (71.6 %) |
-| RAM | 746 B static + 1229 B peak stack = **1975 of 2048 B** |
+| Flash | 23 492 B (71.7 %) |
+| RAM | 750 B static + 1229 B peak stack = **1979 of 2048 B** |
 | EDHOC handshake on the Uno | ~78 s at 16 MHz (once; 4 P-256 multiplications) |
 | OSCORE request | ~45 ms of crypto |
-| Unit tests vs. RFC vectors | 53/53 + 42/42 whole-stack |
+| Unit tests vs. RFC vectors | 53/53 + 44/44 whole-stack |
 | ASan + UBSan fuzzing (whole receive path) | 400 000+ packets, no reports |
 | Longest gap between watchdog feeds | ~15 ms of a 64 ms window |
 | End to end vs. aiocoap (QEMU) | 18/18 |
@@ -83,3 +83,7 @@ The unit tests do not need them: they use the public RFC 9529 test keys in
 EDHOC message_1 is unauthenticated and costs about 58 s of P-256 work on the
 chip, so a flood of them keeps the device busy. Rate limiting belongs in the
 gateway or network; see the paper's limitations section.
+
+## License
+
+MIT, see [`LICENSE`](LICENSE).

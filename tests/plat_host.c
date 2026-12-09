@@ -39,6 +39,7 @@ void plat_send_frame(const uint8_t *p, uint16_t len)
     host_frame_len = len;
     host_frames++;
 }
-uint32_t plat_millis(void) { return 0; }
+uint32_t host_ms;                    /* test clock: every reading advances it by 100 ms */
+uint32_t plat_millis(void) { return host_ms += 100; }
 uint16_t plat_stack_peak(void) { return 0; }
 uint16_t plat_static_ram(void) { return 0; }

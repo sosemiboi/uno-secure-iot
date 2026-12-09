@@ -124,6 +124,10 @@ def main():
     ap.add_argument("--skip-edhoc", action="store_true")
     ap.add_argument("--fuzz", type=int, default=1000)
     a = ap.parse_args()
+    if not os.path.isdir(os.path.join(HERE, "credentials")):
+        sys.exit("no credentials in host/credentials: run  python host/provision.py  once, then  python firmware/build.py")
+    if not a.link and not os.path.exists(os.path.join(os.path.dirname(HERE), "firmware", "firmware.elf")):
+        sys.exit("firmware/firmware.elf not found: run  python firmware/build.py  first")
 
     procs = []
     log = open(os.path.join(os.environ.get("TEMP", "."), "uno_gateway.log"), "w")
@@ -200,7 +204,8 @@ def main():
             out, dt = client("--edhoc", "get", "/temp", "--repeat", "3", timeout=600)
             check("EDHOC handshake + 3 OSCORE requests", out.count("2.05") == 3, "total %.1f s" % dt)
             out2, _ = client("get", "/stats")
-            check("exactly one EDHOC handshake was needed", "edhoc=1/" in out2, out2[-60:])
+            counts = " ".join(w.strip("'") for w in out2.split() if w.startswith(("edhoc=", "ms=")))
+            check("exactly one EDHOC handshake was needed", "edhoc=1/" in out2, counts)
             for line in out.splitlines():
                 print("        " + line)
 

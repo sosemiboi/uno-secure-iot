@@ -22,6 +22,9 @@
  * whole EDHOC message_1 frame from aiocoap (~95 bytes), so a frame that
  * arrives in one burst (as it does in QEMU) is never cut. */
 #define RX_RING         128
+#if RX_RING < 2 || RX_RING > 256 || (RX_RING & (RX_RING - 1))
+#error "RX_RING must be a power of two between 2 and 256 (indices are masked)"
+#endif
 
 /* Longest OSCORE Sender/Recipient ID we accept. */
 #define OSC_ID_MAX      2

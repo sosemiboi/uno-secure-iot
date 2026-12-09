@@ -1,1478 +1,1462 @@
 gateway: CoAP on udp://127.0.0.1:5683  raw IPv4 on udp://127.0.0.1:5699  <->  Uno on tcp:127.0.0.1:5678
-00:42:54 raw -> Uno  41 bytes
-00:42:54 Uno -> raw  41 bytes (proto 1)
-00:42:54 raw -> Uno  41 bytes
-00:42:54 Uno -> raw  41 bytes (proto 1)
-00:42:54 raw -> Uno  41 bytes
-00:42:54 Uno -> raw  41 bytes (proto 1)
-00:42:54 raw -> Uno  41 bytes
-00:42:54 Uno -> raw  41 bytes (proto 1)
-00:42:55 PC  -> Uno  CON GET mid=9416 len=11
-00:42:55 Uno -> PC   ACK 2.05 mid=9416 len=41
-00:42:55 PC  -> Uno  CON GET mid=21103 len=23
-00:42:55 Uno -> PC   ACK 2.05 mid=21103 len=68
-00:42:56 PC  -> Uno  CON GET mid=31671 len=11
-00:42:56 Uno -> PC   ACK 4.01 mid=31671 len=6
-00:42:56 PC  -> Uno  CON PUT mid=36340 len=12
-00:42:56 Uno -> PC   ACK 4.01 mid=36340 len=6
-00:42:57 PC  -> Uno  CON GET mid=13689 len=11
-00:42:57 Uno -> PC   ACK 4.04 mid=13689 len=6
-00:42:57 PC  -> Uno  CON POST mid=35203 len=25 [OSCORE]
-00:42:57 Uno -> PC   ACK 2.04 mid=35203 len=29 [OSCORE]
-00:42:57 PC  -> Uno  CON POST mid=35204 len=35 [OSCORE]
-00:42:57 Uno -> PC   ACK 2.04 mid=35204 len=22 [OSCORE]
-00:42:58 PC  -> Uno  CON POST mid=31845 len=26 [OSCORE]
-00:42:58 Uno -> PC   ACK 2.04 mid=31845 len=17 [OSCORE]
-00:42:58 PC  -> Uno  CON POST mid=16582 len=24 [OSCORE]
-00:42:58 Uno -> PC   ACK 2.04 mid=16582 len=20 [OSCORE]
-00:42:58 PC  -> Uno  CON POST mid=36306 len=26 [OSCORE]
-00:42:58 Uno -> PC   ACK 2.04 mid=36306 len=17 [OSCORE]
-00:42:59 PC  -> Uno  CON POST mid=58400 len=24 [OSCORE]
-00:42:59 Uno -> PC   ACK 2.04 mid=58400 len=22 [OSCORE]
-00:42:59 PC  -> Uno  CON POST mid=58401 len=24 [OSCORE]
-00:42:59 Uno -> PC   ACK 2.04 mid=58401 len=22 [OSCORE]
-00:42:59 PC  -> Uno  CON POST mid=58402 len=24 [OSCORE]
-00:42:59 Uno -> PC   ACK 2.04 mid=58402 len=22 [OSCORE]
-00:42:59 PC  -> Uno  CON POST mid=58403 len=24 [OSCORE]
-00:42:59 Uno -> PC   ACK 2.04 mid=58403 len=22 [OSCORE]
-00:42:59 PC  -> Uno  CON POST mid=58404 len=24 [OSCORE]
-00:42:59 Uno -> PC   ACK 2.04 mid=58404 len=22 [OSCORE]
-00:42:59 raw -> Uno  54 bytes
-00:42:59 Uno -> raw  79 bytes (proto 17)
-00:42:59 raw -> Uno  54 bytes
-00:42:59 Uno -> raw  33 bytes (proto 17)
-00:42:59 raw -> Uno  54 bytes
-00:42:59 Uno -> raw  33 bytes (proto 17)
-00:42:59 raw -> Uno  55 bytes
-00:42:59 Uno -> raw  33 bytes (proto 17)
-00:42:59 raw -> Uno  54 bytes
-00:42:59 Uno -> raw  79 bytes (proto 17)
-00:43:00 PC  -> Uno  CON POST mid=31620 len=64
-00:43:00 Uno -> PC   ACK empty mid=31620 len=4
-00:43:03 Uno -> PC   CON 2.04 mid=25464 len=52
-00:43:03 PC  -> Uno  ACK empty mid=25464 len=4
-00:43:03 PC  -> Uno  CON POST mid=31621 len=45 [OSCORE]
-00:43:03 Uno -> PC   ACK empty mid=31621 len=4
-00:43:04 Uno -> PC   CON 2.04 mid=25465 len=22 [OSCORE]
-00:43:04 PC  -> Uno  ACK empty mid=25465 len=4
-00:43:04 PC  -> Uno  CON POST mid=31622 len=25 [OSCORE]
-00:43:04 Uno -> PC   ACK 2.04 mid=31622 len=22 [OSCORE]
-00:43:04 PC  -> Uno  CON POST mid=31623 len=25 [OSCORE]
-00:43:04 Uno -> PC   ACK 2.04 mid=31623 len=22 [OSCORE]
-00:43:04 PC  -> Uno  CON GET mid=18337 len=12
-00:43:04 Uno -> PC   ACK 2.05 mid=18337 len=68
-00:43:05 raw -> Uno  73 bytes
-00:43:05 raw -> Uno  32 bytes
-00:43:05 Uno -> raw  32 bytes (proto 17)
-00:43:05 Uno -> raw  47 bytes (proto 17)
-00:43:05 Uno -> raw  32 bytes (proto 17)
-00:43:05 raw -> Uno  63 bytes
-00:43:05 raw -> Uno  58 bytes
-00:43:05 Uno -> raw  33 bytes (proto 17)
-00:43:05 raw -> Uno  46 bytes
-00:43:05 raw -> Uno  57 bytes
-00:43:05 Uno -> raw  33 bytes (proto 17)
-00:43:05 raw -> Uno  102 bytes
-00:43:05 raw -> Uno  38 bytes
-00:43:05 raw -> Uno  90 bytes
-00:43:05 raw -> Uno  101 bytes
-00:43:05 raw -> Uno  32 bytes
-00:43:05 raw -> Uno  83 bytes
-00:43:05 raw -> Uno  23 bytes
-00:43:05 Uno -> raw  33 bytes (proto 17)
-00:43:05 raw -> Uno  44 bytes
-00:43:05 Uno -> raw  33 bytes (proto 17)
-00:43:05 raw -> Uno  94 bytes
-00:43:05 raw -> Uno  117 bytes
-00:43:05 raw -> Uno  35 bytes
-00:43:05 Uno -> raw  33 bytes (proto 17)
-00:43:05 raw -> Uno  96 bytes
-00:43:05 Uno -> raw  32 bytes (proto 17)
-00:43:05 Uno -> raw  32 bytes (proto 17)
-00:43:05 raw -> Uno  40 bytes
-00:43:05 raw -> Uno  58 bytes
-00:43:05 raw -> Uno  2 bytes
-00:43:05 Uno -> raw  32 bytes (proto 17)
-00:43:05 raw -> Uno  44 bytes
-00:43:05 raw -> Uno  32 bytes
-00:43:05 Uno -> raw  33 bytes (proto 17)
-00:43:05 raw -> Uno  26 bytes
-00:43:05 raw -> Uno  27 bytes
-00:43:05 raw -> Uno  64 bytes
-00:43:05 raw -> Uno  57 bytes
-00:43:05 raw -> Uno  161 bytes
-00:43:05 Uno -> raw  33 bytes (proto 17)
-00:43:05 raw -> Uno  66 bytes
-00:43:05 raw -> Uno  72 bytes
-00:43:05 raw -> Uno  43 bytes
-00:43:05 Uno -> raw  33 bytes (proto 17)
-00:43:05 raw -> Uno  44 bytes
-00:43:05 Uno -> raw  32 bytes (proto 17)
-00:43:05 raw -> Uno  44 bytes
-00:43:05 Uno -> raw  33 bytes (proto 17)
-00:43:05 raw -> Uno  62 bytes
-00:43:05 Uno -> raw  32 bytes (proto 17)
-00:43:05 raw -> Uno  18 bytes
-00:43:05 Uno -> raw  32 bytes (proto 17)
-00:43:05 raw -> Uno  56 bytes
-00:43:05 Uno -> raw  33 bytes (proto 17)
-00:43:05 raw -> Uno  57 bytes
-00:43:05 raw -> Uno  39 bytes
-00:43:05 Uno -> raw  33 bytes (proto 17)
-00:43:05 raw -> Uno  77 bytes
-00:43:05 raw -> Uno  51 bytes
-00:43:05 Uno -> raw  33 bytes (proto 17)
-00:43:05 Uno -> raw  32 bytes (proto 17)
-00:43:05 raw -> Uno  56 bytes
-00:43:05 Uno -> raw  33 bytes (proto 17)
-00:43:05 raw -> Uno  52 bytes
-00:43:05 raw -> Uno  32 bytes
-00:43:05 raw -> Uno  24 bytes
-00:43:05 raw -> Uno  168 bytes
-00:43:05 raw -> Uno  192 bytes
-00:43:05 raw -> Uno  44 bytes
-00:43:05 raw -> Uno  57 bytes
-00:43:06 raw -> Uno  76 bytes
-00:43:06 raw -> Uno  32 bytes
-00:43:06 Uno -> raw  33 bytes (proto 17)
-00:43:06 Uno -> raw  33 bytes (proto 17)
-00:43:06 raw -> Uno  29 bytes
-00:43:06 Uno -> raw  33 bytes (proto 17)
-00:43:06 raw -> Uno  64 bytes
-00:43:06 raw -> Uno  40 bytes
-00:43:06 Uno -> raw  33 bytes (proto 17)
-00:43:06 Uno -> raw  33 bytes (proto 17)
-00:43:06 raw -> Uno  44 bytes
-00:43:06 raw -> Uno  44 bytes
-00:43:06 Uno -> raw  33 bytes (proto 17)
-00:43:06 Uno -> raw  32 bytes (proto 17)
-00:43:06 raw -> Uno  57 bytes
-00:43:06 raw -> Uno  60 bytes
-00:43:06 raw -> Uno  35 bytes
-00:43:06 raw -> Uno  32 bytes
-00:43:06 raw -> Uno  58 bytes
-00:43:06 raw -> Uno  74 bytes
-00:43:06 raw -> Uno  92 bytes
-00:43:06 raw -> Uno  27 bytes
-00:43:06 raw -> Uno  24 bytes
-00:43:06 raw -> Uno  28 bytes
-00:43:06 raw -> Uno  58 bytes
-00:43:06 raw -> Uno  118 bytes
-00:43:06 raw -> Uno  112 bytes
-00:43:06 raw -> Uno  34 bytes
-00:43:06 raw -> Uno  9 bytes
-00:43:06 raw -> Uno  48 bytes
-00:43:06 raw -> Uno  81 bytes
-00:43:06 raw -> Uno  38 bytes
-00:43:06 Uno -> raw  33 bytes (proto 17)
-00:43:06 raw -> Uno  106 bytes
-00:43:06 raw -> Uno  44 bytes
-00:43:06 raw -> Uno  39 bytes
-00:43:06 Uno -> raw  33 bytes (proto 17)
-00:43:06 raw -> Uno  71 bytes
-00:43:06 raw -> Uno  59 bytes
-00:43:06 Uno -> raw  33 bytes (proto 17)
-00:43:06 Uno -> raw  33 bytes (proto 17)
-00:43:06 raw -> Uno  50 bytes
-00:43:06 raw -> Uno  38 bytes
-00:43:06 raw -> Uno  32 bytes
-00:43:06 Uno -> raw  32 bytes (proto 17)
-00:43:06 raw -> Uno  38 bytes
-00:43:06 raw -> Uno  81 bytes
-00:43:06 Uno -> raw  33 bytes (proto 17)
-00:43:06 raw -> Uno  58 bytes
-00:43:06 raw -> Uno  180 bytes
-00:43:06 raw -> Uno  148 bytes
-00:43:06 raw -> Uno  58 bytes
-00:43:06 raw -> Uno  167 bytes
-00:43:06 Uno -> raw  33 bytes (proto 17)
-00:43:06 raw -> Uno  94 bytes
-00:43:06 raw -> Uno  73 bytes
-00:43:06 raw -> Uno  45 bytes
-00:43:06 raw -> Uno  36 bytes
-00:43:06 raw -> Uno  3 bytes
-00:43:07 raw -> Uno  57 bytes
-00:43:07 Uno -> raw  32 bytes (proto 17)
-00:43:07 raw -> Uno  44 bytes
-00:43:07 Uno -> raw  33 bytes (proto 17)
-00:43:07 Uno -> raw  33 bytes (proto 17)
-00:43:07 raw -> Uno  53 bytes
-00:43:07 raw -> Uno  32 bytes
-00:43:07 raw -> Uno  86 bytes
-00:43:07 Uno -> raw  33 bytes (proto 17)
-00:43:07 raw -> Uno  80 bytes
-00:43:07 raw -> Uno  46 bytes
-00:43:07 raw -> Uno  34 bytes
-00:43:07 raw -> Uno  35 bytes
-00:43:07 raw -> Uno  59 bytes
-00:43:07 raw -> Uno  38 bytes
-00:43:07 raw -> Uno  52 bytes
-00:43:07 raw -> Uno  63 bytes
-00:43:07 raw -> Uno  56 bytes
-00:43:07 Uno -> raw  32 bytes (proto 17)
-00:43:07 raw -> Uno  18 bytes
-00:43:07 raw -> Uno  76 bytes
-00:43:07 raw -> Uno  28 bytes
-00:43:07 Uno -> raw  33 bytes (proto 17)
-00:43:07 raw -> Uno  32 bytes
-00:43:07 raw -> Uno  40 bytes
-00:43:07 raw -> Uno  57 bytes
-00:43:07 Uno -> raw  33 bytes (proto 17)
-00:43:07 raw -> Uno  57 bytes
-00:43:07 Uno -> raw  33 bytes (proto 17)
-00:43:07 raw -> Uno  46 bytes
-00:43:07 Uno -> raw  32 bytes (proto 17)
-00:43:07 raw -> Uno  32 bytes
-00:43:07 Uno -> raw  32 bytes (proto 17)
-00:43:07 raw -> Uno  42 bytes
-00:43:07 raw -> Uno  47 bytes
-00:43:07 raw -> Uno  85 bytes
-00:43:07 raw -> Uno  38 bytes
-00:43:07 Uno -> raw  33 bytes (proto 17)
-00:43:07 raw -> Uno  78 bytes
-00:43:07 raw -> Uno  58 bytes
-00:43:07 raw -> Uno  58 bytes
-00:43:07 Uno -> raw  33 bytes (proto 17)
-00:43:07 raw -> Uno  180 bytes
-00:43:07 raw -> Uno  125 bytes
-00:43:07 raw -> Uno  14 bytes
-00:43:07 raw -> Uno  97 bytes
-00:43:07 raw -> Uno  30 bytes
-00:43:07 Uno -> raw  33 bytes (proto 17)
-00:43:07 raw -> Uno  87 bytes
-00:43:07 Uno -> raw  33 bytes (proto 17)
-00:43:07 raw -> Uno  73 bytes
-00:43:07 raw -> Uno  57 bytes
-00:43:07 Uno -> raw  33 bytes (proto 17)
-00:43:07 raw -> Uno  44 bytes
-00:43:07 Uno -> raw  33 bytes (proto 17)
-00:43:07 raw -> Uno  56 bytes
-00:43:07 raw -> Uno  44 bytes
-00:43:07 Uno -> raw  32 bytes (proto 17)
-00:43:07 raw -> Uno  57 bytes
-00:43:07 raw -> Uno  28 bytes
-00:43:07 raw -> Uno  38 bytes
-00:43:08 raw -> Uno  38 bytes
-00:43:08 Uno -> raw  68 bytes (proto 17)
-00:43:08 Uno -> raw  32 bytes (proto 17)
-00:43:08 raw -> Uno  25 bytes
-00:43:08 raw -> Uno  48 bytes
-00:43:08 raw -> Uno  68 bytes
-00:43:08 raw -> Uno  17 bytes
-00:43:08 Uno -> raw  33 bytes (proto 17)
-00:43:08 raw -> Uno  73 bytes
-00:43:08 Uno -> raw  32 bytes (proto 17)
-00:43:08 raw -> Uno  77 bytes
-00:43:08 raw -> Uno  70 bytes
-00:43:08 raw -> Uno  44 bytes
-00:43:08 Uno -> raw  33 bytes (proto 17)
-00:43:08 raw -> Uno  115 bytes
-00:43:08 raw -> Uno  39 bytes
-00:43:08 Uno -> raw  33 bytes (proto 17)
-00:43:08 raw -> Uno  52 bytes
-00:43:08 raw -> Uno  96 bytes
-00:43:08 raw -> Uno  57 bytes
-00:43:08 raw -> Uno  63 bytes
-00:43:08 Uno -> raw  33 bytes (proto 17)
-00:43:08 Uno -> raw  33 bytes (proto 17)
-00:43:08 Uno -> raw  33 bytes (proto 17)
-00:43:08 raw -> Uno  38 bytes
-00:43:08 raw -> Uno  80 bytes
-00:43:08 raw -> Uno  185 bytes
-00:43:08 raw -> Uno  156 bytes
-00:43:08 raw -> Uno  186 bytes
-00:43:08 raw -> Uno  57 bytes
-00:43:08 raw -> Uno  188 bytes
-00:43:08 raw -> Uno  58 bytes
-00:43:08 raw -> Uno  97 bytes
-00:43:08 raw -> Uno  164 bytes
-00:43:08 raw -> Uno  57 bytes
-00:43:08 Uno -> raw  33 bytes (proto 17)
-00:43:08 raw -> Uno  30 bytes
-00:43:08 Uno -> raw  33 bytes (proto 17)
-00:43:08 raw -> Uno  35 bytes
-00:43:08 raw -> Uno  38 bytes
-00:43:08 raw -> Uno  57 bytes
-00:43:08 Uno -> raw  33 bytes (proto 17)
-00:43:08 raw -> Uno  31 bytes
-00:43:08 raw -> Uno  16 bytes
-00:43:08 raw -> Uno  37 bytes
-00:43:08 raw -> Uno  97 bytes
-00:43:08 raw -> Uno  59 bytes
-00:43:08 raw -> Uno  57 bytes
-00:43:08 raw -> Uno  61 bytes
-00:43:08 raw -> Uno  58 bytes
-00:43:08 Uno -> raw  33 bytes (proto 17)
-00:43:08 raw -> Uno  32 bytes
-00:43:08 raw -> Uno  44 bytes
-00:43:08 Uno -> raw  33 bytes (proto 17)
-00:43:08 raw -> Uno  57 bytes
-00:43:08 raw -> Uno  55 bytes
-00:43:08 raw -> Uno  70 bytes
-00:43:08 raw -> Uno  78 bytes
-00:43:08 Uno -> raw  33 bytes (proto 17)
-00:43:08 raw -> Uno  166 bytes
-00:43:09 raw -> Uno  51 bytes
-00:43:09 raw -> Uno  49 bytes
-00:43:09 raw -> Uno  58 bytes
-00:43:09 raw -> Uno  33 bytes
-00:43:09 raw -> Uno  38 bytes
-00:43:09 raw -> Uno  134 bytes
-00:43:09 raw -> Uno  44 bytes
-00:43:09 Uno -> raw  33 bytes (proto 17)
-00:43:09 raw -> Uno  60 bytes
-00:43:09 raw -> Uno  44 bytes
-00:43:09 Uno -> raw  33 bytes (proto 17)
-00:43:09 raw -> Uno  28 bytes
-00:43:09 Uno -> raw  33 bytes (proto 17)
-00:43:09 raw -> Uno  31 bytes
-00:43:09 raw -> Uno  42 bytes
-00:43:09 raw -> Uno  61 bytes
-00:43:09 raw -> Uno  63 bytes
-00:43:09 Uno -> raw  32 bytes (proto 17)
-00:43:09 raw -> Uno  69 bytes
-00:43:09 Uno -> raw  32 bytes (proto 17)
-00:43:09 Uno -> raw  33 bytes (proto 17)
-00:43:09 raw -> Uno  68 bytes
-00:43:09 raw -> Uno  44 bytes
-00:43:09 raw -> Uno  67 bytes
-00:43:09 Uno -> raw  32 bytes (proto 17)
-00:43:09 raw -> Uno  39 bytes
-00:43:09 raw -> Uno  58 bytes
-00:43:09 raw -> Uno  95 bytes
-00:43:09 Uno -> raw  32 bytes (proto 17)
-00:43:09 raw -> Uno  31 bytes
-00:43:09 Uno -> raw  33 bytes (proto 17)
-00:43:09 raw -> Uno  29 bytes
-00:43:09 raw -> Uno  44 bytes
-00:43:09 Uno -> raw  33 bytes (proto 17)
-00:43:09 raw -> Uno  79 bytes
-00:43:09 raw -> Uno  65 bytes
-00:43:09 Uno -> raw  33 bytes (proto 17)
-00:43:09 raw -> Uno  35 bytes
-00:43:09 raw -> Uno  91 bytes
-00:43:09 raw -> Uno  72 bytes
-00:43:09 raw -> Uno  37 bytes
-00:43:09 raw -> Uno  102 bytes
-00:43:09 Uno -> raw  33 bytes (proto 17)
-00:43:09 raw -> Uno  16 bytes
-00:43:09 raw -> Uno  83 bytes
-00:43:09 Uno -> raw  33 bytes (proto 17)
-00:43:09 raw -> Uno  40 bytes
-00:43:09 Uno -> raw  33 bytes (proto 17)
-00:43:09 raw -> Uno  22 bytes
-00:43:09 raw -> Uno  52 bytes
-00:43:09 raw -> Uno  20 bytes
-00:43:09 raw -> Uno  57 bytes
-00:43:09 Uno -> raw  32 bytes (proto 17)
-00:43:09 raw -> Uno  57 bytes
-00:43:09 raw -> Uno  48 bytes
-00:43:09 raw -> Uno  32 bytes
-00:43:09 raw -> Uno  51 bytes
-00:43:09 Uno -> raw  33 bytes (proto 17)
-00:43:09 raw -> Uno  58 bytes
-00:43:09 raw -> Uno  50 bytes
-00:43:09 raw -> Uno  51 bytes
-00:43:09 raw -> Uno  11 bytes
-00:43:09 raw -> Uno  72 bytes
-00:43:10 raw -> Uno  13 bytes
-00:43:10 Uno -> raw  33 bytes (proto 17)
-00:43:10 raw -> Uno  57 bytes
-00:43:10 Uno -> raw  33 bytes (proto 17)
-00:43:10 raw -> Uno  32 bytes
-00:43:10 raw -> Uno  75 bytes
-00:43:10 raw -> Uno  44 bytes
-00:43:10 raw -> Uno  89 bytes
-00:43:10 Uno -> raw  33 bytes (proto 17)
-00:43:10 raw -> Uno  33 bytes
-00:43:10 Uno -> raw  33 bytes (proto 17)
-00:43:10 Uno -> raw  32 bytes (proto 17)
-00:43:10 raw -> Uno  53 bytes
-00:43:10 raw -> Uno  44 bytes
-00:43:10 Uno -> raw  33 bytes (proto 17)
-00:43:10 raw -> Uno  95 bytes
-00:43:10 raw -> Uno  67 bytes
-00:43:10 Uno -> raw  33 bytes (proto 17)
-00:43:10 raw -> Uno  89 bytes
-00:43:10 raw -> Uno  82 bytes
-00:43:10 raw -> Uno  79 bytes
-00:43:10 raw -> Uno  28 bytes
-00:43:10 Uno -> raw  33 bytes (proto 17)
-00:43:10 Uno -> raw  32 bytes (proto 17)
-00:43:10 raw -> Uno  42 bytes
-00:43:10 raw -> Uno  38 bytes
-00:43:10 raw -> Uno  57 bytes
-00:43:10 raw -> Uno  38 bytes
-00:43:10 raw -> Uno  57 bytes
-00:43:10 raw -> Uno  104 bytes
-00:43:10 raw -> Uno  64 bytes
-00:43:10 Uno -> raw  33 bytes (proto 17)
-00:43:10 Uno -> raw  32 bytes (proto 17)
-00:43:10 raw -> Uno  32 bytes
-00:43:10 raw -> Uno  31 bytes
-00:43:10 Uno -> raw  32 bytes (proto 17)
-00:43:10 raw -> Uno  108 bytes
-00:43:10 raw -> Uno  44 bytes
-00:43:10 raw -> Uno  44 bytes
-00:43:10 Uno -> raw  33 bytes (proto 17)
-00:43:10 Uno -> raw  32 bytes (proto 17)
-00:43:10 raw -> Uno  191 bytes
-00:43:10 raw -> Uno  32 bytes
-00:43:10 raw -> Uno  49 bytes
-00:43:10 raw -> Uno  32 bytes
-00:43:10 raw -> Uno  69 bytes
-00:43:10 raw -> Uno  32 bytes
-00:43:10 Uno -> raw  32 bytes (proto 17)
-00:43:10 Uno -> raw  33 bytes (proto 17)
-00:43:10 raw -> Uno  92 bytes
-00:43:10 raw -> Uno  58 bytes
-00:43:10 Uno -> raw  33 bytes (proto 17)
-00:43:10 raw -> Uno  113 bytes
-00:43:10 raw -> Uno  58 bytes
-00:43:10 raw -> Uno  47 bytes
-00:43:10 Uno -> raw  33 bytes (proto 17)
-00:43:10 Uno -> raw  32 bytes (proto 17)
-00:43:10 Uno -> raw  33 bytes (proto 17)
-00:43:10 raw -> Uno  31 bytes
-00:43:10 raw -> Uno  57 bytes
-00:43:10 raw -> Uno  31 bytes
-00:43:10 Uno -> raw  33 bytes (proto 17)
-00:43:10 raw -> Uno  75 bytes
-00:43:10 raw -> Uno  33 bytes
-00:43:10 Uno -> raw  32 bytes (proto 17)
-00:43:10 raw -> Uno  60 bytes
-00:43:10 raw -> Uno  32 bytes
-00:43:11 raw -> Uno  62 bytes
-00:43:11 Uno -> raw  32 bytes (proto 17)
-00:43:11 raw -> Uno  44 bytes
-00:43:11 Uno -> raw  33 bytes (proto 17)
-00:43:11 raw -> Uno  3 bytes
-00:43:11 raw -> Uno  39 bytes
-00:43:11 raw -> Uno  63 bytes
-00:43:11 Uno -> raw  33 bytes (proto 17)
-00:43:11 raw -> Uno  52 bytes
-00:43:11 raw -> Uno  25 bytes
-00:43:11 raw -> Uno  53 bytes
-00:43:11 raw -> Uno  44 bytes
-00:43:11 Uno -> raw  33 bytes (proto 17)
-00:43:11 raw -> Uno  57 bytes
-00:43:11 Uno -> raw  33 bytes (proto 17)
-00:43:11 raw -> Uno  16 bytes
-00:43:11 raw -> Uno  39 bytes
-00:43:11 raw -> Uno  50 bytes
-00:43:11 Uno -> raw  33 bytes (proto 17)
-00:43:11 raw -> Uno  125 bytes
-00:43:11 raw -> Uno  37 bytes
-00:43:11 raw -> Uno  44 bytes
-00:43:11 Uno -> raw  32 bytes (proto 17)
-00:43:11 Uno -> raw  33 bytes (proto 17)
-00:43:11 raw -> Uno  71 bytes
-00:43:11 raw -> Uno  34 bytes
-00:43:11 Uno -> raw  33 bytes (proto 17)
-00:43:11 raw -> Uno  38 bytes
-00:43:11 Uno -> raw  32 bytes (proto 17)
-00:43:11 raw -> Uno  80 bytes
-00:43:11 raw -> Uno  44 bytes
-00:43:11 Uno -> raw  33 bytes (proto 17)
-00:43:11 raw -> Uno  32 bytes
-00:43:11 Uno -> raw  32 bytes (proto 17)
-00:43:11 raw -> Uno  60 bytes
-00:43:11 raw -> Uno  24 bytes
-00:43:11 raw -> Uno  32 bytes
-00:43:11 Uno -> raw  32 bytes (proto 17)
-00:43:11 raw -> Uno  58 bytes
-00:43:11 Uno -> raw  33 bytes (proto 17)
-00:43:11 raw -> Uno  39 bytes
-00:43:11 raw -> Uno  38 bytes
-00:43:11 raw -> Uno  15 bytes
-00:43:11 raw -> Uno  60 bytes
-00:43:11 raw -> Uno  106 bytes
-00:43:11 Uno -> raw  32 bytes (proto 17)
-00:43:11 raw -> Uno  57 bytes
-00:43:11 Uno -> raw  32 bytes (proto 17)
-00:43:11 raw -> Uno  32 bytes
-00:43:11 raw -> Uno  57 bytes
-00:43:11 raw -> Uno  32 bytes
-00:43:11 raw -> Uno  44 bytes
-00:43:11 raw -> Uno  37 bytes
-00:43:11 Uno -> raw  33 bytes (proto 17)
-00:43:11 raw -> Uno  44 bytes
-00:43:11 Uno -> raw  32 bytes (proto 17)
-00:43:11 raw -> Uno  38 bytes
-00:43:11 raw -> Uno  56 bytes
-00:43:11 Uno -> raw  33 bytes (proto 17)
-00:43:11 raw -> Uno  32 bytes
-00:43:11 raw -> Uno  82 bytes
-00:43:11 raw -> Uno  5 bytes
-00:43:11 Uno -> raw  33 bytes (proto 17)
-00:43:12 raw -> Uno  47 bytes
-00:43:12 Uno -> raw  33 bytes (proto 17)
-00:43:12 raw -> Uno  38 bytes
-00:43:12 raw -> Uno  43 bytes
-00:43:12 Uno -> raw  32 bytes (proto 17)
-00:43:12 raw -> Uno  82 bytes
-00:43:12 raw -> Uno  98 bytes
-00:43:12 Uno -> raw  33 bytes (proto 17)
-00:43:12 raw -> Uno  43 bytes
-00:43:12 Uno -> raw  33 bytes (proto 17)
-00:43:12 raw -> Uno  58 bytes
-00:43:12 Uno -> raw  33 bytes (proto 17)
-00:43:12 raw -> Uno  70 bytes
-00:43:12 Uno -> raw  33 bytes (proto 17)
-00:43:12 raw -> Uno  86 bytes
-00:43:12 raw -> Uno  44 bytes
-00:43:12 raw -> Uno  105 bytes
-00:43:12 Uno -> raw  33 bytes (proto 17)
-00:43:12 raw -> Uno  20 bytes
-00:43:12 raw -> Uno  58 bytes
-00:43:12 raw -> Uno  60 bytes
-00:43:12 raw -> Uno  43 bytes
-00:43:12 Uno -> raw  33 bytes (proto 17)
-00:43:12 raw -> Uno  32 bytes
-00:43:12 raw -> Uno  99 bytes
-00:43:12 Uno -> raw  32 bytes (proto 17)
-00:43:12 raw -> Uno  58 bytes
-00:43:12 raw -> Uno  56 bytes
-00:43:12 Uno -> raw  32 bytes (proto 17)
-00:43:12 raw -> Uno  44 bytes
-00:43:12 Uno -> raw  33 bytes (proto 17)
-00:43:12 raw -> Uno  56 bytes
-00:43:12 raw -> Uno  65 bytes
-00:43:12 Uno -> raw  33 bytes (proto 17)
-00:43:12 raw -> Uno  26 bytes
-00:43:12 raw -> Uno  32 bytes
-00:43:12 raw -> Uno  61 bytes
-00:43:12 raw -> Uno  38 bytes
-00:43:12 Uno -> raw  33 bytes (proto 17)
-00:43:12 Uno -> raw  32 bytes (proto 17)
-00:43:12 raw -> Uno  22 bytes
-00:43:12 raw -> Uno  37 bytes
-00:43:12 Uno -> raw  33 bytes (proto 17)
-00:43:12 raw -> Uno  37 bytes
-00:43:12 raw -> Uno  19 bytes
-00:43:12 Uno -> raw  33 bytes (proto 17)
-00:43:12 raw -> Uno  140 bytes
-00:43:12 raw -> Uno  32 bytes
-00:43:12 Uno -> raw  32 bytes (proto 17)
-00:43:12 raw -> Uno  52 bytes
-00:43:12 Uno -> raw  32 bytes (proto 17)
-00:43:12 raw -> Uno  32 bytes
-00:43:12 raw -> Uno  56 bytes
-00:43:12 Uno -> raw  33 bytes (proto 17)
-00:43:12 raw -> Uno  56 bytes
-00:43:12 Uno -> raw  33 bytes (proto 17)
-00:43:12 raw -> Uno  187 bytes
-00:43:12 raw -> Uno  44 bytes
-00:43:12 raw -> Uno  58 bytes
-00:43:12 raw -> Uno  71 bytes
-00:43:12 Uno -> raw  33 bytes (proto 17)
-00:43:12 raw -> Uno  59 bytes
-00:43:12 Uno -> raw  33 bytes (proto 17)
-00:43:12 raw -> Uno  44 bytes
-00:43:12 Uno -> raw  33 bytes (proto 17)
-00:43:13 raw -> Uno  177 bytes
-00:43:13 raw -> Uno  58 bytes
-00:43:13 raw -> Uno  78 bytes
-00:43:13 raw -> Uno  57 bytes
-00:43:13 raw -> Uno  38 bytes
-00:43:13 raw -> Uno  80 bytes
-00:43:13 raw -> Uno  44 bytes
-00:43:13 raw -> Uno  39 bytes
-00:43:13 Uno -> raw  32 bytes (proto 17)
-00:43:13 Uno -> raw  32 bytes (proto 17)
-00:43:13 raw -> Uno  33 bytes
-00:43:13 raw -> Uno  55 bytes
-00:43:13 raw -> Uno  99 bytes
-00:43:13 raw -> Uno  46 bytes
-00:43:13 raw -> Uno  44 bytes
-00:43:13 raw -> Uno  94 bytes
-00:43:13 Uno -> raw  32 bytes (proto 17)
-00:43:13 Uno -> raw  33 bytes (proto 17)
-00:43:13 raw -> Uno  39 bytes
-00:43:13 raw -> Uno  12 bytes
-00:43:13 raw -> Uno  74 bytes
-00:43:13 raw -> Uno  38 bytes
-00:43:13 raw -> Uno  31 bytes
-00:43:13 raw -> Uno  68 bytes
-00:43:13 raw -> Uno  39 bytes
-00:43:13 Uno -> raw  33 bytes (proto 17)
-00:43:13 raw -> Uno  18 bytes
-00:43:13 raw -> Uno  91 bytes
-00:43:13 raw -> Uno  38 bytes
-00:43:13 Uno -> raw  33 bytes (proto 17)
-00:43:13 raw -> Uno  37 bytes
-00:43:13 Uno -> raw  33 bytes (proto 17)
-00:43:13 raw -> Uno  55 bytes
-00:43:13 Uno -> raw  33 bytes (proto 17)
-00:43:13 Uno -> raw  33 bytes (proto 17)
-00:43:13 raw -> Uno  54 bytes
-00:43:13 raw -> Uno  30 bytes
-00:43:13 raw -> Uno  125 bytes
-00:43:13 raw -> Uno  32 bytes
-00:43:13 Uno -> raw  32 bytes (proto 17)
-00:43:13 raw -> Uno  173 bytes
-00:43:13 raw -> Uno  100 bytes
-00:43:13 raw -> Uno  59 bytes
-00:43:13 Uno -> raw  32 bytes (proto 17)
-00:43:13 raw -> Uno  44 bytes
-00:43:13 Uno -> raw  33 bytes (proto 17)
-00:43:13 raw -> Uno  57 bytes
-00:43:13 raw -> Uno  13 bytes
-00:43:13 Uno -> raw  33 bytes (proto 17)
-00:43:13 raw -> Uno  43 bytes
-00:43:13 Uno -> raw  32 bytes (proto 17)
-00:43:13 raw -> Uno  57 bytes
-00:43:13 raw -> Uno  96 bytes
-00:43:13 raw -> Uno  57 bytes
-00:43:13 Uno -> raw  32 bytes (proto 17)
-00:43:13 raw -> Uno  65 bytes
-00:43:13 raw -> Uno  38 bytes
-00:43:13 raw -> Uno  49 bytes
-00:43:13 Uno -> raw  32 bytes (proto 17)
-00:43:13 raw -> Uno  31 bytes
-00:43:13 raw -> Uno  44 bytes
-00:43:13 Uno -> raw  33 bytes (proto 17)
-00:43:13 raw -> Uno  44 bytes
-00:43:13 Uno -> raw  32 bytes (proto 17)
-00:43:14 raw -> Uno  58 bytes
-00:43:14 raw -> Uno  33 bytes
-00:43:14 Uno -> raw  32 bytes (proto 17)
-00:43:14 raw -> Uno  40 bytes
-00:43:14 Uno -> raw  33 bytes (proto 17)
-00:43:14 raw -> Uno  95 bytes
-00:43:14 raw -> Uno  47 bytes
-00:43:14 Uno -> raw  33 bytes (proto 17)
-00:43:14 raw -> Uno  109 bytes
-00:43:14 raw -> Uno  77 bytes
-00:43:14 Uno -> raw  33 bytes (proto 17)
-00:43:14 raw -> Uno  31 bytes
-00:43:14 raw -> Uno  36 bytes
-00:43:14 Uno -> raw  33 bytes (proto 17)
-00:43:14 raw -> Uno  19 bytes
-00:43:14 raw -> Uno  39 bytes
-00:43:14 Uno -> raw  33 bytes (proto 17)
-00:43:14 raw -> Uno  98 bytes
-00:43:14 raw -> Uno  44 bytes
-00:43:14 raw -> Uno  35 bytes
-00:43:14 Uno -> raw  33 bytes (proto 17)
-00:43:14 Uno -> raw  33 bytes (proto 17)
-00:43:14 raw -> Uno  62 bytes
-00:43:14 raw -> Uno  73 bytes
-00:43:14 Uno -> raw  32 bytes (proto 17)
-00:43:14 Uno -> raw  33 bytes (proto 17)
-00:43:14 raw -> Uno  38 bytes
-00:43:14 raw -> Uno  106 bytes
-00:43:14 raw -> Uno  30 bytes
-00:43:14 raw -> Uno  79 bytes
-00:43:14 raw -> Uno  57 bytes
-00:43:14 Uno -> raw  33 bytes (proto 17)
-00:43:14 Uno -> raw  32 bytes (proto 17)
-00:43:14 raw -> Uno  80 bytes
-00:43:14 raw -> Uno  37 bytes
-00:43:14 raw -> Uno  38 bytes
-00:43:14 raw -> Uno  39 bytes
-00:43:14 Uno -> raw  33 bytes (proto 17)
-00:43:14 raw -> Uno  104 bytes
-00:43:14 raw -> Uno  54 bytes
-00:43:14 raw -> Uno  137 bytes
-00:43:14 raw -> Uno  20 bytes
-00:43:14 raw -> Uno  30 bytes
-00:43:14 Uno -> raw  33 bytes (proto 17)
-00:43:14 raw -> Uno  100 bytes
-00:43:14 raw -> Uno  38 bytes
-00:43:14 raw -> Uno  44 bytes
-00:43:14 Uno -> raw  33 bytes (proto 17)
-00:43:14 Uno -> raw  68 bytes (proto 17)
-00:43:14 Uno -> raw  33 bytes (proto 17)
-00:43:14 raw -> Uno  70 bytes
-00:43:14 raw -> Uno  57 bytes
-00:43:14 Uno -> raw  33 bytes (proto 17)
-00:43:14 raw -> Uno  34 bytes
-00:43:14 raw -> Uno  2 bytes
-00:43:14 raw -> Uno  73 bytes
-00:43:14 raw -> Uno  130 bytes
-00:43:14 raw -> Uno  29 bytes
-00:43:14 raw -> Uno  62 bytes
-00:43:14 raw -> Uno  168 bytes
-00:43:14 raw -> Uno  74 bytes
-00:43:14 raw -> Uno  47 bytes
-00:43:14 Uno -> raw  33 bytes (proto 17)
-00:43:14 raw -> Uno  44 bytes
-00:43:14 Uno -> raw  33 bytes (proto 17)
-00:43:14 raw -> Uno  47 bytes
-00:43:14 Uno -> raw  32 bytes (proto 17)
-00:43:15 raw -> Uno  59 bytes
-00:43:15 Uno -> raw  33 bytes (proto 17)
-00:43:15 raw -> Uno  104 bytes
-00:43:15 raw -> Uno  44 bytes
-00:43:15 Uno -> raw  33 bytes (proto 17)
-00:43:15 raw -> Uno  59 bytes
-00:43:15 Uno -> raw  33 bytes (proto 17)
-00:43:15 raw -> Uno  57 bytes
-00:43:15 raw -> Uno  101 bytes
-00:43:15 raw -> Uno  103 bytes
-00:43:15 Uno -> raw  33 bytes (proto 17)
-00:43:15 raw -> Uno  92 bytes
-00:43:15 Uno -> raw  33 bytes (proto 17)
-00:43:15 raw -> Uno  31 bytes
-00:43:15 raw -> Uno  44 bytes
-00:43:15 raw -> Uno  21 bytes
-00:43:15 Uno -> raw  33 bytes (proto 17)
-00:43:15 raw -> Uno  64 bytes
-00:43:15 raw -> Uno  185 bytes
-00:43:15 raw -> Uno  44 bytes
-00:43:15 raw -> Uno  169 bytes
-00:43:15 Uno -> raw  32 bytes (proto 17)
-00:43:15 raw -> Uno  154 bytes
-00:43:15 raw -> Uno  34 bytes
-00:43:15 raw -> Uno  26 bytes
-00:43:15 raw -> Uno  38 bytes
-00:43:15 Uno -> raw  33 bytes (proto 17)
-00:43:15 raw -> Uno  79 bytes
-00:43:15 raw -> Uno  140 bytes
-00:43:15 raw -> Uno  37 bytes
-00:43:15 Uno -> raw  33 bytes (proto 17)
-00:43:15 raw -> Uno  57 bytes
-00:43:15 raw -> Uno  82 bytes
-00:43:15 Uno -> raw  33 bytes (proto 17)
-00:43:15 raw -> Uno  50 bytes
-00:43:15 Uno -> raw  32 bytes (proto 17)
-00:43:15 raw -> Uno  64 bytes
-00:43:15 raw -> Uno  50 bytes
-00:43:15 raw -> Uno  58 bytes
-00:43:15 raw -> Uno  187 bytes
-00:43:15 raw -> Uno  36 bytes
-00:43:15 raw -> Uno  57 bytes
-00:43:15 Uno -> raw  32 bytes (proto 17)
-00:43:15 raw -> Uno  38 bytes
-00:43:15 raw -> Uno  44 bytes
-00:43:15 raw -> Uno  72 bytes
-00:43:15 raw -> Uno  85 bytes
-00:43:15 Uno -> raw  33 bytes (proto 17)
-00:43:15 raw -> Uno  58 bytes
-00:43:15 Uno -> raw  33 bytes (proto 17)
-00:43:15 raw -> Uno  27 bytes
-00:43:15 raw -> Uno  32 bytes
-00:43:15 raw -> Uno  119 bytes
-00:43:15 raw -> Uno  25 bytes
-00:43:15 Uno -> raw  32 bytes (proto 17)
-00:43:15 Uno -> raw  47 bytes (proto 17)
-00:43:15 raw -> Uno  32 bytes
-00:43:15 raw -> Uno  47 bytes
-00:43:15 raw -> Uno  58 bytes
-00:43:15 Uno -> raw  33 bytes (proto 17)
-00:43:15 raw -> Uno  40 bytes
-00:43:15 raw -> Uno  29 bytes
-00:43:15 raw -> Uno  21 bytes
-00:43:16 raw -> Uno  44 bytes
-00:43:16 raw -> Uno  53 bytes
-00:43:16 Uno -> raw  33 bytes (proto 17)
-00:43:16 raw -> Uno  32 bytes
-00:43:16 raw -> Uno  57 bytes
-00:43:16 raw -> Uno  67 bytes
-00:43:16 Uno -> raw  33 bytes (proto 17)
-00:43:16 raw -> Uno  48 bytes
-00:43:16 raw -> Uno  37 bytes
-00:43:16 Uno -> raw  32 bytes (proto 17)
-00:43:16 raw -> Uno  169 bytes
-00:43:16 raw -> Uno  28 bytes
-00:43:16 raw -> Uno  57 bytes
-00:43:16 raw -> Uno  68 bytes
-00:43:16 raw -> Uno  82 bytes
-00:43:16 Uno -> raw  33 bytes (proto 17)
-00:43:16 Uno -> raw  33 bytes (proto 17)
-00:43:16 Uno -> raw  32 bytes (proto 17)
-00:43:16 raw -> Uno  53 bytes
-00:43:16 raw -> Uno  73 bytes
-00:43:16 raw -> Uno  58 bytes
-00:43:16 Uno -> raw  32 bytes (proto 17)
-00:43:16 Uno -> raw  32 bytes (proto 17)
-00:43:16 raw -> Uno  114 bytes
-00:43:16 raw -> Uno  17 bytes
-00:43:16 raw -> Uno  44 bytes
-00:43:16 Uno -> raw  33 bytes (proto 17)
-00:43:16 raw -> Uno  129 bytes
-00:43:16 raw -> Uno  59 bytes
-00:43:16 raw -> Uno  187 bytes
-00:43:16 Uno -> raw  33 bytes (proto 17)
-00:43:16 raw -> Uno  106 bytes
-00:43:16 raw -> Uno  37 bytes
-00:43:16 raw -> Uno  32 bytes
-00:43:16 Uno -> raw  33 bytes (proto 17)
-00:43:16 raw -> Uno  44 bytes
-00:43:16 Uno -> raw  33 bytes (proto 17)
-00:43:16 raw -> Uno  57 bytes
-00:43:16 Uno -> raw  32 bytes (proto 17)
-00:43:16 Uno -> raw  47 bytes (proto 17)
-00:43:16 raw -> Uno  32 bytes
-00:43:16 raw -> Uno  34 bytes
-00:43:16 raw -> Uno  111 bytes
-00:43:16 raw -> Uno  168 bytes
-00:43:16 Uno -> raw  33 bytes (proto 17)
-00:43:16 raw -> Uno  44 bytes
-00:43:16 raw -> Uno  4 bytes
-00:43:16 raw -> Uno  88 bytes
-00:43:16 raw -> Uno  82 bytes
-00:43:16 Uno -> raw  33 bytes (proto 17)
-00:43:16 raw -> Uno  57 bytes
-00:43:16 raw -> Uno  57 bytes
-00:43:16 Uno -> raw  33 bytes (proto 17)
-00:43:16 raw -> Uno  6 bytes
-00:43:16 raw -> Uno  15 bytes
-00:43:16 raw -> Uno  60 bytes
-00:43:16 raw -> Uno  27 bytes
-00:43:16 raw -> Uno  57 bytes
-00:43:16 raw -> Uno  32 bytes
-00:43:16 raw -> Uno  162 bytes
-00:43:16 raw -> Uno  44 bytes
-00:43:16 Uno -> raw  33 bytes (proto 17)
-00:43:16 raw -> Uno  192 bytes
-00:43:16 raw -> Uno  58 bytes
-00:43:16 raw -> Uno  38 bytes
-00:43:17 raw -> Uno  42 bytes
-00:43:17 raw -> Uno  57 bytes
-00:43:17 raw -> Uno  1 bytes
-00:43:17 Uno -> raw  32 bytes (proto 17)
-00:43:17 Uno -> raw  47 bytes (proto 17)
-00:43:17 raw -> Uno  57 bytes
-00:43:17 raw -> Uno  44 bytes
-00:43:17 Uno -> raw  33 bytes (proto 17)
-00:43:17 Uno -> raw  33 bytes (proto 17)
-00:43:17 raw -> Uno  58 bytes
-00:43:17 Uno -> raw  33 bytes (proto 17)
-00:43:17 raw -> Uno  65 bytes
-00:43:17 Uno -> raw  33 bytes (proto 17)
-00:43:17 raw -> Uno  34 bytes
-00:43:17 raw -> Uno  113 bytes
-00:43:17 raw -> Uno  56 bytes
-00:43:17 Uno -> raw  32 bytes (proto 17)
-00:43:17 raw -> Uno  97 bytes
-00:43:17 raw -> Uno  58 bytes
-00:43:17 Uno -> raw  33 bytes (proto 17)
-00:43:17 raw -> Uno  77 bytes
-00:43:17 Uno -> raw  32 bytes (proto 17)
-00:43:17 raw -> Uno  30 bytes
-00:43:17 raw -> Uno  96 bytes
-00:43:17 raw -> Uno  58 bytes
-00:43:17 raw -> Uno  66 bytes
-00:43:17 Uno -> raw  33 bytes (proto 17)
-00:43:17 Uno -> raw  33 bytes (proto 17)
-00:43:17 raw -> Uno  32 bytes
-00:43:17 raw -> Uno  167 bytes
-00:43:17 raw -> Uno  24 bytes
-00:43:17 raw -> Uno  104 bytes
-00:43:17 raw -> Uno  56 bytes
-00:43:17 raw -> Uno  44 bytes
-00:43:17 Uno -> raw  32 bytes (proto 17)
-00:43:17 raw -> Uno  23 bytes
-00:43:17 Uno -> raw  32 bytes (proto 17)
-00:43:17 Uno -> raw  33 bytes (proto 17)
-00:43:17 raw -> Uno  88 bytes
-00:43:17 raw -> Uno  174 bytes
-00:43:17 raw -> Uno  10 bytes
-00:43:17 raw -> Uno  98 bytes
-00:43:17 raw -> Uno  126 bytes
-00:43:17 raw -> Uno  35 bytes
-00:43:17 raw -> Uno  31 bytes
-00:43:17 raw -> Uno  36 bytes
-00:43:17 raw -> Uno  179 bytes
-00:43:17 raw -> Uno  39 bytes
-00:43:17 raw -> Uno  32 bytes
-00:43:17 raw -> Uno  38 bytes
-00:43:17 raw -> Uno  136 bytes
-00:43:17 raw -> Uno  62 bytes
-00:43:17 raw -> Uno  54 bytes
-00:43:17 Uno -> raw  33 bytes (proto 17)
-00:43:17 raw -> Uno  23 bytes
-00:43:17 raw -> Uno  67 bytes
-00:43:17 Uno -> raw  32 bytes (proto 17)
-00:43:17 raw -> Uno  58 bytes
-00:43:17 raw -> Uno  44 bytes
-00:43:17 Uno -> raw  33 bytes (proto 17)
-00:43:17 raw -> Uno  44 bytes
-00:43:18 Uno -> raw  32 bytes (proto 17)
-00:43:18 raw -> Uno  32 bytes
-00:43:18 raw -> Uno  58 bytes
-00:43:18 raw -> Uno  127 bytes
-00:43:18 raw -> Uno  38 bytes
-00:43:18 raw -> Uno  66 bytes
-00:43:18 Uno -> raw  33 bytes (proto 17)
-00:43:18 raw -> Uno  21 bytes
-00:43:18 raw -> Uno  58 bytes
-00:43:18 Uno -> raw  33 bytes (proto 17)
-00:43:18 raw -> Uno  66 bytes
-00:43:18 raw -> Uno  38 bytes
-00:43:18 Uno -> raw  33 bytes (proto 17)
-00:43:18 raw -> Uno  56 bytes
-00:43:18 raw -> Uno  24 bytes
-00:43:18 Uno -> raw  32 bytes (proto 17)
-00:43:18 raw -> Uno  32 bytes
-00:43:18 raw -> Uno  24 bytes
-00:43:18 raw -> Uno  107 bytes
-00:43:18 raw -> Uno  37 bytes
-00:43:18 raw -> Uno  38 bytes
-00:43:18 Uno -> raw  32 bytes (proto 17)
-00:43:18 raw -> Uno  74 bytes
-00:43:18 raw -> Uno  71 bytes
-00:43:18 raw -> Uno  73 bytes
-00:43:18 Uno -> raw  33 bytes (proto 17)
-00:43:18 raw -> Uno  19 bytes
-00:43:18 raw -> Uno  58 bytes
-00:43:18 raw -> Uno  5 bytes
-00:43:18 raw -> Uno  116 bytes
-00:43:18 raw -> Uno  96 bytes
-00:43:18 raw -> Uno  60 bytes
-00:43:18 raw -> Uno  31 bytes
-00:43:18 raw -> Uno  54 bytes
-00:43:18 raw -> Uno  145 bytes
-00:43:18 raw -> Uno  135 bytes
-00:43:18 raw -> Uno  58 bytes
-00:43:18 raw -> Uno  43 bytes
-00:43:18 raw -> Uno  108 bytes
-00:43:18 raw -> Uno  109 bytes
-00:43:18 raw -> Uno  44 bytes
-00:43:18 Uno -> raw  33 bytes (proto 17)
-00:43:18 raw -> Uno  44 bytes
-00:43:18 raw -> Uno  33 bytes
-00:43:18 Uno -> raw  33 bytes (proto 17)
-00:43:18 raw -> Uno  52 bytes
-00:43:18 raw -> Uno  62 bytes
-00:43:18 Uno -> raw  33 bytes (proto 17)
-00:43:18 Uno -> raw  32 bytes (proto 17)
-00:43:18 Uno -> raw  33 bytes (proto 17)
-00:43:18 raw -> Uno  57 bytes
-00:43:18 raw -> Uno  144 bytes
-00:43:18 raw -> Uno  67 bytes
-00:43:18 Uno -> raw  33 bytes (proto 17)
-00:43:18 raw -> Uno  3 bytes
-00:43:18 raw -> Uno  91 bytes
-00:43:18 Uno -> raw  32 bytes (proto 17)
-00:43:18 Uno -> raw  47 bytes (proto 17)
-00:43:18 raw -> Uno  69 bytes
-00:43:18 Uno -> raw  33 bytes (proto 17)
-00:43:18 raw -> Uno  61 bytes
-00:43:18 raw -> Uno  49 bytes
-00:43:18 raw -> Uno  55 bytes
-00:43:18 Uno -> raw  32 bytes (proto 17)
-00:43:18 raw -> Uno  46 bytes
-00:43:18 raw -> Uno  35 bytes
-00:43:19 raw -> Uno  38 bytes
-00:43:19 Uno -> raw  33 bytes (proto 17)
-00:43:19 raw -> Uno  79 bytes
-00:43:19 raw -> Uno  55 bytes
-00:43:19 raw -> Uno  53 bytes
-00:43:19 Uno -> raw  33 bytes (proto 17)
-00:43:19 raw -> Uno  65 bytes
-00:43:19 raw -> Uno  72 bytes
-00:43:19 Uno -> raw  32 bytes (proto 17)
-00:43:19 raw -> Uno  44 bytes
-00:43:19 Uno -> raw  33 bytes (proto 17)
-00:43:19 raw -> Uno  58 bytes
-00:43:19 raw -> Uno  23 bytes
-00:43:19 raw -> Uno  135 bytes
-00:43:19 raw -> Uno  132 bytes
-00:43:19 raw -> Uno  106 bytes
-00:43:19 raw -> Uno  43 bytes
-00:43:19 raw -> Uno  64 bytes
-00:43:19 Uno -> raw  33 bytes (proto 17)
-00:43:19 Uno -> raw  33 bytes (proto 17)
-00:43:19 raw -> Uno  130 bytes
-00:43:19 raw -> Uno  32 bytes
-00:43:19 raw -> Uno  79 bytes
-00:43:19 raw -> Uno  58 bytes
-00:43:19 Uno -> raw  33 bytes (proto 17)
-00:43:19 raw -> Uno  122 bytes
-00:43:19 raw -> Uno  44 bytes
-00:43:19 Uno -> raw  32 bytes (proto 17)
-00:43:19 Uno -> raw  47 bytes (proto 17)
-00:43:19 raw -> Uno  60 bytes
-00:43:19 Uno -> raw  33 bytes (proto 17)
-00:43:19 Uno -> raw  33 bytes (proto 17)
-00:43:19 raw -> Uno  49 bytes
-00:43:19 Uno -> raw  33 bytes (proto 17)
-00:43:19 raw -> Uno  41 bytes
-00:43:19 Uno -> raw  33 bytes (proto 17)
-00:43:19 raw -> Uno  57 bytes
-00:43:19 raw -> Uno  58 bytes
-00:43:19 raw -> Uno  44 bytes
-00:43:19 raw -> Uno  44 bytes
-00:43:19 Uno -> raw  33 bytes (proto 17)
-00:43:19 Uno -> raw  33 bytes (proto 17)
-00:43:19 Uno -> raw  32 bytes (proto 17)
-00:43:19 raw -> Uno  57 bytes
-00:43:19 Uno -> raw  33 bytes (proto 17)
-00:43:19 raw -> Uno  38 bytes
-00:43:19 raw -> Uno  90 bytes
-00:43:19 raw -> Uno  57 bytes
-00:43:19 raw -> Uno  44 bytes
-00:43:19 Uno -> raw  33 bytes (proto 17)
-00:43:19 Uno -> raw  33 bytes (proto 17)
-00:43:19 raw -> Uno  178 bytes
-00:43:19 raw -> Uno  38 bytes
-00:43:19 raw -> Uno  88 bytes
-00:43:19 raw -> Uno  44 bytes
-00:43:19 raw -> Uno  73 bytes
-00:43:19 raw -> Uno  125 bytes
-00:43:19 Uno -> raw  32 bytes (proto 17)
-00:43:19 raw -> Uno  26 bytes
-00:43:19 Uno -> raw  33 bytes (proto 17)
-00:43:19 raw -> Uno  63 bytes
-00:43:19 raw -> Uno  61 bytes
-00:43:19 Uno -> raw  33 bytes (proto 17)
-00:43:19 Uno -> raw  32 bytes (proto 17)
-00:43:19 raw -> Uno  57 bytes
-00:43:19 raw -> Uno  19 bytes
-00:43:19 raw -> Uno  144 bytes
-00:43:19 raw -> Uno  59 bytes
-00:43:20 raw -> Uno  38 bytes
-00:43:20 raw -> Uno  32 bytes
-00:43:20 Uno -> raw  33 bytes (proto 17)
-00:43:20 raw -> Uno  110 bytes
-00:43:20 Uno -> raw  68 bytes (proto 17)
-00:43:20 raw -> Uno  58 bytes
-00:43:20 raw -> Uno  44 bytes
-00:43:20 Uno -> raw  33 bytes (proto 17)
-00:43:20 raw -> Uno  29 bytes
-00:43:20 Uno -> raw  33 bytes (proto 17)
-00:43:20 raw -> Uno  81 bytes
-00:43:20 raw -> Uno  33 bytes
-00:43:20 Uno -> raw  33 bytes (proto 17)
-00:43:20 raw -> Uno  36 bytes
-00:43:20 raw -> Uno  52 bytes
-00:43:20 raw -> Uno  10 bytes
-00:43:20 raw -> Uno  101 bytes
-00:43:20 Uno -> raw  33 bytes (proto 17)
-00:43:20 raw -> Uno  26 bytes
-00:43:20 raw -> Uno  96 bytes
-00:43:20 raw -> Uno  43 bytes
-00:43:20 raw -> Uno  134 bytes
-00:43:20 raw -> Uno  44 bytes
-00:43:20 raw -> Uno  35 bytes
-00:43:20 Uno -> raw  33 bytes (proto 17)
-00:43:20 raw -> Uno  44 bytes
-00:43:20 raw -> Uno  57 bytes
-00:43:20 Uno -> raw  32 bytes (proto 17)
-00:43:20 raw -> Uno  43 bytes
-00:43:20 Uno -> raw  33 bytes (proto 17)
-00:43:20 raw -> Uno  58 bytes
-00:43:20 raw -> Uno  57 bytes
-00:43:20 Uno -> raw  33 bytes (proto 17)
-00:43:20 Uno -> raw  32 bytes (proto 17)
-00:43:20 raw -> Uno  10 bytes
-00:43:20 raw -> Uno  39 bytes
-00:43:20 raw -> Uno  35 bytes
-00:43:20 raw -> Uno  44 bytes
-00:43:20 Uno -> raw  33 bytes (proto 17)
-00:43:20 raw -> Uno  32 bytes
-00:43:20 raw -> Uno  181 bytes
-00:43:20 raw -> Uno  16 bytes
-00:43:20 raw -> Uno  179 bytes
-00:43:20 raw -> Uno  44 bytes
-00:43:20 raw -> Uno  16 bytes
-00:43:20 raw -> Uno  122 bytes
-00:43:20 Uno -> raw  32 bytes (proto 17)
-00:43:20 raw -> Uno  56 bytes
-00:43:20 raw -> Uno  14 bytes
-00:43:20 raw -> Uno  37 bytes
-00:43:20 raw -> Uno  111 bytes
-00:43:20 raw -> Uno  59 bytes
-00:43:20 Uno -> raw  32 bytes (proto 17)
-00:43:20 Uno -> raw  47 bytes (proto 17)
-00:43:20 raw -> Uno  14 bytes
-00:43:20 raw -> Uno  57 bytes
-00:43:20 raw -> Uno  24 bytes
-00:43:20 Uno -> raw  33 bytes (proto 17)
-00:43:20 raw -> Uno  32 bytes
-00:43:20 Uno -> raw  32 bytes (proto 17)
-00:43:20 raw -> Uno  22 bytes
-00:43:20 raw -> Uno  56 bytes
-00:43:20 Uno -> raw  33 bytes (proto 17)
-00:43:20 raw -> Uno  23 bytes
-00:43:20 raw -> Uno  119 bytes
-00:43:21 raw -> Uno  7 bytes
-00:43:21 raw -> Uno  92 bytes
-00:43:21 raw -> Uno  38 bytes
-00:43:21 Uno -> raw  33 bytes (proto 17)
-00:43:21 raw -> Uno  58 bytes
-00:43:21 raw -> Uno  31 bytes
-00:43:21 raw -> Uno  28 bytes
-00:43:21 raw -> Uno  85 bytes
-00:43:21 raw -> Uno  65 bytes
-00:43:21 Uno -> raw  33 bytes (proto 17)
-00:43:21 raw -> Uno  116 bytes
-00:43:21 raw -> Uno  72 bytes
-00:43:21 raw -> Uno  58 bytes
-00:43:21 Uno -> raw  33 bytes (proto 17)
-00:43:21 raw -> Uno  57 bytes
-00:43:21 Uno -> raw  33 bytes (proto 17)
-00:43:21 raw -> Uno  27 bytes
-00:43:21 raw -> Uno  44 bytes
-00:43:21 Uno -> raw  33 bytes (proto 17)
-00:43:21 raw -> Uno  44 bytes
-00:43:21 Uno -> raw  32 bytes (proto 17)
-00:43:21 raw -> Uno  27 bytes
-00:43:21 raw -> Uno  124 bytes
-00:43:21 raw -> Uno  29 bytes
-00:43:21 raw -> Uno  95 bytes
-00:43:21 raw -> Uno  60 bytes
-00:43:21 Uno -> raw  33 bytes (proto 17)
-00:43:21 Uno -> raw  32 bytes (proto 17)
-00:43:21 raw -> Uno  141 bytes
-00:43:21 raw -> Uno  69 bytes
-00:43:21 raw -> Uno  68 bytes
-00:43:21 raw -> Uno  47 bytes
-00:43:21 raw -> Uno  39 bytes
-00:43:21 Uno -> raw  33 bytes (proto 17)
-00:43:21 raw -> Uno  38 bytes
-00:43:21 raw -> Uno  62 bytes
-00:43:21 raw -> Uno  41 bytes
-00:43:21 raw -> Uno  32 bytes
-00:43:21 raw -> Uno  38 bytes
-00:43:21 raw -> Uno  44 bytes
-00:43:21 raw -> Uno  38 bytes
-00:43:21 Uno -> raw  33 bytes (proto 17)
-00:43:21 Uno -> raw  68 bytes (proto 17)
-00:43:21 raw -> Uno  44 bytes
-00:43:21 Uno -> raw  33 bytes (proto 17)
-00:43:21 raw -> Uno  60 bytes
-00:43:21 raw -> Uno  56 bytes
-00:43:21 Uno -> raw  33 bytes (proto 17)
-00:43:21 raw -> Uno  32 bytes
-00:43:21 Uno -> raw  33 bytes (proto 17)
-00:43:21 raw -> Uno  79 bytes
-00:43:21 raw -> Uno  59 bytes
-00:43:21 raw -> Uno  90 bytes
-00:43:21 raw -> Uno  39 bytes
-00:43:21 Uno -> raw  33 bytes (proto 17)
-00:43:21 Uno -> raw  33 bytes (proto 17)
-00:43:21 raw -> Uno  57 bytes
-00:43:21 Uno -> raw  33 bytes (proto 17)
-00:43:21 raw -> Uno  51 bytes
-00:43:21 raw -> Uno  33 bytes
-00:43:21 raw -> Uno  66 bytes
-00:43:21 raw -> Uno  57 bytes
-00:43:21 raw -> Uno  32 bytes
-00:43:22 raw -> Uno  134 bytes
-00:43:22 raw -> Uno  81 bytes
-00:43:22 raw -> Uno  44 bytes
-00:43:22 raw -> Uno  44 bytes
-00:43:22 Uno -> raw  32 bytes (proto 17)
-00:43:22 Uno -> raw  33 bytes (proto 17)
-00:43:22 Uno -> raw  32 bytes (proto 17)
-00:43:22 raw -> Uno  59 bytes
-00:43:22 Uno -> raw  33 bytes (proto 17)
-00:43:22 raw -> Uno  66 bytes
-00:43:22 raw -> Uno  44 bytes
-00:43:22 Uno -> raw  33 bytes (proto 17)
-00:43:22 raw -> Uno  71 bytes
-00:43:22 raw -> Uno  52 bytes
-00:43:22 Uno -> raw  32 bytes (proto 17)
-00:43:22 raw -> Uno  59 bytes
-00:43:22 raw -> Uno  33 bytes
-00:43:22 Uno -> raw  32 bytes (proto 17)
-00:43:22 raw -> Uno  57 bytes
-00:43:22 raw -> Uno  30 bytes
-00:43:22 raw -> Uno  74 bytes
-00:43:22 Uno -> raw  32 bytes (proto 17)
-00:43:22 Uno -> raw  47 bytes (proto 17)
-00:43:22 raw -> Uno  12 bytes
-00:43:22 raw -> Uno  63 bytes
-00:43:22 raw -> Uno  28 bytes
-00:43:22 raw -> Uno  133 bytes
-00:43:22 raw -> Uno  44 bytes
-00:43:22 raw -> Uno  67 bytes
-00:43:22 Uno -> raw  33 bytes (proto 17)
-00:43:22 raw -> Uno  87 bytes
-00:43:22 Uno -> raw  33 bytes (proto 17)
-00:43:22 raw -> Uno  90 bytes
-00:43:22 raw -> Uno  65 bytes
-00:43:22 raw -> Uno  57 bytes
-00:43:22 Uno -> raw  33 bytes (proto 17)
-00:43:22 Uno -> raw  33 bytes (proto 17)
-00:43:22 raw -> Uno  38 bytes
-00:43:22 raw -> Uno  44 bytes
-00:43:22 raw -> Uno  58 bytes
-00:43:22 Uno -> raw  33 bytes (proto 17)
-00:43:22 raw -> Uno  55 bytes
-00:43:22 raw -> Uno  32 bytes
-00:43:22 raw -> Uno  198 bytes
-00:43:22 raw -> Uno  78 bytes
-00:43:22 raw -> Uno  38 bytes
-00:43:22 raw -> Uno  104 bytes
-00:43:22 raw -> Uno  39 bytes
-00:43:22 Uno -> raw  33 bytes (proto 17)
-00:43:22 Uno -> raw  32 bytes (proto 17)
-00:43:22 raw -> Uno  57 bytes
-00:43:22 raw -> Uno  58 bytes
-00:43:22 Uno -> raw  33 bytes (proto 17)
-00:43:22 raw -> Uno  76 bytes
-00:43:22 Uno -> raw  33 bytes (proto 17)
-00:43:22 Uno -> raw  33 bytes (proto 17)
-00:43:22 raw -> Uno  58 bytes
-00:43:22 raw -> Uno  58 bytes
-00:43:22 raw -> Uno  71 bytes
-00:43:22 raw -> Uno  36 bytes
-00:43:22 raw -> Uno  58 bytes
-00:43:22 raw -> Uno  18 bytes
-00:43:22 raw -> Uno  57 bytes
-00:43:22 raw -> Uno  81 bytes
-00:43:22 raw -> Uno  85 bytes
-00:43:22 Uno -> raw  33 bytes (proto 17)
-00:43:23 raw -> Uno  100 bytes
-00:43:23 Uno -> raw  33 bytes (proto 17)
-00:43:23 raw -> Uno  60 bytes
-00:43:23 Uno -> raw  32 bytes (proto 17)
-00:43:23 raw -> Uno  28 bytes
-00:43:23 raw -> Uno  55 bytes
-00:43:23 Uno -> raw  33 bytes (proto 17)
-00:43:23 raw -> Uno  57 bytes
-00:43:23 Uno -> raw  32 bytes (proto 17)
-00:43:23 raw -> Uno  34 bytes
-00:43:23 raw -> Uno  53 bytes
-00:43:23 raw -> Uno  38 bytes
-00:43:23 Uno -> raw  33 bytes (proto 17)
-00:43:23 raw -> Uno  130 bytes
-00:43:23 raw -> Uno  1 bytes
-00:43:23 raw -> Uno  58 bytes
-00:43:23 raw -> Uno  41 bytes
-00:43:23 raw -> Uno  32 bytes
-00:43:23 raw -> Uno  59 bytes
-00:43:23 Uno -> raw  33 bytes (proto 17)
-00:43:23 raw -> Uno  32 bytes
-00:43:23 raw -> Uno  53 bytes
-00:43:23 raw -> Uno  25 bytes
-00:43:23 raw -> Uno  110 bytes
-00:43:23 raw -> Uno  81 bytes
-00:43:23 Uno -> raw  33 bytes (proto 17)
-00:43:23 raw -> Uno  44 bytes
-00:43:23 raw -> Uno  38 bytes
-00:43:23 raw -> Uno  60 bytes
-00:43:23 raw -> Uno  62 bytes
-00:43:23 Uno -> raw  35 bytes (proto 17)
-00:43:23 raw -> Uno  75 bytes
-00:43:23 raw -> Uno  58 bytes
-00:43:23 raw -> Uno  25 bytes
-00:43:23 raw -> Uno  68 bytes
-00:43:23 raw -> Uno  56 bytes
-00:43:23 Uno -> raw  33 bytes (proto 17)
-00:43:23 Uno -> raw  33 bytes (proto 17)
-00:43:23 raw -> Uno  46 bytes
-00:43:23 raw -> Uno  11 bytes
-00:43:23 raw -> Uno  29 bytes
-00:43:23 raw -> Uno  44 bytes
-00:43:23 raw -> Uno  11 bytes
-00:43:23 Uno -> raw  33 bytes (proto 17)
-00:43:23 raw -> Uno  54 bytes
-00:43:23 raw -> Uno  32 bytes
-00:43:23 Uno -> raw  32 bytes (proto 17)
-00:43:23 raw -> Uno  26 bytes
-00:43:23 raw -> Uno  32 bytes
-00:43:23 raw -> Uno  44 bytes
-00:43:23 Uno -> raw  33 bytes (proto 17)
-00:43:23 raw -> Uno  31 bytes
-00:43:23 raw -> Uno  51 bytes
-00:43:23 raw -> Uno  81 bytes
-00:43:23 Uno -> raw  32 bytes (proto 17)
-00:43:23 Uno -> raw  47 bytes (proto 17)
-00:43:23 raw -> Uno  39 bytes
-00:43:23 Uno -> raw  33 bytes (proto 17)
-00:43:23 raw -> Uno  31 bytes
-00:43:23 raw -> Uno  57 bytes
-00:43:23 raw -> Uno  150 bytes
-00:43:24 raw -> Uno  131 bytes
-00:43:24 Uno -> raw  32 bytes (proto 17)
-00:43:24 Uno -> raw  47 bytes (proto 17)
-00:43:24 raw -> Uno  25 bytes
-00:43:24 raw -> Uno  67 bytes
-00:43:24 Uno -> raw  32 bytes (proto 17)
-00:43:24 raw -> Uno  44 bytes
-00:43:24 raw -> Uno  21 bytes
-00:43:24 Uno -> raw  33 bytes (proto 17)
-00:43:24 raw -> Uno  56 bytes
-00:43:24 raw -> Uno  33 bytes
-00:43:24 Uno -> raw  33 bytes (proto 17)
-00:43:24 raw -> Uno  32 bytes
-00:43:24 Uno -> raw  32 bytes (proto 17)
-00:43:24 raw -> Uno  69 bytes
-00:43:24 Uno -> raw  33 bytes (proto 17)
-00:43:24 raw -> Uno  56 bytes
-00:43:24 raw -> Uno  161 bytes
-00:43:24 Uno -> raw  32 bytes (proto 17)
-00:43:24 raw -> Uno  67 bytes
-00:43:24 raw -> Uno  44 bytes
-00:43:24 Uno -> raw  33 bytes (proto 17)
-00:43:24 raw -> Uno  38 bytes
-00:43:24 raw -> Uno  38 bytes
-00:43:24 raw -> Uno  44 bytes
-00:43:24 Uno -> raw  32 bytes (proto 17)
-00:43:24 raw -> Uno  59 bytes
-00:43:24 Uno -> raw  33 bytes (proto 17)
-00:43:24 raw -> Uno  37 bytes
-00:43:24 Uno -> raw  33 bytes (proto 17)
-00:43:24 raw -> Uno  38 bytes
-00:43:24 raw -> Uno  32 bytes
-00:43:24 raw -> Uno  76 bytes
-00:43:24 raw -> Uno  44 bytes
-00:43:24 Uno -> raw  33 bytes (proto 17)
-00:43:24 Uno -> raw  33 bytes (proto 17)
-00:43:24 raw -> Uno  67 bytes
-00:43:24 raw -> Uno  62 bytes
-00:43:24 raw -> Uno  6 bytes
-00:43:24 Uno -> raw  33 bytes (proto 17)
-00:43:24 raw -> Uno  162 bytes
-00:43:24 raw -> Uno  32 bytes
-00:43:24 raw -> Uno  22 bytes
-00:43:24 raw -> Uno  25 bytes
-00:43:24 raw -> Uno  64 bytes
-00:43:24 Uno -> raw  32 bytes (proto 17)
-00:43:24 raw -> Uno  59 bytes
-00:43:24 raw -> Uno  57 bytes
-00:43:24 raw -> Uno  79 bytes
-00:43:24 Uno -> raw  33 bytes (proto 17)
-00:43:24 raw -> Uno  32 bytes
-00:43:24 raw -> Uno  86 bytes
-00:43:24 raw -> Uno  9 bytes
-00:43:24 Uno -> raw  33 bytes (proto 17)
-00:43:24 raw -> Uno  58 bytes
-00:43:24 raw -> Uno  77 bytes
-00:43:24 raw -> Uno  41 bytes
-00:43:24 raw -> Uno  38 bytes
-00:43:24 raw -> Uno  73 bytes
-00:43:24 raw -> Uno  44 bytes
-00:43:24 Uno -> raw  33 bytes (proto 17)
-00:43:24 raw -> Uno  18 bytes
-00:43:24 raw -> Uno  52 bytes
-00:43:25 raw -> Uno  141 bytes
-00:43:25 raw -> Uno  67 bytes
-00:43:25 raw -> Uno  108 bytes
-00:43:25 raw -> Uno  57 bytes
-00:43:25 raw -> Uno  99 bytes
-00:43:25 raw -> Uno  75 bytes
-00:43:25 Uno -> raw  32 bytes (proto 17)
-00:43:25 Uno -> raw  47 bytes (proto 17)
-00:43:25 raw -> Uno  58 bytes
-00:43:25 raw -> Uno  35 bytes
-00:43:25 raw -> Uno  44 bytes
-00:43:25 Uno -> raw  33 bytes (proto 17)
-00:43:25 raw -> Uno  187 bytes
-00:43:25 raw -> Uno  79 bytes
-00:43:25 raw -> Uno  36 bytes
-00:43:25 raw -> Uno  54 bytes
-00:43:25 raw -> Uno  21 bytes
-00:43:25 raw -> Uno  58 bytes
-00:43:25 raw -> Uno  26 bytes
-00:43:25 raw -> Uno  57 bytes
-00:43:25 Uno -> raw  33 bytes (proto 17)
-00:43:25 raw -> Uno  80 bytes
-00:43:25 Uno -> raw  32 bytes (proto 17)
-00:43:25 raw -> Uno  67 bytes
-00:43:25 raw -> Uno  122 bytes
-00:43:25 Uno -> raw  33 bytes (proto 17)
-00:43:25 raw -> Uno  93 bytes
-00:43:25 raw -> Uno  57 bytes
-00:43:25 Uno -> raw  33 bytes (proto 17)
-00:43:25 raw -> Uno  80 bytes
-00:43:25 Uno -> raw  33 bytes (proto 17)
-00:43:25 raw -> Uno  121 bytes
-00:43:25 raw -> Uno  36 bytes
-00:43:25 raw -> Uno  108 bytes
-00:43:25 raw -> Uno  42 bytes
-00:43:25 raw -> Uno  55 bytes
-00:43:25 raw -> Uno  76 bytes
-00:43:25 raw -> Uno  44 bytes
-00:43:25 Uno -> raw  33 bytes (proto 17)
-00:43:25 Uno -> raw  32 bytes (proto 17)
-00:43:25 raw -> Uno  160 bytes
-00:43:25 raw -> Uno  70 bytes
-00:43:25 raw -> Uno  58 bytes
-00:43:25 raw -> Uno  85 bytes
-00:43:25 raw -> Uno  68 bytes
-00:43:25 raw -> Uno  39 bytes
-00:43:25 Uno -> raw  33 bytes (proto 17)
-00:43:25 raw -> Uno  59 bytes
-00:43:25 Uno -> raw  32 bytes (proto 17)
-00:43:25 raw -> Uno  44 bytes
-00:43:25 Uno -> raw  33 bytes (proto 17)
-00:43:25 raw -> Uno  28 bytes
-00:43:25 raw -> Uno  56 bytes
-00:43:25 raw -> Uno  44 bytes
-00:43:25 Uno -> raw  33 bytes (proto 17)
-00:43:25 raw -> Uno  57 bytes
-00:43:25 Uno -> raw  33 bytes (proto 17)
-00:43:25 raw -> Uno  86 bytes
-00:43:25 Uno -> raw  33 bytes (proto 17)
-00:43:25 raw -> Uno  102 bytes
-00:43:25 raw -> Uno  44 bytes
-00:43:25 Uno -> raw  33 bytes (proto 17)
-00:43:25 Uno -> raw  33 bytes (proto 17)
-00:43:25 raw -> Uno  54 bytes
-00:43:25 raw -> Uno  33 bytes
-00:43:25 Uno -> raw  32 bytes (proto 17)
-00:43:25 Uno -> raw  32 bytes (proto 17)
-00:43:26 raw -> Uno  57 bytes
-00:43:26 Uno -> raw  32 bytes (proto 17)
-00:43:26 raw -> Uno  58 bytes
-00:43:26 raw -> Uno  45 bytes
-00:43:26 Uno -> raw  33 bytes (proto 17)
-00:43:26 raw -> Uno  77 bytes
-00:43:26 raw -> Uno  57 bytes
-00:43:26 raw -> Uno  21 bytes
-00:43:26 Uno -> raw  33 bytes (proto 17)
-00:43:26 raw -> Uno  11 bytes
-00:43:26 raw -> Uno  38 bytes
-00:43:26 raw -> Uno  162 bytes
-00:43:26 raw -> Uno  1 bytes
-00:43:26 raw -> Uno  28 bytes
-00:43:26 raw -> Uno  44 bytes
-00:43:26 Uno -> raw  33 bytes (proto 17)
-00:43:26 raw -> Uno  94 bytes
-00:43:26 raw -> Uno  68 bytes
-00:43:26 raw -> Uno  115 bytes
-00:43:26 raw -> Uno  104 bytes
-00:43:26 raw -> Uno  64 bytes
-00:43:26 Uno -> raw  32 bytes (proto 17)
-00:43:26 raw -> Uno  182 bytes
-00:43:26 raw -> Uno  44 bytes
-00:43:26 raw -> Uno  58 bytes
-00:43:26 Uno -> raw  32 bytes (proto 17)
-00:43:26 raw -> Uno  67 bytes
-00:43:26 Uno -> raw  33 bytes (proto 17)
-00:43:26 raw -> Uno  87 bytes
-00:43:26 raw -> Uno  22 bytes
-00:43:26 raw -> Uno  73 bytes
-00:43:26 raw -> Uno  70 bytes
-00:43:26 raw -> Uno  75 bytes
-00:43:26 raw -> Uno  32 bytes
-00:43:26 Uno -> raw  33 bytes (proto 17)
-00:43:26 raw -> Uno  30 bytes
-00:43:26 raw -> Uno  44 bytes
-00:43:26 Uno -> raw  33 bytes (proto 17)
-00:43:26 raw -> Uno  32 bytes
-00:43:26 raw -> Uno  38 bytes
-00:43:26 raw -> Uno  63 bytes
-00:43:26 Uno -> raw  33 bytes (proto 17)
-00:43:26 raw -> Uno  101 bytes
-00:43:26 raw -> Uno  41 bytes
-00:43:26 raw -> Uno  37 bytes
-00:43:26 Uno -> raw  33 bytes (proto 17)
-00:43:26 raw -> Uno  38 bytes
-00:43:26 raw -> Uno  58 bytes
-00:43:26 Uno -> raw  33 bytes (proto 17)
-00:43:26 raw -> Uno  44 bytes
-00:43:26 raw -> Uno  44 bytes
-00:43:26 Uno -> raw  33 bytes (proto 17)
-00:43:26 Uno -> raw  32 bytes (proto 17)
-00:43:26 raw -> Uno  36 bytes
-00:43:26 raw -> Uno  15 bytes
-00:43:26 raw -> Uno  130 bytes
-00:43:26 raw -> Uno  29 bytes
-00:43:28 raw -> Uno  41 bytes
-00:43:28 Uno -> raw  41 bytes (proto 1)
-00:43:28 raw -> Uno  41 bytes
-00:43:28 Uno -> raw  41 bytes (proto 1)
-00:43:28 raw -> Uno  41 bytes
-00:43:28 Uno -> raw  41 bytes (proto 1)
-00:43:29 raw -> Uno  38 bytes
-00:43:29 Uno -> raw  68 bytes (proto 17)
-00:43:29 PC  -> Uno  CON GET mid=57882 len=12
-00:43:29 Uno -> PC   ACK 2.05 mid=57882 len=70
+01:16:57 raw -> Uno  41 bytes
+01:16:57 Uno -> raw  41 bytes (proto 1)
+01:16:57 raw -> Uno  41 bytes
+01:16:57 Uno -> raw  41 bytes (proto 1)
+01:16:57 raw -> Uno  41 bytes
+01:16:57 Uno -> raw  41 bytes (proto 1)
+01:16:58 raw -> Uno  41 bytes
+01:16:58 Uno -> raw  41 bytes (proto 1)
+01:16:58 PC  -> Uno  CON GET mid=21453 len=11
+01:16:58 Uno -> PC   ACK 2.05 mid=21453 len=41
+01:16:58 PC  -> Uno  CON GET mid=41044 len=23
+01:16:58 Uno -> PC   ACK 2.05 mid=41044 len=68
+01:16:59 PC  -> Uno  CON GET mid=52437 len=11
+01:16:59 Uno -> PC   ACK 4.01 mid=52437 len=6
+01:17:00 PC  -> Uno  CON PUT mid=46400 len=12
+01:17:00 Uno -> PC   ACK 4.01 mid=46400 len=6
+01:17:00 PC  -> Uno  CON GET mid=27495 len=11
+01:17:00 Uno -> PC   ACK 4.04 mid=27495 len=6
+01:17:00 PC  -> Uno  CON POST mid=56438 len=26 [OSCORE]
+01:17:01 Uno -> PC   ACK 2.04 mid=56438 len=29 [OSCORE]
+01:17:01 PC  -> Uno  CON POST mid=56439 len=36 [OSCORE]
+01:17:01 Uno -> PC   ACK 2.04 mid=56439 len=22 [OSCORE]
+01:17:01 PC  -> Uno  CON POST mid=4064 len=27 [OSCORE]
+01:17:01 Uno -> PC   ACK 2.04 mid=4064 len=17 [OSCORE]
+01:17:01 PC  -> Uno  CON POST mid=26004 len=25 [OSCORE]
+01:17:01 Uno -> PC   ACK 2.04 mid=26004 len=20 [OSCORE]
+01:17:02 PC  -> Uno  CON POST mid=41245 len=27 [OSCORE]
+01:17:02 Uno -> PC   ACK 2.04 mid=41245 len=17 [OSCORE]
+01:17:02 PC  -> Uno  CON POST mid=25262 len=25 [OSCORE]
+01:17:02 Uno -> PC   ACK 2.04 mid=25262 len=22 [OSCORE]
+01:17:02 PC  -> Uno  CON POST mid=25263 len=25 [OSCORE]
+01:17:02 Uno -> PC   ACK 2.04 mid=25263 len=22 [OSCORE]
+01:17:02 PC  -> Uno  CON POST mid=25264 len=25 [OSCORE]
+01:17:02 Uno -> PC   ACK 2.04 mid=25264 len=22 [OSCORE]
+01:17:02 PC  -> Uno  CON POST mid=25265 len=25 [OSCORE]
+01:17:02 Uno -> PC   ACK 2.04 mid=25265 len=22 [OSCORE]
+01:17:02 PC  -> Uno  CON POST mid=25266 len=25 [OSCORE]
+01:17:02 Uno -> PC   ACK 2.04 mid=25266 len=22 [OSCORE]
+01:17:02 raw -> Uno  54 bytes
+01:17:02 Uno -> raw  79 bytes (proto 17)
+01:17:02 raw -> Uno  54 bytes
+01:17:02 Uno -> raw  33 bytes (proto 17)
+01:17:02 raw -> Uno  54 bytes
+01:17:02 Uno -> raw  33 bytes (proto 17)
+01:17:02 raw -> Uno  55 bytes
+01:17:02 Uno -> raw  33 bytes (proto 17)
+01:17:02 raw -> Uno  54 bytes
+01:17:02 Uno -> raw  79 bytes (proto 17)
+01:17:03 PC  -> Uno  CON POST mid=52717 len=64
+01:17:03 Uno -> PC   ACK empty mid=52717 len=4
+01:17:05 Uno -> PC   CON 2.04 mid=6020 len=52
+01:17:05 PC  -> Uno  ACK empty mid=6020 len=4
+01:17:05 PC  -> Uno  CON POST mid=52718 len=45 [OSCORE]
+01:17:05 Uno -> PC   ACK empty mid=52718 len=4
+01:17:06 Uno -> PC   CON 2.04 mid=6021 len=22 [OSCORE]
+01:17:06 PC  -> Uno  ACK empty mid=6021 len=4
+01:17:06 PC  -> Uno  CON POST mid=52719 len=25 [OSCORE]
+01:17:06 Uno -> PC   ACK 2.04 mid=52719 len=22 [OSCORE]
+01:17:06 PC  -> Uno  CON POST mid=52720 len=25 [OSCORE]
+01:17:06 Uno -> PC   ACK 2.04 mid=52720 len=22 [OSCORE]
+01:17:06 PC  -> Uno  CON GET mid=40227 len=12
+01:17:06 Uno -> PC   ACK 2.05 mid=40227 len=68
+01:17:06 raw -> Uno  44 bytes
+01:17:06 Uno -> raw  33 bytes (proto 17)
+01:17:06 raw -> Uno  29 bytes
+01:17:06 raw -> Uno  100 bytes
+01:17:06 Uno -> raw  33 bytes (proto 17)
+01:17:07 raw -> Uno  31 bytes
+01:17:07 raw -> Uno  48 bytes
+01:17:07 raw -> Uno  37 bytes
+01:17:07 Uno -> raw  33 bytes (proto 17)
+01:17:07 raw -> Uno  70 bytes
+01:17:07 raw -> Uno  128 bytes
+01:17:07 raw -> Uno  39 bytes
+01:17:07 raw -> Uno  33 bytes
+01:17:07 raw -> Uno  28 bytes
+01:17:07 raw -> Uno  56 bytes
+01:17:07 raw -> Uno  54 bytes
+01:17:07 raw -> Uno  32 bytes
+01:17:07 raw -> Uno  57 bytes
+01:17:07 raw -> Uno  32 bytes
+01:17:07 raw -> Uno  4 bytes
+01:17:07 raw -> Uno  33 bytes
+01:17:07 raw -> Uno  76 bytes
+01:17:07 Uno -> raw  32 bytes (proto 17)
+01:17:07 Uno -> raw  47 bytes (proto 17)
+01:17:07 raw -> Uno  32 bytes
+01:17:07 raw -> Uno  44 bytes
+01:17:07 Uno -> raw  33 bytes (proto 17)
+01:17:07 raw -> Uno  30 bytes
+01:17:07 raw -> Uno  34 bytes
+01:17:07 raw -> Uno  57 bytes
+01:17:07 Uno -> raw  33 bytes (proto 17)
+01:17:07 raw -> Uno  10 bytes
+01:17:07 raw -> Uno  188 bytes
+01:17:07 raw -> Uno  96 bytes
+01:17:07 raw -> Uno  44 bytes
+01:17:07 raw -> Uno  54 bytes
+01:17:07 Uno -> raw  33 bytes (proto 17)
+01:17:07 raw -> Uno  22 bytes
+01:17:07 raw -> Uno  33 bytes
+01:17:07 Uno -> raw  33 bytes (proto 17)
+01:17:07 raw -> Uno  41 bytes
+01:17:07 Uno -> raw  33 bytes (proto 17)
+01:17:07 raw -> Uno  44 bytes
+01:17:07 Uno -> raw  33 bytes (proto 17)
+01:17:07 raw -> Uno  119 bytes
+01:17:07 raw -> Uno  39 bytes
+01:17:07 Uno -> raw  33 bytes (proto 17)
+01:17:07 raw -> Uno  68 bytes
+01:17:07 raw -> Uno  44 bytes
+01:17:07 Uno -> raw  33 bytes (proto 17)
+01:17:07 raw -> Uno  31 bytes
+01:17:07 raw -> Uno  47 bytes
+01:17:07 raw -> Uno  36 bytes
+01:17:07 Uno -> raw  33 bytes (proto 17)
+01:17:07 raw -> Uno  61 bytes
+01:17:07 Uno -> raw  32 bytes (proto 17)
+01:17:07 Uno -> raw  47 bytes (proto 17)
+01:17:07 raw -> Uno  32 bytes
+01:17:07 Uno -> raw  32 bytes (proto 17)
+01:17:07 raw -> Uno  71 bytes
+01:17:07 raw -> Uno  76 bytes
+01:17:07 raw -> Uno  31 bytes
+01:17:07 Uno -> raw  33 bytes (proto 17)
+01:17:07 raw -> Uno  68 bytes
+01:17:07 raw -> Uno  21 bytes
+01:17:07 raw -> Uno  31 bytes
+01:17:07 raw -> Uno  49 bytes
+01:17:07 raw -> Uno  82 bytes
+01:17:07 Uno -> raw  33 bytes (proto 17)
+01:17:07 raw -> Uno  58 bytes
+01:17:07 Uno -> raw  33 bytes (proto 17)
+01:17:07 raw -> Uno  95 bytes
+01:17:07 raw -> Uno  58 bytes
+01:17:08 Uno -> raw  33 bytes (proto 17)
+01:17:08 raw -> Uno  44 bytes
+01:17:08 raw -> Uno  97 bytes
+01:17:08 raw -> Uno  46 bytes
+01:17:08 raw -> Uno  44 bytes
+01:17:08 Uno -> raw  33 bytes (proto 17)
+01:17:08 raw -> Uno  48 bytes
+01:17:08 Uno -> raw  32 bytes (proto 17)
+01:17:08 raw -> Uno  120 bytes
+01:17:08 raw -> Uno  31 bytes
+01:17:08 raw -> Uno  44 bytes
+01:17:08 Uno -> raw  32 bytes (proto 17)
+01:17:08 raw -> Uno  44 bytes
+01:17:08 Uno -> raw  32 bytes (proto 17)
+01:17:08 raw -> Uno  76 bytes
+01:17:08 Uno -> raw  33 bytes (proto 17)
+01:17:08 raw -> Uno  11 bytes
+01:17:08 raw -> Uno  77 bytes
+01:17:08 raw -> Uno  71 bytes
+01:17:08 raw -> Uno  32 bytes
+01:17:08 Uno -> raw  32 bytes (proto 17)
+01:17:08 raw -> Uno  66 bytes
+01:17:08 raw -> Uno  32 bytes
+01:17:08 Uno -> raw  32 bytes (proto 17)
+01:17:08 raw -> Uno  55 bytes
+01:17:08 Uno -> raw  33 bytes (proto 17)
+01:17:08 raw -> Uno  31 bytes
+01:17:08 raw -> Uno  46 bytes
+01:17:08 raw -> Uno  44 bytes
+01:17:08 Uno -> raw  33 bytes (proto 17)
+01:17:08 raw -> Uno  101 bytes
+01:17:08 Uno -> raw  33 bytes (proto 17)
+01:17:08 raw -> Uno  76 bytes
+01:17:08 raw -> Uno  67 bytes
+01:17:08 Uno -> raw  32 bytes (proto 17)
+01:17:08 raw -> Uno  38 bytes
+01:17:08 raw -> Uno  44 bytes
+01:17:08 Uno -> raw  33 bytes (proto 17)
+01:17:08 raw -> Uno  65 bytes
+01:17:08 Uno -> raw  33 bytes (proto 17)
+01:17:08 raw -> Uno  18 bytes
+01:17:08 raw -> Uno  48 bytes
+01:17:08 raw -> Uno  38 bytes
+01:17:08 Uno -> raw  68 bytes (proto 17)
+01:17:08 raw -> Uno  7 bytes
+01:17:08 raw -> Uno  57 bytes
+01:17:08 raw -> Uno  4 bytes
+01:17:08 raw -> Uno  170 bytes
+01:17:08 raw -> Uno  51 bytes
+01:17:08 Uno -> raw  32 bytes (proto 17)
+01:17:08 raw -> Uno  44 bytes
+01:17:08 Uno -> raw  33 bytes (proto 17)
+01:17:08 raw -> Uno  170 bytes
+01:17:08 raw -> Uno  61 bytes
+01:17:08 Uno -> raw  33 bytes (proto 17)
+01:17:08 raw -> Uno  99 bytes
+01:17:08 Uno -> raw  33 bytes (proto 17)
+01:17:08 raw -> Uno  39 bytes
+01:17:08 raw -> Uno  177 bytes
+01:17:08 raw -> Uno  39 bytes
+01:17:08 raw -> Uno  76 bytes
+01:17:08 raw -> Uno  57 bytes
+01:17:08 Uno -> raw  33 bytes (proto 17)
+01:17:08 raw -> Uno  195 bytes
+01:17:08 raw -> Uno  72 bytes
+01:17:09 Uno -> raw  33 bytes (proto 17)
+01:17:09 raw -> Uno  44 bytes
+01:17:09 Uno -> raw  33 bytes (proto 17)
+01:17:09 raw -> Uno  75 bytes
+01:17:09 raw -> Uno  26 bytes
+01:17:09 raw -> Uno  58 bytes
+01:17:09 Uno -> raw  33 bytes (proto 17)
+01:17:09 raw -> Uno  37 bytes
+01:17:09 Uno -> raw  33 bytes (proto 17)
+01:17:09 raw -> Uno  113 bytes
+01:17:09 raw -> Uno  132 bytes
+01:17:09 raw -> Uno  35 bytes
+01:17:09 raw -> Uno  52 bytes
+01:17:09 raw -> Uno  39 bytes
+01:17:09 raw -> Uno  44 bytes
+01:17:09 Uno -> raw  33 bytes (proto 17)
+01:17:09 raw -> Uno  103 bytes
+01:17:09 raw -> Uno  179 bytes
+01:17:09 raw -> Uno  38 bytes
+01:17:09 raw -> Uno  58 bytes
+01:17:09 raw -> Uno  27 bytes
+01:17:09 raw -> Uno  38 bytes
+01:17:09 raw -> Uno  57 bytes
+01:17:09 raw -> Uno  16 bytes
+01:17:09 raw -> Uno  22 bytes
+01:17:09 raw -> Uno  42 bytes
+01:17:09 raw -> Uno  39 bytes
+01:17:09 raw -> Uno  70 bytes
+01:17:09 raw -> Uno  57 bytes
+01:17:09 Uno -> raw  33 bytes (proto 17)
+01:17:09 raw -> Uno  57 bytes
+01:17:09 Uno -> raw  32 bytes (proto 17)
+01:17:09 raw -> Uno  33 bytes
+01:17:09 raw -> Uno  34 bytes
+01:17:09 raw -> Uno  98 bytes
+01:17:09 raw -> Uno  134 bytes
+01:17:09 raw -> Uno  177 bytes
+01:17:09 raw -> Uno  56 bytes
+01:17:09 raw -> Uno  19 bytes
+01:17:09 raw -> Uno  56 bytes
+01:17:09 Uno -> raw  33 bytes (proto 17)
+01:17:09 raw -> Uno  12 bytes
+01:17:09 raw -> Uno  133 bytes
+01:17:09 raw -> Uno  31 bytes
+01:17:09 raw -> Uno  32 bytes
+01:17:09 Uno -> raw  32 bytes (proto 17)
+01:17:09 raw -> Uno  22 bytes
+01:17:09 raw -> Uno  96 bytes
+01:17:09 Uno -> raw  33 bytes (proto 17)
+01:17:09 raw -> Uno  58 bytes
+01:17:09 raw -> Uno  16 bytes
+01:17:09 raw -> Uno  30 bytes
+01:17:09 raw -> Uno  151 bytes
+01:17:09 raw -> Uno  57 bytes
+01:17:09 Uno -> raw  32 bytes (proto 17)
+01:17:09 Uno -> raw  47 bytes (proto 17)
+01:17:09 raw -> Uno  44 bytes
+01:17:09 Uno -> raw  33 bytes (proto 17)
+01:17:09 raw -> Uno  37 bytes
+01:17:09 Uno -> raw  33 bytes (proto 17)
+01:17:09 raw -> Uno  72 bytes
+01:17:09 Uno -> raw  33 bytes (proto 17)
+01:17:09 raw -> Uno  69 bytes
+01:17:09 Uno -> raw  40 bytes (proto 17)
+01:17:09 raw -> Uno  101 bytes
+01:17:09 Uno -> raw  33 bytes (proto 17)
+01:17:10 raw -> Uno  30 bytes
+01:17:10 raw -> Uno  31 bytes
+01:17:10 raw -> Uno  34 bytes
+01:17:10 raw -> Uno  57 bytes
+01:17:10 Uno -> raw  32 bytes (proto 17)
+01:17:10 raw -> Uno  37 bytes
+01:17:10 raw -> Uno  29 bytes
+01:17:10 raw -> Uno  92 bytes
+01:17:10 Uno -> raw  33 bytes (proto 17)
+01:17:10 raw -> Uno  70 bytes
+01:17:10 raw -> Uno  45 bytes
+01:17:10 raw -> Uno  44 bytes
+01:17:10 Uno -> raw  33 bytes (proto 17)
+01:17:10 raw -> Uno  180 bytes
+01:17:10 raw -> Uno  176 bytes
+01:17:10 raw -> Uno  87 bytes
+01:17:10 raw -> Uno  47 bytes
+01:17:10 raw -> Uno  44 bytes
+01:17:10 Uno -> raw  32 bytes (proto 17)
+01:17:10 raw -> Uno  146 bytes
+01:17:10 raw -> Uno  58 bytes
+01:17:10 raw -> Uno  82 bytes
+01:17:10 raw -> Uno  30 bytes
+01:17:10 raw -> Uno  29 bytes
+01:17:10 raw -> Uno  57 bytes
+01:17:10 raw -> Uno  44 bytes
+01:17:10 Uno -> raw  32 bytes (proto 17)
+01:17:10 raw -> Uno  65 bytes
+01:17:10 raw -> Uno  99 bytes
+01:17:10 Uno -> raw  33 bytes (proto 17)
+01:17:10 raw -> Uno  8 bytes
+01:17:10 raw -> Uno  1 bytes
+01:17:10 raw -> Uno  44 bytes
+01:17:10 Uno -> raw  33 bytes (proto 17)
+01:17:10 raw -> Uno  38 bytes
+01:17:10 raw -> Uno  52 bytes
+01:17:10 raw -> Uno  57 bytes
+01:17:10 Uno -> raw  33 bytes (proto 17)
+01:17:10 raw -> Uno  57 bytes
+01:17:10 Uno -> raw  32 bytes (proto 17)
+01:17:10 raw -> Uno  130 bytes
+01:17:10 Uno -> raw  32 bytes (proto 17)
+01:17:10 raw -> Uno  14 bytes
+01:17:10 raw -> Uno  63 bytes
+01:17:10 raw -> Uno  44 bytes
+01:17:10 Uno -> raw  33 bytes (proto 17)
+01:17:10 raw -> Uno  21 bytes
+01:17:10 raw -> Uno  90 bytes
+01:17:10 raw -> Uno  162 bytes
+01:17:10 raw -> Uno  44 bytes
+01:17:10 Uno -> raw  32 bytes (proto 17)
+01:17:10 raw -> Uno  60 bytes
+01:17:10 Uno -> raw  33 bytes (proto 17)
+01:17:10 raw -> Uno  46 bytes
+01:17:10 raw -> Uno  72 bytes
+01:17:10 Uno -> raw  33 bytes (proto 17)
+01:17:10 raw -> Uno  24 bytes
+01:17:10 raw -> Uno  60 bytes
+01:17:10 raw -> Uno  9 bytes
+01:17:10 raw -> Uno  37 bytes
+01:17:10 Uno -> raw  33 bytes (proto 17)
+01:17:10 raw -> Uno  28 bytes
+01:17:11 raw -> Uno  38 bytes
+01:17:11 raw -> Uno  40 bytes
+01:17:11 Uno -> raw  33 bytes (proto 17)
+01:17:11 raw -> Uno  44 bytes
+01:17:11 Uno -> raw  33 bytes (proto 17)
+01:17:11 raw -> Uno  86 bytes
+01:17:11 Uno -> raw  32 bytes (proto 17)
+01:17:11 raw -> Uno  44 bytes
+01:17:11 Uno -> raw  32 bytes (proto 17)
+01:17:11 raw -> Uno  8 bytes
+01:17:11 raw -> Uno  57 bytes
+01:17:11 raw -> Uno  57 bytes
+01:17:11 raw -> Uno  56 bytes
+01:17:11 raw -> Uno  44 bytes
+01:17:11 Uno -> raw  32 bytes (proto 17)
+01:17:11 raw -> Uno  58 bytes
+01:17:11 Uno -> raw  33 bytes (proto 17)
+01:17:11 raw -> Uno  119 bytes
+01:17:11 raw -> Uno  31 bytes
+01:17:11 raw -> Uno  22 bytes
+01:17:11 raw -> Uno  57 bytes
+01:17:11 raw -> Uno  57 bytes
+01:17:11 raw -> Uno  33 bytes
+01:17:11 Uno -> raw  32 bytes (proto 17)
+01:17:11 raw -> Uno  51 bytes
+01:17:11 Uno -> raw  32 bytes (proto 17)
+01:17:11 raw -> Uno  55 bytes
+01:17:11 Uno -> raw  32 bytes (proto 17)
+01:17:11 raw -> Uno  33 bytes
+01:17:11 raw -> Uno  49 bytes
+01:17:11 raw -> Uno  59 bytes
+01:17:11 raw -> Uno  69 bytes
+01:17:11 Uno -> raw  32 bytes (proto 17)
+01:17:11 raw -> Uno  44 bytes
+01:17:11 raw -> Uno  117 bytes
+01:17:11 raw -> Uno  105 bytes
+01:17:11 raw -> Uno  18 bytes
+01:17:11 raw -> Uno  32 bytes
+01:17:11 Uno -> raw  32 bytes (proto 17)
+01:17:11 raw -> Uno  58 bytes
+01:17:11 raw -> Uno  141 bytes
+01:17:11 raw -> Uno  58 bytes
+01:17:11 raw -> Uno  74 bytes
+01:17:11 Uno -> raw  32 bytes (proto 17)
+01:17:11 raw -> Uno  6 bytes
+01:17:11 raw -> Uno  11 bytes
+01:17:11 raw -> Uno  70 bytes
+01:17:11 Uno -> raw  33 bytes (proto 17)
+01:17:11 raw -> Uno  58 bytes
+01:17:11 raw -> Uno  58 bytes
+01:17:11 Uno -> raw  33 bytes (proto 17)
+01:17:11 raw -> Uno  32 bytes
+01:17:11 raw -> Uno  39 bytes
+01:17:11 Uno -> raw  33 bytes (proto 17)
+01:17:11 raw -> Uno  160 bytes
+01:17:11 raw -> Uno  33 bytes
+01:17:11 raw -> Uno  42 bytes
+01:17:11 Uno -> raw  32 bytes (proto 17)
+01:17:11 raw -> Uno  13 bytes
+01:17:11 raw -> Uno  40 bytes
+01:17:11 raw -> Uno  58 bytes
+01:17:11 raw -> Uno  58 bytes
+01:17:11 Uno -> raw  33 bytes (proto 17)
+01:17:11 raw -> Uno  90 bytes
+01:17:12 raw -> Uno  108 bytes
+01:17:12 Uno -> raw  33 bytes (proto 17)
+01:17:12 raw -> Uno  71 bytes
+01:17:12 raw -> Uno  44 bytes
+01:17:12 Uno -> raw  33 bytes (proto 17)
+01:17:12 raw -> Uno  32 bytes
+01:17:12 raw -> Uno  57 bytes
+01:17:12 Uno -> raw  33 bytes (proto 17)
+01:17:12 raw -> Uno  38 bytes
+01:17:12 Uno -> raw  33 bytes (proto 17)
+01:17:12 raw -> Uno  56 bytes
+01:17:12 Uno -> raw  33 bytes (proto 17)
+01:17:12 raw -> Uno  32 bytes
+01:17:12 raw -> Uno  32 bytes
+01:17:12 raw -> Uno  105 bytes
+01:17:12 raw -> Uno  59 bytes
+01:17:12 raw -> Uno  196 bytes
+01:17:12 raw -> Uno  96 bytes
+01:17:12 Uno -> raw  33 bytes (proto 17)
+01:17:12 raw -> Uno  37 bytes
+01:17:12 raw -> Uno  19 bytes
+01:17:12 raw -> Uno  43 bytes
+01:17:12 raw -> Uno  69 bytes
+01:17:12 raw -> Uno  50 bytes
+01:17:12 raw -> Uno  58 bytes
+01:17:12 raw -> Uno  133 bytes
+01:17:12 raw -> Uno  59 bytes
+01:17:12 Uno -> raw  33 bytes (proto 17)
+01:17:12 raw -> Uno  77 bytes
+01:17:12 raw -> Uno  38 bytes
+01:17:12 raw -> Uno  44 bytes
+01:17:12 Uno -> raw  33 bytes (proto 17)
+01:17:12 raw -> Uno  44 bytes
+01:17:12 Uno -> raw  32 bytes (proto 17)
+01:17:12 raw -> Uno  58 bytes
+01:17:12 raw -> Uno  38 bytes
+01:17:12 Uno -> raw  33 bytes (proto 17)
+01:17:12 raw -> Uno  49 bytes
+01:17:12 raw -> Uno  20 bytes
+01:17:12 raw -> Uno  96 bytes
+01:17:12 raw -> Uno  96 bytes
+01:17:12 Uno -> raw  33 bytes (proto 17)
+01:17:12 raw -> Uno  66 bytes
+01:17:12 raw -> Uno  99 bytes
+01:17:12 Uno -> raw  33 bytes (proto 17)
+01:17:12 raw -> Uno  31 bytes
+01:17:12 raw -> Uno  70 bytes
+01:17:12 raw -> Uno  56 bytes
+01:17:12 Uno -> raw  33 bytes (proto 17)
+01:17:12 raw -> Uno  30 bytes
+01:17:12 raw -> Uno  83 bytes
+01:17:12 raw -> Uno  44 bytes
+01:17:12 Uno -> raw  33 bytes (proto 17)
+01:17:12 raw -> Uno  67 bytes
+01:17:12 Uno -> raw  33 bytes (proto 17)
+01:17:12 raw -> Uno  39 bytes
+01:17:12 raw -> Uno  38 bytes
+01:17:12 raw -> Uno  44 bytes
+01:17:12 Uno -> raw  33 bytes (proto 17)
+01:17:12 raw -> Uno  153 bytes
+01:17:12 raw -> Uno  20 bytes
+01:17:12 raw -> Uno  58 bytes
+01:17:12 Uno -> raw  33 bytes (proto 17)
+01:17:12 raw -> Uno  12 bytes
+01:17:13 raw -> Uno  38 bytes
+01:17:13 Uno -> raw  68 bytes (proto 17)
+01:17:13 raw -> Uno  25 bytes
+01:17:13 raw -> Uno  165 bytes
+01:17:13 raw -> Uno  70 bytes
+01:17:13 Uno -> raw  33 bytes (proto 17)
+01:17:13 raw -> Uno  44 bytes
+01:17:13 Uno -> raw  33 bytes (proto 17)
+01:17:13 raw -> Uno  75 bytes
+01:17:13 Uno -> raw  33 bytes (proto 17)
+01:17:13 raw -> Uno  57 bytes
+01:17:13 Uno -> raw  33 bytes (proto 17)
+01:17:13 raw -> Uno  151 bytes
+01:17:13 raw -> Uno  44 bytes
+01:17:13 Uno -> raw  33 bytes (proto 17)
+01:17:13 raw -> Uno  57 bytes
+01:17:13 Uno -> raw  32 bytes (proto 17)
+01:17:13 raw -> Uno  26 bytes
+01:17:13 raw -> Uno  58 bytes
+01:17:13 Uno -> raw  33 bytes (proto 17)
+01:17:13 raw -> Uno  99 bytes
+01:17:13 raw -> Uno  28 bytes
+01:17:13 raw -> Uno  32 bytes
+01:17:13 raw -> Uno  59 bytes
+01:17:13 Uno -> raw  33 bytes (proto 17)
+01:17:13 raw -> Uno  57 bytes
+01:17:13 Uno -> raw  33 bytes (proto 17)
+01:17:13 raw -> Uno  44 bytes
+01:17:13 Uno -> raw  33 bytes (proto 17)
+01:17:13 raw -> Uno  66 bytes
+01:17:13 raw -> Uno  58 bytes
+01:17:13 raw -> Uno  78 bytes
+01:17:13 raw -> Uno  38 bytes
+01:17:13 raw -> Uno  30 bytes
+01:17:13 raw -> Uno  57 bytes
+01:17:13 raw -> Uno  56 bytes
+01:17:13 Uno -> raw  33 bytes (proto 17)
+01:17:13 raw -> Uno  64 bytes
+01:17:13 Uno -> raw  32 bytes (proto 17)
+01:17:13 raw -> Uno  41 bytes
+01:17:13 raw -> Uno  41 bytes
+01:17:13 raw -> Uno  162 bytes
+01:17:13 raw -> Uno  44 bytes
+01:17:13 raw -> Uno  60 bytes
+01:17:13 raw -> Uno  4 bytes
+01:17:13 raw -> Uno  38 bytes
+01:17:13 Uno -> raw  33 bytes (proto 17)
+01:17:13 raw -> Uno  35 bytes
+01:17:13 raw -> Uno  128 bytes
+01:17:13 raw -> Uno  63 bytes
+01:17:13 raw -> Uno  58 bytes
+01:17:13 Uno -> raw  33 bytes (proto 17)
+01:17:13 raw -> Uno  30 bytes
+01:17:13 raw -> Uno  70 bytes
+01:17:13 Uno -> raw  33 bytes (proto 17)
+01:17:13 raw -> Uno  46 bytes
+01:17:13 Uno -> raw  33 bytes (proto 17)
+01:17:13 raw -> Uno  93 bytes
+01:17:13 raw -> Uno  51 bytes
+01:17:13 Uno -> raw  33 bytes (proto 17)
+01:17:13 raw -> Uno  146 bytes
+01:17:13 raw -> Uno  44 bytes
+01:17:13 Uno -> raw  33 bytes (proto 17)
+01:17:13 raw -> Uno  55 bytes
+01:17:13 Uno -> raw  33 bytes (proto 17)
+01:17:14 raw -> Uno  175 bytes
+01:17:14 raw -> Uno  43 bytes
+01:17:14 raw -> Uno  57 bytes
+01:17:14 raw -> Uno  21 bytes
+01:17:14 raw -> Uno  117 bytes
+01:17:14 raw -> Uno  27 bytes
+01:17:14 raw -> Uno  57 bytes
+01:17:14 Uno -> raw  33 bytes (proto 17)
+01:17:14 raw -> Uno  67 bytes
+01:17:14 Uno -> raw  33 bytes (proto 17)
+01:17:14 raw -> Uno  40 bytes
+01:17:14 raw -> Uno  44 bytes
+01:17:14 Uno -> raw  33 bytes (proto 17)
+01:17:14 raw -> Uno  2 bytes
+01:17:14 raw -> Uno  59 bytes
+01:17:14 Uno -> raw  33 bytes (proto 17)
+01:17:14 raw -> Uno  113 bytes
+01:17:14 raw -> Uno  69 bytes
+01:17:14 Uno -> raw  33 bytes (proto 17)
+01:17:14 Uno -> raw  33 bytes (proto 17)
+01:17:14 raw -> Uno  31 bytes
+01:17:14 raw -> Uno  14 bytes
+01:17:14 raw -> Uno  85 bytes
+01:17:14 Uno -> raw  33 bytes (proto 17)
+01:17:14 raw -> Uno  73 bytes
+01:17:14 raw -> Uno  81 bytes
+01:17:14 Uno -> raw  33 bytes (proto 17)
+01:17:14 raw -> Uno  136 bytes
+01:17:14 raw -> Uno  28 bytes
+01:17:14 raw -> Uno  191 bytes
+01:17:14 raw -> Uno  38 bytes
+01:17:14 raw -> Uno  64 bytes
+01:17:14 raw -> Uno  79 bytes
+01:17:14 Uno -> raw  33 bytes (proto 17)
+01:17:14 raw -> Uno  44 bytes
+01:17:14 Uno -> raw  33 bytes (proto 17)
+01:17:14 raw -> Uno  10 bytes
+01:17:14 raw -> Uno  39 bytes
+01:17:14 raw -> Uno  44 bytes
+01:17:14 Uno -> raw  32 bytes (proto 17)
+01:17:14 raw -> Uno  63 bytes
+01:17:14 Uno -> raw  33 bytes (proto 17)
+01:17:14 raw -> Uno  44 bytes
+01:17:14 Uno -> raw  33 bytes (proto 17)
+01:17:14 raw -> Uno  56 bytes
+01:17:14 Uno -> raw  33 bytes (proto 17)
+01:17:14 raw -> Uno  70 bytes
+01:17:14 raw -> Uno  58 bytes
+01:17:14 Uno -> raw  32 bytes (proto 17)
+01:17:14 raw -> Uno  25 bytes
+01:17:14 raw -> Uno  45 bytes
+01:17:14 raw -> Uno  52 bytes
+01:17:14 raw -> Uno  54 bytes
+01:17:14 raw -> Uno  58 bytes
+01:17:14 raw -> Uno  32 bytes
+01:17:14 raw -> Uno  59 bytes
+01:17:14 Uno -> raw  32 bytes (proto 17)
+01:17:14 raw -> Uno  102 bytes
+01:17:14 raw -> Uno  44 bytes
+01:17:14 Uno -> raw  33 bytes (proto 17)
+01:17:14 raw -> Uno  31 bytes
+01:17:14 raw -> Uno  161 bytes
+01:17:14 raw -> Uno  58 bytes
+01:17:14 raw -> Uno  144 bytes
+01:17:14 raw -> Uno  38 bytes
+01:17:14 raw -> Uno  63 bytes
+01:17:14 Uno -> raw  32 bytes (proto 17)
+01:17:15 raw -> Uno  16 bytes
+01:17:15 raw -> Uno  58 bytes
+01:17:15 raw -> Uno  58 bytes
+01:17:15 Uno -> raw  33 bytes (proto 17)
+01:17:15 raw -> Uno  67 bytes
+01:17:15 raw -> Uno  32 bytes
+01:17:15 raw -> Uno  28 bytes
+01:17:15 raw -> Uno  33 bytes
+01:17:15 raw -> Uno  114 bytes
+01:17:15 Uno -> raw  32 bytes (proto 17)
+01:17:15 raw -> Uno  32 bytes
+01:17:15 raw -> Uno  27 bytes
+01:17:15 raw -> Uno  38 bytes
+01:17:15 Uno -> raw  33 bytes (proto 17)
+01:17:15 raw -> Uno  66 bytes
+01:17:15 Uno -> raw  33 bytes (proto 17)
+01:17:15 raw -> Uno  63 bytes
+01:17:15 raw -> Uno  44 bytes
+01:17:15 Uno -> raw  33 bytes (proto 17)
+01:17:15 raw -> Uno  51 bytes
+01:17:15 raw -> Uno  43 bytes
+01:17:15 raw -> Uno  97 bytes
+01:17:15 Uno -> raw  33 bytes (proto 17)
+01:17:15 raw -> Uno  56 bytes
+01:17:15 Uno -> raw  33 bytes (proto 17)
+01:17:15 raw -> Uno  108 bytes
+01:17:15 raw -> Uno  44 bytes
+01:17:15 Uno -> raw  33 bytes (proto 17)
+01:17:15 raw -> Uno  64 bytes
+01:17:15 Uno -> raw  33 bytes (proto 17)
+01:17:15 raw -> Uno  15 bytes
+01:17:15 raw -> Uno  6 bytes
+01:17:15 raw -> Uno  62 bytes
+01:17:15 raw -> Uno  135 bytes
+01:17:15 raw -> Uno  58 bytes
+01:17:15 Uno -> raw  33 bytes (proto 17)
+01:17:15 raw -> Uno  29 bytes
+01:17:15 raw -> Uno  57 bytes
+01:17:15 raw -> Uno  56 bytes
+01:17:15 raw -> Uno  66 bytes
+01:17:15 Uno -> raw  32 bytes (proto 17)
+01:17:15 raw -> Uno  157 bytes
+01:17:15 raw -> Uno  2 bytes
+01:17:15 raw -> Uno  129 bytes
+01:17:15 raw -> Uno  34 bytes
+01:17:15 raw -> Uno  36 bytes
+01:17:15 Uno -> raw  32 bytes (proto 17)
+01:17:15 raw -> Uno  38 bytes
+01:17:15 Uno -> raw  33 bytes (proto 17)
+01:17:15 raw -> Uno  34 bytes
+01:17:15 raw -> Uno  70 bytes
+01:17:15 raw -> Uno  58 bytes
+01:17:15 Uno -> raw  33 bytes (proto 17)
+01:17:15 raw -> Uno  44 bytes
+01:17:15 raw -> Uno  44 bytes
+01:17:15 Uno -> raw  33 bytes (proto 17)
+01:17:15 raw -> Uno  58 bytes
+01:17:15 raw -> Uno  36 bytes
+01:17:15 raw -> Uno  44 bytes
+01:17:15 Uno -> raw  32 bytes (proto 17)
+01:17:15 raw -> Uno  69 bytes
+01:17:15 Uno -> raw  32 bytes (proto 17)
+01:17:15 raw -> Uno  94 bytes
+01:17:15 raw -> Uno  38 bytes
+01:17:16 raw -> Uno  61 bytes
+01:17:16 Uno -> raw  33 bytes (proto 17)
+01:17:16 raw -> Uno  87 bytes
+01:17:16 Uno -> raw  32 bytes (proto 17)
+01:17:16 raw -> Uno  44 bytes
+01:17:16 Uno -> raw  33 bytes (proto 17)
+01:17:16 raw -> Uno  32 bytes
+01:17:16 raw -> Uno  58 bytes
+01:17:16 Uno -> raw  33 bytes (proto 17)
+01:17:16 raw -> Uno  38 bytes
+01:17:16 raw -> Uno  44 bytes
+01:17:16 raw -> Uno  50 bytes
+01:17:16 raw -> Uno  57 bytes
+01:17:16 raw -> Uno  44 bytes
+01:17:16 Uno -> raw  33 bytes (proto 17)
+01:17:16 raw -> Uno  39 bytes
+01:17:16 raw -> Uno  164 bytes
+01:17:16 raw -> Uno  62 bytes
+01:17:16 raw -> Uno  57 bytes
+01:17:16 raw -> Uno  14 bytes
+01:17:16 Uno -> raw  32 bytes (proto 17)
+01:17:16 raw -> Uno  44 bytes
+01:17:16 Uno -> raw  32 bytes (proto 17)
+01:17:16 raw -> Uno  41 bytes
+01:17:16 raw -> Uno  89 bytes
+01:17:16 Uno -> raw  33 bytes (proto 17)
+01:17:16 Uno -> raw  33 bytes (proto 17)
+01:17:16 raw -> Uno  44 bytes
+01:17:16 Uno -> raw  33 bytes (proto 17)
+01:17:16 raw -> Uno  70 bytes
+01:17:16 Uno -> raw  33 bytes (proto 17)
+01:17:16 raw -> Uno  57 bytes
+01:17:16 raw -> Uno  42 bytes
+01:17:16 raw -> Uno  33 bytes
+01:17:16 Uno -> raw  32 bytes (proto 17)
+01:17:16 raw -> Uno  147 bytes
+01:17:16 raw -> Uno  42 bytes
+01:17:16 Uno -> raw  32 bytes (proto 17)
+01:17:16 raw -> Uno  74 bytes
+01:17:16 raw -> Uno  58 bytes
+01:17:16 raw -> Uno  30 bytes
+01:17:16 raw -> Uno  32 bytes
+01:17:16 raw -> Uno  57 bytes
+01:17:16 raw -> Uno  38 bytes
+01:17:16 raw -> Uno  38 bytes
+01:17:16 Uno -> raw  68 bytes (proto 17)
+01:17:16 raw -> Uno  31 bytes
+01:17:16 raw -> Uno  57 bytes
+01:17:16 raw -> Uno  32 bytes
+01:17:16 Uno -> raw  32 bytes (proto 17)
+01:17:16 raw -> Uno  69 bytes
+01:17:16 raw -> Uno  44 bytes
+01:17:16 Uno -> raw  33 bytes (proto 17)
+01:17:16 raw -> Uno  44 bytes
+01:17:16 Uno -> raw  32 bytes (proto 17)
+01:17:16 raw -> Uno  57 bytes
+01:17:16 Uno -> raw  33 bytes (proto 17)
+01:17:16 raw -> Uno  44 bytes
+01:17:16 raw -> Uno  57 bytes
+01:17:16 raw -> Uno  38 bytes
+01:17:16 Uno -> raw  33 bytes (proto 17)
+01:17:16 raw -> Uno  34 bytes
+01:17:16 raw -> Uno  27 bytes
+01:17:16 raw -> Uno  44 bytes
+01:17:16 Uno -> raw  33 bytes (proto 17)
+01:17:17 raw -> Uno  57 bytes
+01:17:17 raw -> Uno  44 bytes
+01:17:17 Uno -> raw  32 bytes (proto 17)
+01:17:17 raw -> Uno  57 bytes
+01:17:17 Uno -> raw  33 bytes (proto 17)
+01:17:17 raw -> Uno  44 bytes
+01:17:17 Uno -> raw  33 bytes (proto 17)
+01:17:17 raw -> Uno  102 bytes
+01:17:17 Uno -> raw  33 bytes (proto 17)
+01:17:17 raw -> Uno  44 bytes
+01:17:17 Uno -> raw  33 bytes (proto 17)
+01:17:17 raw -> Uno  44 bytes
+01:17:17 Uno -> raw  32 bytes (proto 17)
+01:17:17 raw -> Uno  167 bytes
+01:17:17 raw -> Uno  68 bytes
+01:17:17 raw -> Uno  44 bytes
+01:17:17 Uno -> raw  32 bytes (proto 17)
+01:17:17 raw -> Uno  23 bytes
+01:17:17 raw -> Uno  55 bytes
+01:17:17 raw -> Uno  53 bytes
+01:17:17 Uno -> raw  32 bytes (proto 17)
+01:17:17 raw -> Uno  58 bytes
+01:17:17 raw -> Uno  42 bytes
+01:17:17 Uno -> raw  33 bytes (proto 17)
+01:17:17 raw -> Uno  37 bytes
+01:17:17 Uno -> raw  33 bytes (proto 17)
+01:17:17 raw -> Uno  32 bytes
+01:17:17 raw -> Uno  44 bytes
+01:17:17 Uno -> raw  33 bytes (proto 17)
+01:17:17 raw -> Uno  102 bytes
+01:17:17 raw -> Uno  57 bytes
+01:17:17 raw -> Uno  69 bytes
+01:17:17 Uno -> raw  33 bytes (proto 17)
+01:17:17 raw -> Uno  32 bytes
+01:17:17 raw -> Uno  54 bytes
+01:17:17 Uno -> raw  32 bytes (proto 17)
+01:17:17 raw -> Uno  94 bytes
+01:17:17 raw -> Uno  85 bytes
+01:17:17 raw -> Uno  41 bytes
+01:17:17 Uno -> raw  32 bytes (proto 17)
+01:17:17 raw -> Uno  57 bytes
+01:17:17 Uno -> raw  33 bytes (proto 17)
+01:17:17 raw -> Uno  69 bytes
+01:17:17 Uno -> raw  33 bytes (proto 17)
+01:17:17 raw -> Uno  3 bytes
+01:17:17 raw -> Uno  65 bytes
+01:17:17 raw -> Uno  97 bytes
+01:17:17 raw -> Uno  44 bytes
+01:17:17 Uno -> raw  33 bytes (proto 17)
+01:17:17 Uno -> raw  33 bytes (proto 17)
+01:17:17 raw -> Uno  63 bytes
+01:17:17 raw -> Uno  38 bytes
+01:17:17 raw -> Uno  39 bytes
+01:17:17 raw -> Uno  31 bytes
+01:17:17 raw -> Uno  81 bytes
+01:17:17 Uno -> raw  33 bytes (proto 17)
+01:17:17 raw -> Uno  52 bytes
+01:17:17 raw -> Uno  44 bytes
+01:17:17 Uno -> raw  33 bytes (proto 17)
+01:17:17 raw -> Uno  40 bytes
+01:17:17 raw -> Uno  33 bytes
+01:17:17 Uno -> raw  32 bytes (proto 17)
+01:17:17 raw -> Uno  38 bytes
+01:17:17 raw -> Uno  44 bytes
+01:17:17 Uno -> raw  32 bytes (proto 17)
+01:17:17 raw -> Uno  87 bytes
+01:17:17 Uno -> raw  33 bytes (proto 17)
+01:17:17 raw -> Uno  71 bytes
+01:17:17 Uno -> raw  32 bytes (proto 17)
+01:17:17 raw -> Uno  44 bytes
+01:17:17 Uno -> raw  33 bytes (proto 17)
+01:17:17 raw -> Uno  120 bytes
+01:17:18 raw -> Uno  131 bytes
+01:17:18 Uno -> raw  33 bytes (proto 17)
+01:17:18 raw -> Uno  58 bytes
+01:17:18 raw -> Uno  57 bytes
+01:17:18 raw -> Uno  72 bytes
+01:17:18 raw -> Uno  57 bytes
+01:17:18 raw -> Uno  97 bytes
+01:17:18 Uno -> raw  33 bytes (proto 17)
+01:17:18 raw -> Uno  59 bytes
+01:17:18 Uno -> raw  33 bytes (proto 17)
+01:17:18 Uno -> raw  33 bytes (proto 17)
+01:17:18 raw -> Uno  73 bytes
+01:17:18 Uno -> raw  32 bytes (proto 17)
+01:17:18 raw -> Uno  53 bytes
+01:17:18 raw -> Uno  38 bytes
+01:17:18 raw -> Uno  70 bytes
+01:17:18 raw -> Uno  59 bytes
+01:17:18 Uno -> raw  33 bytes (proto 17)
+01:17:18 raw -> Uno  49 bytes
+01:17:18 raw -> Uno  58 bytes
+01:17:18 raw -> Uno  64 bytes
+01:17:18 raw -> Uno  1 bytes
+01:17:18 raw -> Uno  110 bytes
+01:17:18 Uno -> raw  33 bytes (proto 17)
+01:17:18 raw -> Uno  136 bytes
+01:17:18 raw -> Uno  22 bytes
+01:17:18 raw -> Uno  34 bytes
+01:17:18 raw -> Uno  93 bytes
+01:17:18 raw -> Uno  57 bytes
+01:17:18 raw -> Uno  118 bytes
+01:17:18 raw -> Uno  38 bytes
+01:17:18 Uno -> raw  33 bytes (proto 17)
+01:17:18 raw -> Uno  35 bytes
+01:17:18 raw -> Uno  84 bytes
+01:17:18 Uno -> raw  33 bytes (proto 17)
+01:17:18 raw -> Uno  82 bytes
+01:17:18 Uno -> raw  33 bytes (proto 17)
+01:17:18 raw -> Uno  175 bytes
+01:17:18 raw -> Uno  40 bytes
+01:17:18 raw -> Uno  57 bytes
+01:17:18 Uno -> raw  32 bytes (proto 17)
+01:17:18 raw -> Uno  65 bytes
+01:17:18 raw -> Uno  32 bytes
+01:17:18 raw -> Uno  44 bytes
+01:17:18 Uno -> raw  33 bytes (proto 17)
+01:17:18 raw -> Uno  78 bytes
+01:17:18 Uno -> raw  32 bytes (proto 17)
+01:17:18 raw -> Uno  56 bytes
+01:17:18 raw -> Uno  31 bytes
+01:17:18 raw -> Uno  44 bytes
+01:17:18 Uno -> raw  32 bytes (proto 17)
+01:17:18 raw -> Uno  38 bytes
+01:17:18 Uno -> raw  68 bytes (proto 17)
+01:17:18 raw -> Uno  146 bytes
+01:17:18 raw -> Uno  43 bytes
+01:17:18 raw -> Uno  73 bytes
+01:17:18 Uno -> raw  33 bytes (proto 17)
+01:17:18 raw -> Uno  44 bytes
+01:17:18 Uno -> raw  33 bytes (proto 17)
+01:17:18 raw -> Uno  58 bytes
+01:17:18 Uno -> raw  33 bytes (proto 17)
+01:17:18 raw -> Uno  178 bytes
+01:17:18 raw -> Uno  44 bytes
+01:17:18 Uno -> raw  33 bytes (proto 17)
+01:17:18 raw -> Uno  21 bytes
+01:17:18 raw -> Uno  32 bytes
+01:17:18 raw -> Uno  32 bytes
+01:17:19 raw -> Uno  75 bytes
+01:17:19 raw -> Uno  59 bytes
+01:17:19 Uno -> raw  33 bytes (proto 17)
+01:17:19 raw -> Uno  87 bytes
+01:17:19 Uno -> raw  33 bytes (proto 17)
+01:17:19 raw -> Uno  33 bytes
+01:17:19 raw -> Uno  2 bytes
+01:17:19 raw -> Uno  44 bytes
+01:17:19 Uno -> raw  33 bytes (proto 17)
+01:17:19 raw -> Uno  57 bytes
+01:17:19 Uno -> raw  33 bytes (proto 17)
+01:17:19 raw -> Uno  58 bytes
+01:17:19 raw -> Uno  32 bytes
+01:17:19 raw -> Uno  97 bytes
+01:17:19 raw -> Uno  50 bytes
+01:17:19 raw -> Uno  30 bytes
+01:17:19 raw -> Uno  38 bytes
+01:17:19 Uno -> raw  33 bytes (proto 17)
+01:17:19 raw -> Uno  44 bytes
+01:17:19 Uno -> raw  33 bytes (proto 17)
+01:17:19 raw -> Uno  81 bytes
+01:17:19 raw -> Uno  170 bytes
+01:17:19 raw -> Uno  157 bytes
+01:17:19 raw -> Uno  138 bytes
+01:17:19 raw -> Uno  25 bytes
+01:17:19 raw -> Uno  79 bytes
+01:17:19 Uno -> raw  32 bytes (proto 17)
+01:17:19 Uno -> raw  47 bytes (proto 17)
+01:17:19 raw -> Uno  38 bytes
+01:17:19 raw -> Uno  73 bytes
+01:17:19 Uno -> raw  33 bytes (proto 17)
+01:17:19 raw -> Uno  68 bytes
+01:17:19 raw -> Uno  39 bytes
+01:17:19 Uno -> raw  33 bytes (proto 17)
+01:17:19 raw -> Uno  38 bytes
+01:17:19 raw -> Uno  63 bytes
+01:17:19 raw -> Uno  62 bytes
+01:17:19 Uno -> raw  33 bytes (proto 17)
+01:17:19 raw -> Uno  69 bytes
+01:17:19 raw -> Uno  168 bytes
+01:17:19 raw -> Uno  44 bytes
+01:17:19 raw -> Uno  64 bytes
+01:17:19 Uno -> raw  33 bytes (proto 17)
+01:17:19 raw -> Uno  91 bytes
+01:17:19 raw -> Uno  33 bytes
+01:17:19 Uno -> raw  33 bytes (proto 17)
+01:17:19 raw -> Uno  17 bytes
+01:17:19 raw -> Uno  57 bytes
+01:17:19 raw -> Uno  75 bytes
+01:17:19 raw -> Uno  76 bytes
+01:17:19 raw -> Uno  56 bytes
+01:17:19 raw -> Uno  58 bytes
+01:17:19 Uno -> raw  33 bytes (proto 17)
+01:17:19 Uno -> raw  33 bytes (proto 17)
+01:17:19 raw -> Uno  103 bytes
+01:17:19 Uno -> raw  32 bytes (proto 17)
+01:17:19 raw -> Uno  94 bytes
+01:17:19 Uno -> raw  32 bytes (proto 17)
+01:17:19 raw -> Uno  32 bytes
+01:17:19 raw -> Uno  75 bytes
+01:17:19 raw -> Uno  77 bytes
+01:17:19 Uno -> raw  33 bytes (proto 17)
+01:17:19 raw -> Uno  48 bytes
+01:17:19 raw -> Uno  44 bytes
+01:17:19 Uno -> raw  33 bytes (proto 17)
+01:17:19 raw -> Uno  83 bytes
+01:17:19 raw -> Uno  62 bytes
+01:17:19 Uno -> raw  33 bytes (proto 17)
+01:17:19 raw -> Uno  195 bytes
+01:17:20 raw -> Uno  32 bytes
+01:17:20 raw -> Uno  44 bytes
+01:17:20 Uno -> raw  33 bytes (proto 17)
+01:17:20 raw -> Uno  32 bytes
+01:17:20 raw -> Uno  73 bytes
+01:17:20 raw -> Uno  165 bytes
+01:17:20 raw -> Uno  57 bytes
+01:17:20 raw -> Uno  38 bytes
+01:17:20 Uno -> raw  33 bytes (proto 17)
+01:17:20 raw -> Uno  73 bytes
+01:17:20 raw -> Uno  93 bytes
+01:17:20 raw -> Uno  38 bytes
+01:17:20 raw -> Uno  58 bytes
+01:17:20 raw -> Uno  27 bytes
+01:17:20 raw -> Uno  59 bytes
+01:17:20 Uno -> raw  33 bytes (proto 17)
+01:17:20 raw -> Uno  42 bytes
+01:17:20 raw -> Uno  38 bytes
+01:17:20 raw -> Uno  32 bytes
+01:17:20 raw -> Uno  52 bytes
+01:17:20 Uno -> raw  33 bytes (proto 17)
+01:17:20 raw -> Uno  59 bytes
+01:17:20 Uno -> raw  33 bytes (proto 17)
+01:17:20 raw -> Uno  56 bytes
+01:17:20 Uno -> raw  33 bytes (proto 17)
+01:17:20 raw -> Uno  60 bytes
+01:17:20 raw -> Uno  51 bytes
+01:17:20 Uno -> raw  32 bytes (proto 17)
+01:17:20 raw -> Uno  37 bytes
+01:17:20 Uno -> raw  33 bytes (proto 17)
+01:17:20 raw -> Uno  38 bytes
+01:17:20 raw -> Uno  31 bytes
+01:17:20 raw -> Uno  72 bytes
+01:17:20 raw -> Uno  59 bytes
+01:17:20 raw -> Uno  32 bytes
+01:17:20 Uno -> raw  33 bytes (proto 17)
+01:17:20 raw -> Uno  70 bytes
+01:17:20 raw -> Uno  69 bytes
+01:17:20 raw -> Uno  24 bytes
+01:17:20 raw -> Uno  32 bytes
+01:17:20 raw -> Uno  32 bytes
+01:17:20 Uno -> raw  32 bytes (proto 17)
+01:17:20 raw -> Uno  68 bytes
+01:17:20 Uno -> raw  33 bytes (proto 17)
+01:17:20 raw -> Uno  59 bytes
+01:17:20 raw -> Uno  44 bytes
+01:17:20 Uno -> raw  33 bytes (proto 17)
+01:17:20 raw -> Uno  59 bytes
+01:17:20 raw -> Uno  19 bytes
+01:17:20 raw -> Uno  15 bytes
+01:17:20 raw -> Uno  57 bytes
+01:17:20 Uno -> raw  33 bytes (proto 17)
+01:17:20 raw -> Uno  33 bytes
+01:17:20 raw -> Uno  73 bytes
+01:17:20 raw -> Uno  176 bytes
+01:17:20 raw -> Uno  160 bytes
+01:17:20 raw -> Uno  178 bytes
+01:17:20 raw -> Uno  40 bytes
+01:17:20 Uno -> raw  32 bytes (proto 17)
+01:17:20 raw -> Uno  115 bytes
+01:17:20 raw -> Uno  67 bytes
+01:17:20 raw -> Uno  29 bytes
+01:17:20 Uno -> raw  32 bytes (proto 17)
+01:17:20 raw -> Uno  38 bytes
+01:17:20 raw -> Uno  38 bytes
+01:17:20 Uno -> raw  33 bytes (proto 17)
+01:17:21 raw -> Uno  88 bytes
+01:17:21 raw -> Uno  58 bytes
+01:17:21 raw -> Uno  32 bytes
+01:17:21 raw -> Uno  57 bytes
+01:17:21 Uno -> raw  32 bytes (proto 17)
+01:17:21 Uno -> raw  47 bytes (proto 17)
+01:17:21 raw -> Uno  35 bytes
+01:17:21 raw -> Uno  84 bytes
+01:17:21 raw -> Uno  78 bytes
+01:17:21 raw -> Uno  79 bytes
+01:17:21 raw -> Uno  20 bytes
+01:17:21 raw -> Uno  20 bytes
+01:17:21 raw -> Uno  122 bytes
+01:17:21 raw -> Uno  23 bytes
+01:17:21 raw -> Uno  52 bytes
+01:17:21 raw -> Uno  97 bytes
+01:17:21 raw -> Uno  60 bytes
+01:17:21 Uno -> raw  32 bytes (proto 17)
+01:17:21 Uno -> raw  33 bytes (proto 17)
+01:17:21 raw -> Uno  29 bytes
+01:17:21 raw -> Uno  188 bytes
+01:17:21 raw -> Uno  57 bytes
+01:17:21 raw -> Uno  139 bytes
+01:17:21 raw -> Uno  58 bytes
+01:17:21 raw -> Uno  67 bytes
+01:17:21 raw -> Uno  43 bytes
+01:17:21 Uno -> raw  33 bytes (proto 17)
+01:17:21 raw -> Uno  48 bytes
+01:17:21 raw -> Uno  2 bytes
+01:17:21 raw -> Uno  44 bytes
+01:17:21 Uno -> raw  33 bytes (proto 17)
+01:17:21 raw -> Uno  66 bytes
+01:17:21 raw -> Uno  146 bytes
+01:17:21 raw -> Uno  85 bytes
+01:17:21 Uno -> raw  33 bytes (proto 17)
+01:17:21 raw -> Uno  59 bytes
+01:17:21 Uno -> raw  33 bytes (proto 17)
+01:17:21 raw -> Uno  37 bytes
+01:17:21 raw -> Uno  22 bytes
+01:17:21 raw -> Uno  35 bytes
+01:17:21 raw -> Uno  59 bytes
+01:17:21 raw -> Uno  44 bytes
+01:17:21 Uno -> raw  33 bytes (proto 17)
+01:17:21 raw -> Uno  85 bytes
+01:17:21 Uno -> raw  33 bytes (proto 17)
+01:17:21 raw -> Uno  44 bytes
+01:17:21 Uno -> raw  33 bytes (proto 17)
+01:17:21 raw -> Uno  74 bytes
+01:17:21 raw -> Uno  57 bytes
+01:17:21 Uno -> raw  33 bytes (proto 17)
+01:17:21 raw -> Uno  38 bytes
+01:17:21 raw -> Uno  70 bytes
+01:17:21 Uno -> raw  33 bytes (proto 17)
+01:17:21 raw -> Uno  58 bytes
+01:17:21 Uno -> raw  33 bytes (proto 17)
+01:17:21 raw -> Uno  147 bytes
+01:17:21 raw -> Uno  57 bytes
+01:17:21 Uno -> raw  32 bytes (proto 17)
+01:17:21 raw -> Uno  29 bytes
+01:17:21 raw -> Uno  57 bytes
+01:17:21 Uno -> raw  33 bytes (proto 17)
+01:17:21 raw -> Uno  57 bytes
+01:17:21 Uno -> raw  32 bytes (proto 17)
+01:17:21 raw -> Uno  88 bytes
+01:17:21 raw -> Uno  110 bytes
+01:17:21 Uno -> raw  32 bytes (proto 17)
+01:17:22 raw -> Uno  33 bytes
+01:17:22 raw -> Uno  60 bytes
+01:17:22 Uno -> raw  33 bytes (proto 17)
+01:17:22 raw -> Uno  69 bytes
+01:17:22 raw -> Uno  58 bytes
+01:17:22 raw -> Uno  44 bytes
+01:17:22 Uno -> raw  33 bytes (proto 17)
+01:17:22 raw -> Uno  33 bytes
+01:17:22 Uno -> raw  32 bytes (proto 17)
+01:17:22 raw -> Uno  58 bytes
+01:17:22 Uno -> raw  33 bytes (proto 17)
+01:17:22 raw -> Uno  37 bytes
+01:17:22 Uno -> raw  33 bytes (proto 17)
+01:17:22 raw -> Uno  8 bytes
+01:17:22 raw -> Uno  189 bytes
+01:17:22 raw -> Uno  42 bytes
+01:17:22 raw -> Uno  96 bytes
+01:17:22 Uno -> raw  33 bytes (proto 17)
+01:17:22 raw -> Uno  67 bytes
+01:17:22 raw -> Uno  38 bytes
+01:17:22 raw -> Uno  69 bytes
+01:17:22 raw -> Uno  155 bytes
+01:17:22 raw -> Uno  44 bytes
+01:17:22 Uno -> raw  33 bytes (proto 17)
+01:17:22 raw -> Uno  88 bytes
+01:17:22 Uno -> raw  33 bytes (proto 17)
+01:17:22 raw -> Uno  194 bytes
+01:17:22 raw -> Uno  58 bytes
+01:17:22 raw -> Uno  106 bytes
+01:17:22 raw -> Uno  59 bytes
+01:17:22 Uno -> raw  33 bytes (proto 17)
+01:17:22 Uno -> raw  33 bytes (proto 17)
+01:17:22 raw -> Uno  44 bytes
+01:17:22 Uno -> raw  33 bytes (proto 17)
+01:17:22 raw -> Uno  149 bytes
+01:17:22 raw -> Uno  32 bytes
+01:17:22 raw -> Uno  101 bytes
+01:17:22 raw -> Uno  9 bytes
+01:17:22 raw -> Uno  44 bytes
+01:17:22 Uno -> raw  32 bytes (proto 17)
+01:17:22 raw -> Uno  163 bytes
+01:17:22 raw -> Uno  131 bytes
+01:17:22 raw -> Uno  44 bytes
+01:17:22 raw -> Uno  28 bytes
+01:17:22 raw -> Uno  28 bytes
+01:17:22 raw -> Uno  29 bytes
+01:17:22 raw -> Uno  161 bytes
+01:17:22 raw -> Uno  24 bytes
+01:17:22 raw -> Uno  131 bytes
+01:17:22 raw -> Uno  58 bytes
+01:17:22 raw -> Uno  58 bytes
+01:17:22 Uno -> raw  33 bytes (proto 17)
+01:17:22 raw -> Uno  58 bytes
+01:17:22 Uno -> raw  32 bytes (proto 17)
+01:17:22 raw -> Uno  65 bytes
+01:17:22 Uno -> raw  32 bytes (proto 17)
+01:17:22 raw -> Uno  54 bytes
+01:17:22 raw -> Uno  28 bytes
+01:17:22 raw -> Uno  63 bytes
+01:17:22 raw -> Uno  60 bytes
+01:17:22 Uno -> raw  32 bytes (proto 17)
+01:17:22 raw -> Uno  22 bytes
+01:17:22 raw -> Uno  33 bytes
+01:17:22 Uno -> raw  32 bytes (proto 17)
+01:17:22 raw -> Uno  48 bytes
+01:17:22 raw -> Uno  44 bytes
+01:17:22 Uno -> raw  33 bytes (proto 17)
+01:17:22 raw -> Uno  64 bytes
+01:17:23 raw -> Uno  32 bytes
+01:17:23 raw -> Uno  46 bytes
+01:17:23 raw -> Uno  58 bytes
+01:17:23 raw -> Uno  58 bytes
+01:17:23 Uno -> raw  33 bytes (proto 17)
+01:17:23 raw -> Uno  118 bytes
+01:17:23 Uno -> raw  33 bytes (proto 17)
+01:17:23 raw -> Uno  58 bytes
+01:17:23 Uno -> raw  33 bytes (proto 17)
+01:17:23 raw -> Uno  44 bytes
+01:17:23 Uno -> raw  33 bytes (proto 17)
+01:17:23 raw -> Uno  37 bytes
+01:17:23 raw -> Uno  57 bytes
+01:17:23 Uno -> raw  33 bytes (proto 17)
+01:17:23 raw -> Uno  94 bytes
+01:17:23 raw -> Uno  40 bytes
+01:17:23 raw -> Uno  38 bytes
+01:17:23 raw -> Uno  44 bytes
+01:17:23 Uno -> raw  33 bytes (proto 17)
+01:17:23 raw -> Uno  32 bytes
+01:17:23 Uno -> raw  32 bytes (proto 17)
+01:17:23 raw -> Uno  149 bytes
+01:17:23 raw -> Uno  38 bytes
+01:17:23 Uno -> raw  33 bytes (proto 17)
+01:17:23 raw -> Uno  58 bytes
+01:17:23 Uno -> raw  32 bytes (proto 17)
+01:17:23 raw -> Uno  53 bytes
+01:17:23 raw -> Uno  67 bytes
+01:17:23 raw -> Uno  133 bytes
+01:17:23 Uno -> raw  33 bytes (proto 17)
+01:17:23 raw -> Uno  129 bytes
+01:17:23 raw -> Uno  80 bytes
+01:17:23 Uno -> raw  33 bytes (proto 17)
+01:17:23 raw -> Uno  97 bytes
+01:17:23 raw -> Uno  105 bytes
+01:17:23 raw -> Uno  40 bytes
+01:17:23 raw -> Uno  100 bytes
+01:17:23 raw -> Uno  33 bytes
+01:17:23 Uno -> raw  33 bytes (proto 17)
+01:17:23 raw -> Uno  117 bytes
+01:17:23 raw -> Uno  39 bytes
+01:17:23 raw -> Uno  27 bytes
+01:17:23 raw -> Uno  26 bytes
+01:17:23 raw -> Uno  90 bytes
+01:17:23 raw -> Uno  2 bytes
+01:17:23 raw -> Uno  174 bytes
+01:17:23 raw -> Uno  23 bytes
+01:17:23 raw -> Uno  33 bytes
+01:17:23 raw -> Uno  135 bytes
+01:17:23 raw -> Uno  48 bytes
+01:17:23 raw -> Uno  66 bytes
+01:17:23 raw -> Uno  90 bytes
+01:17:23 raw -> Uno  60 bytes
+01:17:23 Uno -> raw  33 bytes (proto 17)
+01:17:23 raw -> Uno  18 bytes
+01:17:23 raw -> Uno  57 bytes
+01:17:23 Uno -> raw  32 bytes (proto 17)
+01:17:23 raw -> Uno  30 bytes
+01:17:23 raw -> Uno  143 bytes
+01:17:23 raw -> Uno  21 bytes
+01:17:23 raw -> Uno  112 bytes
+01:17:23 Uno -> raw  33 bytes (proto 17)
+01:17:23 raw -> Uno  32 bytes
+01:17:23 raw -> Uno  59 bytes
+01:17:23 Uno -> raw  33 bytes (proto 17)
+01:17:23 raw -> Uno  44 bytes
+01:17:23 Uno -> raw  33 bytes (proto 17)
+01:17:23 raw -> Uno  130 bytes
+01:17:24 raw -> Uno  42 bytes
+01:17:24 Uno -> raw  32 bytes (proto 17)
+01:17:24 raw -> Uno  24 bytes
+01:17:24 raw -> Uno  38 bytes
+01:17:24 raw -> Uno  57 bytes
+01:17:24 raw -> Uno  32 bytes
+01:17:24 Uno -> raw  32 bytes (proto 17)
+01:17:24 raw -> Uno  32 bytes
+01:17:24 raw -> Uno  38 bytes
+01:17:24 raw -> Uno  94 bytes
+01:17:24 Uno -> raw  33 bytes (proto 17)
+01:17:24 raw -> Uno  57 bytes
+01:17:24 raw -> Uno  38 bytes
+01:17:24 raw -> Uno  59 bytes
+01:17:24 Uno -> raw  32 bytes (proto 17)
+01:17:24 raw -> Uno  57 bytes
+01:17:24 raw -> Uno  58 bytes
+01:17:24 raw -> Uno  59 bytes
+01:17:24 Uno -> raw  32 bytes (proto 17)
+01:17:24 raw -> Uno  38 bytes
+01:17:24 raw -> Uno  84 bytes
+01:17:24 Uno -> raw  33 bytes (proto 17)
+01:17:24 raw -> Uno  27 bytes
+01:17:24 raw -> Uno  57 bytes
+01:17:24 Uno -> raw  33 bytes (proto 17)
+01:17:24 raw -> Uno  60 bytes
+01:17:24 Uno -> raw  33 bytes (proto 17)
+01:17:24 raw -> Uno  130 bytes
+01:17:24 raw -> Uno  58 bytes
+01:17:24 Uno -> raw  32 bytes (proto 17)
+01:17:24 raw -> Uno  21 bytes
+01:17:24 raw -> Uno  44 bytes
+01:17:24 Uno -> raw  33 bytes (proto 17)
+01:17:24 raw -> Uno  173 bytes
+01:17:24 raw -> Uno  71 bytes
+01:17:24 raw -> Uno  93 bytes
+01:17:24 Uno -> raw  33 bytes (proto 17)
+01:17:24 raw -> Uno  165 bytes
+01:17:24 raw -> Uno  9 bytes
+01:17:24 raw -> Uno  58 bytes
+01:17:24 Uno -> raw  33 bytes (proto 17)
+01:17:24 raw -> Uno  69 bytes
+01:17:24 Uno -> raw  33 bytes (proto 17)
+01:17:24 raw -> Uno  38 bytes
+01:17:24 raw -> Uno  55 bytes
+01:17:24 raw -> Uno  95 bytes
+01:17:24 Uno -> raw  33 bytes (proto 17)
+01:17:24 raw -> Uno  62 bytes
+01:17:24 Uno -> raw  33 bytes (proto 17)
+01:17:24 raw -> Uno  92 bytes
+01:17:24 raw -> Uno  5 bytes
+01:17:24 raw -> Uno  86 bytes
+01:17:24 Uno -> raw  33 bytes (proto 17)
+01:17:24 raw -> Uno  68 bytes
+01:17:24 Uno -> raw  33 bytes (proto 17)
+01:17:24 raw -> Uno  34 bytes
+01:17:24 raw -> Uno  67 bytes
+01:17:24 Uno -> raw  32 bytes (proto 17)
+01:17:24 raw -> Uno  79 bytes
+01:17:24 raw -> Uno  57 bytes
+01:17:24 raw -> Uno  80 bytes
+01:17:24 raw -> Uno  5 bytes
+01:17:24 Uno -> raw  32 bytes (proto 17)
+01:17:24 Uno -> raw  36 bytes (proto 17)
+01:17:24 raw -> Uno  89 bytes
+01:17:25 raw -> Uno  59 bytes
+01:17:25 Uno -> raw  33 bytes (proto 17)
+01:17:25 raw -> Uno  63 bytes
+01:17:25 raw -> Uno  27 bytes
+01:17:25 raw -> Uno  56 bytes
+01:17:25 Uno -> raw  33 bytes (proto 17)
+01:17:25 raw -> Uno  120 bytes
+01:17:25 raw -> Uno  169 bytes
+01:17:25 raw -> Uno  174 bytes
+01:17:25 raw -> Uno  32 bytes
+01:17:25 raw -> Uno  57 bytes
+01:17:25 Uno -> raw  32 bytes (proto 17)
+01:17:25 raw -> Uno  24 bytes
+01:17:25 raw -> Uno  22 bytes
+01:17:25 raw -> Uno  44 bytes
+01:17:25 Uno -> raw  33 bytes (proto 17)
+01:17:25 raw -> Uno  180 bytes
+01:17:25 raw -> Uno  57 bytes
+01:17:25 raw -> Uno  57 bytes
+01:17:25 Uno -> raw  37 bytes (proto 17)
+01:17:25 raw -> Uno  33 bytes
+01:17:25 raw -> Uno  38 bytes
+01:17:25 raw -> Uno  57 bytes
+01:17:25 Uno -> raw  32 bytes (proto 17)
+01:17:25 raw -> Uno  64 bytes
+01:17:25 raw -> Uno  49 bytes
+01:17:25 raw -> Uno  156 bytes
+01:17:25 raw -> Uno  62 bytes
+01:17:25 raw -> Uno  27 bytes
+01:17:25 raw -> Uno  27 bytes
+01:17:25 raw -> Uno  57 bytes
+01:17:25 raw -> Uno  189 bytes
+01:17:25 raw -> Uno  86 bytes
+01:17:25 raw -> Uno  56 bytes
+01:17:25 raw -> Uno  90 bytes
+01:17:25 raw -> Uno  44 bytes
+01:17:25 Uno -> raw  32 bytes (proto 17)
+01:17:25 Uno -> raw  33 bytes (proto 17)
+01:17:25 raw -> Uno  83 bytes
+01:17:25 Uno -> raw  33 bytes (proto 17)
+01:17:25 raw -> Uno  59 bytes
+01:17:25 Uno -> raw  33 bytes (proto 17)
+01:17:25 raw -> Uno  63 bytes
+01:17:25 Uno -> raw  32 bytes (proto 17)
+01:17:25 raw -> Uno  79 bytes
+01:17:25 raw -> Uno  44 bytes
+01:17:25 Uno -> raw  33 bytes (proto 17)
+01:17:25 raw -> Uno  31 bytes
+01:17:25 raw -> Uno  44 bytes
+01:17:25 Uno -> raw  32 bytes (proto 17)
+01:17:25 raw -> Uno  45 bytes
+01:17:25 Uno -> raw  33 bytes (proto 17)
+01:17:25 raw -> Uno  57 bytes
+01:17:25 raw -> Uno  33 bytes
+01:17:25 raw -> Uno  38 bytes
+01:17:25 raw -> Uno  88 bytes
+01:17:25 Uno -> raw  32 bytes (proto 17)
+01:17:25 raw -> Uno  17 bytes
+01:17:25 raw -> Uno  38 bytes
+01:17:25 raw -> Uno  44 bytes
+01:17:25 Uno -> raw  33 bytes (proto 17)
+01:17:25 raw -> Uno  87 bytes
+01:17:25 Uno -> raw  33 bytes (proto 17)
+01:17:25 raw -> Uno  58 bytes
+01:17:25 Uno -> raw  32 bytes (proto 17)
+01:17:25 raw -> Uno  44 bytes
+01:17:25 Uno -> raw  33 bytes (proto 17)
+01:17:26 raw -> Uno  76 bytes
+01:17:26 raw -> Uno  41 bytes
+01:17:26 raw -> Uno  107 bytes
+01:17:26 raw -> Uno  41 bytes
+01:17:26 raw -> Uno  54 bytes
+01:17:26 raw -> Uno  70 bytes
+01:17:26 raw -> Uno  162 bytes
+01:17:26 raw -> Uno  77 bytes
+01:17:26 raw -> Uno  46 bytes
+01:17:26 Uno -> raw  32 bytes (proto 17)
+01:17:26 raw -> Uno  58 bytes
+01:17:26 Uno -> raw  33 bytes (proto 17)
+01:17:26 raw -> Uno  32 bytes
+01:17:26 raw -> Uno  57 bytes
+01:17:26 Uno -> raw  33 bytes (proto 17)
+01:17:26 raw -> Uno  32 bytes
+01:17:26 raw -> Uno  52 bytes
+01:17:26 Uno -> raw  32 bytes (proto 17)
+01:17:26 raw -> Uno  54 bytes
+01:17:26 raw -> Uno  52 bytes
+01:17:26 raw -> Uno  77 bytes
+01:17:26 raw -> Uno  58 bytes
+01:17:26 Uno -> raw  32 bytes (proto 17)
+01:17:26 raw -> Uno  32 bytes
+01:17:26 raw -> Uno  47 bytes
+01:17:26 Uno -> raw  32 bytes (proto 17)
+01:17:26 raw -> Uno  57 bytes
+01:17:26 Uno -> raw  32 bytes (proto 17)
+01:17:26 raw -> Uno  78 bytes
+01:17:26 raw -> Uno  57 bytes
+01:17:26 raw -> Uno  57 bytes
+01:17:26 Uno -> raw  32 bytes (proto 17)
+01:17:26 raw -> Uno  177 bytes
+01:17:26 raw -> Uno  113 bytes
+01:17:26 raw -> Uno  74 bytes
+01:17:26 raw -> Uno  44 bytes
+01:17:26 Uno -> raw  33 bytes (proto 17)
+01:17:26 raw -> Uno  73 bytes
+01:17:26 raw -> Uno  66 bytes
+01:17:26 Uno -> raw  33 bytes (proto 17)
+01:17:26 raw -> Uno  129 bytes
+01:17:26 raw -> Uno  50 bytes
+01:17:26 raw -> Uno  26 bytes
+01:17:26 raw -> Uno  130 bytes
+01:17:26 raw -> Uno  153 bytes
+01:17:26 raw -> Uno  36 bytes
+01:17:26 raw -> Uno  52 bytes
+01:17:26 raw -> Uno  57 bytes
+01:17:26 raw -> Uno  56 bytes
+01:17:26 raw -> Uno  22 bytes
+01:17:26 raw -> Uno  44 bytes
+01:17:26 Uno -> raw  33 bytes (proto 17)
+01:17:26 raw -> Uno  44 bytes
+01:17:26 Uno -> raw  32 bytes (proto 17)
+01:17:26 raw -> Uno  13 bytes
+01:17:26 raw -> Uno  11 bytes
+01:17:26 raw -> Uno  82 bytes
+01:17:26 Uno -> raw  33 bytes (proto 17)
+01:17:26 raw -> Uno  57 bytes
+01:17:26 raw -> Uno  72 bytes
+01:17:26 Uno -> raw  32 bytes (proto 17)
+01:17:26 raw -> Uno  59 bytes
+01:17:26 Uno -> raw  33 bytes (proto 17)
+01:17:26 raw -> Uno  22 bytes
+01:17:27 raw -> Uno  167 bytes
+01:17:27 raw -> Uno  3 bytes
+01:17:27 raw -> Uno  106 bytes
+01:17:27 raw -> Uno  44 bytes
+01:17:27 Uno -> raw  33 bytes (proto 17)
+01:17:27 raw -> Uno  56 bytes
+01:17:27 Uno -> raw  33 bytes (proto 17)
+01:17:27 raw -> Uno  41 bytes
+01:17:27 raw -> Uno  108 bytes
+01:17:27 Uno -> raw  33 bytes (proto 17)
+01:17:27 raw -> Uno  61 bytes
+01:17:27 raw -> Uno  126 bytes
+01:17:27 raw -> Uno  35 bytes
+01:17:27 Uno -> raw  32 bytes (proto 17)
+01:17:27 raw -> Uno  84 bytes
+01:17:27 raw -> Uno  44 bytes
+01:17:27 Uno -> raw  33 bytes (proto 17)
+01:17:27 Uno -> raw  33 bytes (proto 17)
+01:17:27 raw -> Uno  46 bytes
+01:17:27 raw -> Uno  33 bytes
+01:17:27 raw -> Uno  38 bytes
+01:17:27 raw -> Uno  38 bytes
+01:17:27 raw -> Uno  52 bytes
+01:17:27 raw -> Uno  89 bytes
+01:17:27 Uno -> raw  33 bytes (proto 17)
+01:17:27 raw -> Uno  58 bytes
+01:17:27 raw -> Uno  58 bytes
+01:17:27 Uno -> raw  33 bytes (proto 17)
+01:17:27 raw -> Uno  10 bytes
+01:17:27 raw -> Uno  22 bytes
+01:17:27 raw -> Uno  44 bytes
+01:17:27 Uno -> raw  33 bytes (proto 17)
+01:17:27 raw -> Uno  57 bytes
+01:17:27 Uno -> raw  33 bytes (proto 17)
+01:17:27 raw -> Uno  40 bytes
+01:17:27 raw -> Uno  44 bytes
+01:17:27 Uno -> raw  33 bytes (proto 17)
+01:17:27 raw -> Uno  159 bytes
+01:17:27 raw -> Uno  69 bytes
+01:17:27 Uno -> raw  32 bytes (proto 17)
+01:17:27 raw -> Uno  44 bytes
+01:17:27 Uno -> raw  32 bytes (proto 17)
+01:17:27 raw -> Uno  44 bytes
+01:17:27 Uno -> raw  32 bytes (proto 17)
+01:17:27 raw -> Uno  31 bytes
+01:17:27 raw -> Uno  78 bytes
+01:17:27 Uno -> raw  33 bytes (proto 17)
+01:17:27 raw -> Uno  68 bytes
+01:17:27 Uno -> raw  33 bytes (proto 17)
+01:17:27 raw -> Uno  55 bytes
+01:17:27 Uno -> raw  32 bytes (proto 17)
+01:17:27 raw -> Uno  57 bytes
+01:17:27 Uno -> raw  33 bytes (proto 17)
+01:17:27 raw -> Uno  57 bytes
+01:17:27 raw -> Uno  37 bytes
+01:17:27 Uno -> raw  33 bytes (proto 17)
+01:17:27 raw -> Uno  44 bytes
+01:17:27 Uno -> raw  33 bytes (proto 17)
+01:17:27 raw -> Uno  99 bytes
+01:17:27 Uno -> raw  33 bytes (proto 17)
+01:17:27 raw -> Uno  61 bytes
+01:17:27 raw -> Uno  49 bytes
+01:17:29 raw -> Uno  41 bytes
+01:17:29 Uno -> raw  41 bytes (proto 1)
+01:17:29 raw -> Uno  41 bytes
+01:17:29 Uno -> raw  41 bytes (proto 1)
+01:17:29 raw -> Uno  41 bytes
+01:17:29 Uno -> raw  41 bytes (proto 1)
+01:17:30 raw -> Uno  38 bytes
+01:17:30 Uno -> raw  68 bytes (proto 17)
+01:17:30 PC  -> Uno  CON GET mid=3532 len=12
+01:17:30 Uno -> PC   ACK 2.05 mid=3532 len=72

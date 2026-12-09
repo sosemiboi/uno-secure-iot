@@ -148,7 +148,7 @@ static int osc_response(resp_t *r, uint8_t seq, uint8_t *inner)
 /* ---------------------------------------------------------- tests */
 static void t_basic(void)
 {
-    uint8_t m[64];
+    uint8_t m[64] = {0};
     uint16_t n;
     resp_t r;
 
@@ -269,7 +269,7 @@ static void t_oscore_psk(void)
     static const uint8_t get_info[] = {0x01, 0xB4, 'i', 'n', 'f', 'o'};
     static const uint8_t get_temp[] = {0x01, 0xB4, 't', 'e', 'm', 'p'};
     static const uint8_t put_led[] = {0x03, 0xB3, 'l', 'e', 'd', 0xFF, '1'};
-    uint8_t m[128], in[64], echo[8], req[32];
+    uint8_t m[128] = {0}, in[64], echo[8], req[32];
     uint16_t n, saved_len;
     uint8_t saved[128];
     resp_t r;
@@ -323,7 +323,7 @@ static void t_oscore_psk(void)
 static void t_edhoc_combined(void)
 {
     static const uint8_t get_vcc[] = {0x01, 0xB3, 'v', 'c', 'c'};
-    uint8_t m[200], in[64];
+    uint8_t m[200] = {0}, in[64];
     uint16_t n = 0;
     resp_t r;
     int k;
@@ -355,6 +355,15 @@ static void t_edhoc_combined(void)
     n = osc_request(m, 2, get_vcc, sizeof get_vcc, T_MESSAGE_3, sizeof T_MESSAGE_3);
     exchange(m, n, &r);
     CHECK("replayed message_3 -> 4.00", r.code == 0x80);
+    CHECK("/stats ms = message_1 + message_3 time of the completed handshake", g_stats.last_edhoc_ms == 200);
+
+    n = 0;                                          /* a rejected message_1 afterwards */
+    m[n++] = 0x41; m[n++] = 0x02; m[n++] = 0x77; m[n++] = 0x02; m[n++] = 0x66;
+    m[n++] = 0xBB; memcpy(m + n, ".well-known", 11); n += 11;
+    m[n++] = 0x05; memcpy(m + n, "edhoc", 5); n += 5;
+    m[n++] = 0xFF; m[n++] = 0xF5; m[n++] = 0x03; m[n++] = 0x02;
+    exchange(m, n, &r);
+    CHECK("a rejected message_1 does not overwrite the handshake time", r.code == 0x80 && g_stats.last_edhoc_ms == 200);
 }
 
 int main(void)

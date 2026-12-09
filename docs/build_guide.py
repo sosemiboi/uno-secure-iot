@@ -218,7 +218,7 @@ BOX("try", "A question to test your understanding. If you can answer it, you are
 P("Words in the Glossary (Chapter 13) are explained there in one or two lines, in case you forget one.")
 BOX("plain", "<b>Status (December 2026):</b> every milestone is now implemented in "
     "<font name='Mono'>firmware/</font>, tested against the official RFC test vectors and end to end against "
-    "aiocoap in the QEMU emulator. Measured: 23.4 KB flash, 1975 B of the 2048 B RAM at peak, EDHOC "
+    "aiocoap in the QEMU emulator. Measured: 23.4 KB flash, 1979 B of the 2048 B RAM at peak, EDHOC "
     "handshake about 78 s on a real 16 MHz Uno, about 45 ms per OSCORE request. The paper "
     "(<font name='Mono'>docs/Uno_Secure_IoT_Paper.pdf</font>) reports the results; "
     "<font name='Mono'>Run_and_Test_Guide.pdf</font> in the parent folder gives every command. Read this guide to "

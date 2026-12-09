@@ -21,8 +21,8 @@ Every milestone below is implemented. The plan was followed, with these differen
 | Board needed for every test | QEMU `arduino-uno` runs the exact firmware.elf; TCG plugins count cycles | Full verification without hardware |
 | EDHOC "a few seconds" | **~78 s** handshake on a real 16 MHz Uno (P-256 in C, 16-bit limbs) | Measured; one-time cost. Speed-up is future work (assembly field multiply) |
 
-Results (details in `measurements/results.md`): 23.4 KB flash, 746 B static RAM +
-1229 B peak stack = 1975 of 2048 B; 53 + 42 unit tests and 18 end-to-end checks pass.
+Results (details in `measurements/results.md`): 23.4 KB flash, 750 B static RAM +
+1229 B peak stack = 1979 of 2048 B; 53 + 44 unit tests and 18 end-to-end checks pass.
 The answer to RQ2 is **yes: OSCORE and an EDHOC responder fit together on a Class 0 device**.
 
 ---

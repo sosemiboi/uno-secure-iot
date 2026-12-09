@@ -29,7 +29,7 @@ def capture():
     for name, cmd in runs:
         print("capturing", name)
         r = subprocess.run(cmd, capture_output=True, text=True)
-        open(os.path.join(CAP, name), "w").write(r.stdout + r.stderr)
+        open(os.path.join(CAP, name), "w", encoding="utf-8", newline="\n").write(r.stdout + r.stderr)
     log = os.path.join(os.environ.get("TEMP", ""), "uno_gateway.log")
     if os.path.exists(log):
         shutil.copy(log, os.path.join(CAP, "gateway.txt"))

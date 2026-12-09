@@ -64,6 +64,9 @@ def edhoc_credentials():
 
 
 async def run(a):
+    if (a.oscore or a.edhoc) and not os.path.isdir(CRED):
+        sys.exit("no credentials in host/credentials: run  python host/provision.py  once, "
+                 "then rebuild and flash the firmware")
     ctx = await aiocoap.Context.create_client_context()
     uri_base = "coap://%s" % a.host
     if a.oscore:

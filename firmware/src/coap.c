@@ -142,6 +142,11 @@ static uint8_t put_opt(uint8_t *o, uint16_t *last, uint16_t num, const uint8_t *
     return (uint8_t)(n + l);
 }
 
+/* Time spent on the pending session's message_1, in ms. last_edhoc_ms in
+ * /stats is set only when message_3 completes, so rejected or abandoned
+ * attempts never overwrite the last real handshake time. */
+static uint32_t m1_ms;
+
 /* ------------------------------------------------------------ resources */
 /* Text writers for the scratch buffer. Each appends at o[n] and returns the
  * new length; nothing is ever written at or beyond SCRATCH_MAX. */
@@ -316,7 +321,8 @@ uint16_t coap_input(uint8_t *msg, uint16_t len, uint16_t cap)
                 g_stats.edhoc_fail++;
                 return put_header(msg, rtype, C_BAD_REQ, mid, tok, tkl);
             }
-            g_stats.last_edhoc_ms += plat_millis() - t0;
+            /* only a completed handshake updates the figure */
+            g_stats.last_edhoc_ms = m1_ms + (plat_millis() - t0);
             g_stats.edhoc_ok++;
             pl += m3len;
             pl_len = (uint16_t)(pl_len - m3len);
@@ -384,8 +390,8 @@ uint16_t coap_input(uint8_t *msg, uint16_t len, uint16_t cap)
             rcode = C_BAD_REQ;
         } else {
             rcode = C_CHANGED;
+            m1_ms = plat_millis() - t0;       /* added to message_3's time on success */
         }
-        g_stats.last_edhoc_ms = plat_millis() - t0;
         cf = CF_NONE;
     } else {
         rcode = handle(&q, 0, &plen, &cf);

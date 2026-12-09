@@ -115,8 +115,10 @@
   PASS  message_3 + OSCORE request in one round trip -> 2.05 /vcc
   PASS  EDHOC-derived context keeps working
   PASS  replayed message_3 -> 4.00
+  PASS  /stats ms = message_1 + message_3 time of the completed handshake
+  PASS  a rejected message_1 does not overwrite the handshake time
 
-42 passed, 0 failed
+44 passed, 0 failed
 == building test_crypto 
 == running test_crypto
 == building test_stack 

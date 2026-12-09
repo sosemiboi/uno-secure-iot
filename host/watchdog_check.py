@@ -1,6 +1,6 @@
 """Check, without a board, that the real Uno's watchdog will never reset it.
 
-    python host/watchdog_check.py            (about 2 minutes)
+    python host/watchdog_check.py            (about a minute)
 
 The firmware arms the ATmega328P watchdog with a 64 ms period: if the code
 ever runs 64 ms without calling plat_alive(), the chip resets. QEMU does not
@@ -67,6 +67,8 @@ def main():
         instr = ticks * 62.5
         ms = instr * CPI / 16e6 * 1e3
         print("\nsystem test under the probe: %d/%d checks passed" % (len(res) - len(fails), len(res)))
+        if fails:
+            print(out[-3000:])         # the system test's own output, to see why
         for t in fails:
             print("  FAIL", t)
         print("longest stretch without feeding the watchdog:")

@@ -4,14 +4,14 @@ target: QEMU arduino-uno (firmware/firmware.elf)
   PASS  ICMP ping, 4/4 replies with intact data
 
 [plain CoAP]
-  PASS  GET /info -> 2.05   GET /info -> 2.05 Content  0.04 s  'uno-secure-iot 1.0 ATmega328P 2KB'
+  PASS  GET /info -> 2.05   GET /info -> 2.05 Content  0.03 s  'uno-secure-iot 1.0 ATmega328P 2KB'
   PASS  GET /.well-known/core lists resources
   PASS  GET /temp without security -> 4.01 refused
   PASS  PUT /led without security -> 4.01 refused
   PASS  GET /nope -> 4.04
 
 [OSCORE, pre-shared keys, aiocoap client]
-  PASS  first OSCORE request after boot succeeds (Echo handled)    -> 2.05 Content (OSCORE)  0.07 s  'n/a'  0.50s
+  PASS  first OSCORE request after boot succeeds (Echo handled)    -> 2.05 Content (OSCORE)  0.08 s  'n/a'  0.45s
   PASS  OSCORE PUT /led 1 -> 2.04
   PASS  OSCORE GET /led -> '1'
   PASS  5 OSCORE requests in a row
@@ -24,9 +24,9 @@ target: QEMU arduino-uno (firmware/firmware.elf)
   PASS  next genuine request still accepted
 
 [EDHOC key exchange (lakers) + OSCORE, aiocoap client]
-  PASS  EDHOC handshake + 3 OSCORE requests   total 4.8 s
-  PASS  exactly one EDHOC handshake was needed   x=31 bad=0 osc=15/3 edhoc=1/0 ms=1643 stack=1229 static=746'
-        GET /temp -> 2.05 Content (OSCORE)  4.38 s  'n/a'
+  PASS  EDHOC handshake + 3 OSCORE requests   total 3.7 s
+  PASS  exactly one EDHOC handshake was needed   edhoc=1/0 ms=1117
+        GET /temp -> 2.05 Content (OSCORE)  3.32 s  'n/a'
         GET /temp -> 2.05 Content (OSCORE)  0.02 s  'n/a'
         GET /temp -> 2.05 Content (OSCORE)  0.01 s  'n/a'
 
@@ -34,7 +34,7 @@ target: QEMU arduino-uno (firmware/firmware.elf)
   PASS  1000 malformed packets, device still answers
 
 [device statistics]
-        GET /stats -> 2.05 Content  0.02 s  'rx=1008 bad=422 osc=15/7 edhoc=1/11 ms=0 stack=1229 static=746'
-        (RAM numbers in QEMU: static 746 B, peak stack 1229 B)
+        GET /stats -> 2.05 Content  0.01 s  'rx=1010 bad=401 osc=15/8 edhoc=1/6 ms=1117 stack=1229 static=750'
+        (RAM numbers in QEMU: static 750 B, peak stack 1229 B)
 
 18/18 checks passed

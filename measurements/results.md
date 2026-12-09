@@ -1,4 +1,4 @@
-# Measured results (firmware v1.0, 2026-12-09)
+# Measured results (firmware v1.0, 2026-12-10)
 
 All numbers come from the firmware in `firmware/` built with the Arduino
 IDE's avr-gcc 7.3.0 at `-Os -flto`. Commands to reproduce are at the end.
@@ -7,23 +7,23 @@ IDE's avr-gcc 7.3.0 at `-Os -flto`. Commands to reproduce are at the end.
 
 | | bytes | of device |
 |---|---:|---:|
-| Flash (program + constants) | 23 470 | 71.6 % |
-| Static RAM (.data + .bss) | 746 | 36.4 % |
+| Flash (program + constants) | 23 492 | 71.7 % |
+| Static RAM (.data + .bss) | 750 | 36.6 % |
 | Peak stack (stack painting, after EDHOC + OSCORE + 1000 fuzz packets) | 1 229 | 59.8 % |
-| **Static + peak stack** | **1 975** | **96.4 %**, 73 B to spare |
+| **Static + peak stack** | **1 979** | **96.6 %**, 69 B to spare |
 
 Flash per module (object files before link-time garbage collection, so
-the sum is a little above the final 23 470):
+the sum is a little above the final 23 492):
 
 | module | flash | RAM (.bss) | what it is |
 |---|---:|---:|---|
-| coap.c | 4 388 | 259 | CoAP server, resources, OSCORE/EDHOC glue, 2 OSCORE contexts |
+| coap.c | 4 328 | 263 | CoAP server, resources, OSCORE/EDHOC glue, 2 OSCORE contexts |
 | p256.c | 3 898 | 0 | P-256 field + point arithmetic, ladder, decompression |
-| sha256.c | 3 730 | 0 | SHA-256, HMAC, HKDF |
-| edhoc.c | 3 377 | 101 | EDHOC responder (method 3, suite 2) + session state |
-| oscore.c | 2 199 | 0 | OSCORE protect/unprotect, replay window, Echo |
+| sha256.c | 3 736 | 0 | SHA-256, HMAC, HKDF |
+| edhoc.c | 3 411 | 101 | EDHOC responder (method 3, suite 2) + session state |
+| oscore.c | 2 217 | 0 | OSCORE protect/unprotect, replay window, Echo |
 | aes.c | 1 784 | 0 | AES-128 + CCM |
-| plat_avr.c | 1 682 | 176 | UART, timer, watchdog, ADC, EEPROM, RNG |
+| plat_avr.c | 1 710 | 176 | UART, timer, watchdog, ADC, EEPROM, RNG |
 | net.c | 1 062 | 4 | IPv4, ICMP echo, UDP |
 | cbor.c | 930 | 0 | CBOR subset |
 | keys.c | 313 | 0 | provisioned keys and credentials (in flash) |
@@ -42,8 +42,8 @@ datasheet cycle count (branches/skips averaged at 1.5). Accuracy about ±5 %.
 | EDHOC message_1 -> message_2 (3 scalar mults + point decompression) | 660 M | 930 M | 58.1 s |
 | EDHOC message_3 (1 scalar mult + MAC_3 + key derivation) | 226 M | 317 M | 19.8 s |
 | **Whole EDHOC handshake on the device** | | **1.25 G** | **~78 s** |
-| AES-128, one block | | 43 401 | 2.7 ms |
-| AES-CCM encrypt + decrypt, 32 B message, 20 B AAD | | 706 777 | 44 ms |
+| AES-128, one block | | 42 533 | 2.7 ms |
+| AES-CCM encrypt + decrypt, 32 B message, 20 B AAD | | 706 793 | 44 ms |
 
 The handshake happens once; afterwards each OSCORE request costs about
 45 ms of cryptography. In QEMU (which runs faster than the real chip) the
@@ -65,8 +65,8 @@ that records the longest time between two watchdog feeds:
 | suite | result |
 |---|---|
 | Unit tests vs. official vectors (`python tests/run_tests.py`): FIPS 197, RFC 3610 #1-#6, SHA-256, RFC 4231, RFC 5869, RFC 8613 C.1/C.4/C.7/C.8, RFC 9529 Section 3 (P-256 and complete EDHOC session) | 53/53 pass |
-| Whole-stack tests (IPv4/ICMP/UDP/CoAP/SLIP/OSCORE/EDHOC packets into `net_input`) | 42/42 pass |
-| Same tests built with clang ASan + UBSan (`python tests/run_tests.py --sanitize`) | 53/53, 42/42 pass |
+| Whole-stack tests (IPv4/ICMP/UDP/CoAP/SLIP/OSCORE/EDHOC packets into `net_input`) | 44/44 pass |
+| Same tests built with clang ASan + UBSan (`python tests/run_tests.py --sanitize`) | 53/53, 44/44 pass |
 | Sanitizer fuzzing of the whole receive path (`tests/fuzz_stack.c`, 3 seeds x 100 000 iterations; ~134 000 packets per seed, ~22 700 authentic OSCORE requests with random inner messages, ~75 completed EDHOC handshakes) | no reports, device answers afterwards |
 | End-to-end in QEMU with aiocoap 0.4.17 + lakers 0.6.2 (`python host/test_system.py`) | 18/18 pass |
 
@@ -78,11 +78,13 @@ an independent hand-written OSCORE client; EDHOC + OSCORE combined request
 
 ## Reproduce
 
-    python firmware/build.py            # flash / RAM
-    python tests/run_tests.py           # unit tests
-    python host/test_system.py          # end-to-end in QEMU
-    GET /stats                          # stack peak on the device itself
+    python firmware/build.py                  # flash / RAM
+    python tests/run_tests.py                 # unit tests
+    python tests/run_tests.py --sanitize      # same under ASan + UBSan, plus fuzzing
+    python host/test_system.py                # end-to-end in QEMU
+    python host/measure_cycles.py             # cycle counts for the real chip
+    python host/watchdog_check.py             # longest gap between watchdog feeds
+    GET /stats                                # stack peak and last handshake time, on the device
 
-The cycle measurements use scratch variants of `main.c` that call the
-operation between two marker functions; see the run-and-test guide,
-section "Measuring cycles".
+`measure_cycles.py` builds small variants of `main.c` that call one
+operation between two marker functions and counts the cycles in between.

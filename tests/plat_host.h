@@ -5,7 +5,7 @@
 
 extern const uint8_t *host_inject;
 extern uint8_t host_inject_len;
-extern uint32_t host_seq_stored, host_seq_writes;
+extern uint32_t host_seq_stored, host_seq_writes, host_ms;
 extern uint8_t host_frame[256];
 extern uint16_t host_frame_len, host_frames;
 
